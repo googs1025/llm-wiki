@@ -26,7 +26,7 @@ related: ["[[llm-inference-serving-project-map]]", "[[agent-memory-project-map]]
 
 - [[kubernetes-workload-gang-scheduling-design]]、[[kubernetes-scheduler-core-design]]、[[k8s-gpu-device-stack]]、[[kubernetes-dra-design-deep-dive]]、[[k8s-core-controller-map]] 已有职责清楚的主图，可以继续作为项目页的阅读入口。
 - [[aibrix-inference-request-flow]]、[[dynamo-inference-request-flow]] 和 [[llm-d-inference-request-flow]] 保留各自的请求流、适用组合与版本证据。
-- [[tencentdb-agent-memory]] 当前 Wiki 分析以 v0.3.6 为证据。上游 README 已描述团队 Memory Hub 和资产治理。新架构图需要先核验目标版本和迁移边界。[TencentDB Agent Memory README](https://github.com/TencentCloud/TencentDB-Agent-Memory)
+- 审查时的 [[tencentdb-agent-memory]] 图示以 v0.3.6 插件快照为证据。实体页现已补录 v2.0.4 团队 Memory Hub 和迁移边界，可作为后续绘图依据。[TencentDB Agent Memory v2.0.4](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/v2.0.4/README_CN.md)
 - GPU 实测图需要一段可复现的 trace。采集时记录模型、引擎版本、并行度和负载，并用标注定位 CPU launch gap、计算与通信重叠及等待点。[Nsight Systems CUDA Trace 指南](https://docs.nvidia.com/nsight-systems/UserGuide/index.html#basic-cuda-trace)
 
 ## 审查口径

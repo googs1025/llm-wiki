@@ -34,7 +34,7 @@ Offload 成本包括传输、排队、存储读写与恢复占用的 GPU 空间�
 ## 当前核验：Dynamo KVBM 已废弃
 
 > [!warning] Conflict
-> NVIDIA Dynamo v1.5.0 已将 KVBM 标记为 deprecated，目标在 v1.6.0 移除。官方建议 host/disk offload 转向 engine-native integrations；早期 KV Cache Runner（KVCR）面向跨节点 KV cache sharing，**不是 KVBM 的直接替代品**。参见 [Dynamo v1.5.0 release 的迁移说明](https://github.com/ai-dynamo/dynamo/releases/tag/v1.5.0)（2026-10-03 核验）。
+> Dynamo v1.5.0 发布时预告在 v1.6 移除 KVBM。v1.7.1 的弃用记录显示 v1.7 已停止随运行时发行版交付 KVBM，完整移除源码与旧参数列入 v1.8 计划。CPU 或磁盘 offload 需要按 backend 核验引擎原生 connector。早期 KV Cache Runner 面向跨节点 KV 共享。见 [[dynamo]]。[v1.5.0 迁移说明](https://github.com/ai-dynamo/dynamo/releases/tag/v1.5.0) · [v1.7.1 弃用记录](https://docs.nvidia.com/dynamo/v1.7.1/reference/releases/deprecations)
 
 [[src-dynamo-architecture]] 提供其分析时点的 Dynamo 整体架构快照，其中涉及缓存、传输与 offload 的职责和设计。本页保留它作为历史架构阅读入口；当前 KVBM 状态与迁移依据以上官方 release。具体 CPU/磁盘层支持、connector 与 engine 版本需重新核验。
 

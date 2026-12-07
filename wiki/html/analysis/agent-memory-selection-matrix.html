@@ -14,7 +14,7 @@
   <a class="brand" href="../index.html"><span class="brand-dot"></span>llm-wiki</a>
   <span class="meta">wiki · analysis</span>
   <span class="spacer"></span>
-  <span class="meta">2026-06-11</span>
+  <span class="meta">2026-12-07</span>
   <button id="theme-toggle" aria-label="切换主题">🌓 主题</button>
 </header>
 
@@ -23,114 +23,93 @@
 
   <header class="page-header">
     <h1>Agent Memory 细分选型矩阵</h1>
-    <p class="page-meta">2026-06-11 · 来源：src-claude-mem-architecture、src-agent-recall-architecture、src-agentmemory-architecture、src-powermem-architecture、src-memsearch-architecture、src-tencentdb-agent-memory-architecture</p>
+    <p class="page-meta">2026-12-07 · 来源：src-claude-mem-architecture、src-agent-recall-architecture、src-agentmemory-architecture、src-powermem-architecture、src-memsearch-architecture、src-tencentdb-agent-memory-architecture、src-mem0-architecture、src-reme-architecture</p>
     <div class="tags"><span class="tag">agent-memory</span><span class="tag">project-map</span><span class="tag">selection</span><span class="tag">ai-agent</span></div>
   </header>
 
-  <p>已有 <a class="wikilink" href="../analysis/agent-memory-project-map.html">agent-memory-project-map</a> 做了完整横向地图。这页进一步按“选型问题”拆：你要给 coding agent、产品应用、企业平台还是可审计知识库加记忆。</p>
-<h2 id="github-当前核验">GitHub 当前核验</h2>
-<p>截至 2026-06-11 通过 GitHub API 重新核验：</p>
+  <p><a class="wikilink" href="../analysis/agent-memory-project-map.html">agent-memory-project-map</a> 展开各类记忆系统的工程模式。本页按接入对象和运维边界选型，覆盖 coding agent、应用内用户画像、本地可审计资料，以及团队共享记忆。</p>
+<h2 id="2026-12-07-上游核验">2026-12-07 上游核验</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>项目</th>
-<th>仓库</th>
-<th>最近 push</th>
-<th>stars</th>
-<th>主语言</th>
-<th>当前信号</th>
+<th>核验版本</th>
+<th>可影响选型的证据</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a></td>
-<td>https://github.com/thedotmack/claude-mem</td>
-<td>2026-06-11</td>
-<td>81k</td>
-<td>JavaScript</td>
-<td>从 Claude Code 扩展到多 Agent 的 persistent context</td>
+<td><a class="wikilink" href="../entities/mem0.html">mem0</a></td>
+<td>主分支 <code>cae3d8c</code></td>
+<td>Python / TypeScript SDK 和自托管服务面向通用应用。开源版新版抽取采用 ADD-only，检索融合语义、BM25 和实体匹配。托管版图记忆和基准成绩有各自的产品边界。早期架构见 <a class="wikilink" href="../sources/src-mem0-architecture.html">src-mem0-architecture</a>。 <a href="https://github.com/mem0ai/mem0/blob/cae3d8cda89437863e047a311688d7f44cceef60/README.md">仓库 README</a> · <a href="https://github.com/mem0ai/mem0/blob/cae3d8cda89437863e047a311688d7f44cceef60/docs/migration/oss-v2-to-v3.mdx">OSS 迁移文档</a></td>
 </tr>
 <tr>
-<td><a class="wikilink" href="../entities/agent-recall.html">agent-recall</a></td>
-<td>https://github.com/mnardit/agent-recall</td>
-<td>2026-04-03</td>
-<td>12</td>
-<td>Python</td>
-<td>小而专注，SQLite + MCP scope memory</td>
-</tr>
-<tr>
-<td><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a></td>
-<td>https://github.com/rohitg00/agentmemory</td>
-<td>2026-06-10</td>
-<td>22k</td>
-<td>TypeScript</td>
-<td>跨 coding agent，本地 worker + MCP/REST</td>
-</tr>
-<tr>
-<td><a class="wikilink" href="../entities/powermem.html">powermem</a></td>
-<td>https://github.com/oceanbase/powermem</td>
-<td>2026-06-10</td>
-<td>703</td>
-<td>Python</td>
-<td>应用级 memory middleware，OceanBase/SeekDB 路线</td>
-</tr>
-<tr>
-<td><a class="wikilink" href="../entities/memsearch.html">memsearch</a></td>
-<td>https://github.com/zilliztech/memsearch</td>
-<td>2026-06-01</td>
-<td>1.9k</td>
-<td>Python</td>
-<td>Markdown truth + Milvus shadow index</td>
+<td><a class="wikilink" href="../entities/reme.html">reme</a></td>
+<td><code>v0.4.2.3</code></td>
+<td>新版以 Markdown workspace 为持久事实源，支持可重建 BM25、可选向量索引和 wikilink 展开。可在宿主内嵌入，也能以本地 CLI、HTTP 或 MCP 提供给多个 Agent。ReMeLight 与 personal/task/tool/working pipeline 的早期实现见 <a class="wikilink" href="../sources/src-reme-architecture.html">src-reme-architecture</a>。 <a href="https://github.com/agentscope-ai/ReMe/blob/v0.4.2.3/README.md">版本 README</a></td>
 </tr>
 <tr>
 <td><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></td>
-<td>https://github.com/TencentCloud/TencentDB-Agent-Memory</td>
-<td>2026-06-04</td>
-<td>5.2k</td>
-<td>TypeScript</td>
-<td>OpenClaw/Hermes 本地分层记忆</td>
+<td><code>v2.0.4</code> · <code>db13b44</code></td>
+<td>上游已把分层 Chat Memory 扩展为团队 Memory Hub，提供资产装配与 Team/User/Agent 授权。原 <code>v0.3.6</code> 插件分析保留在 <a class="wikilink" href="../sources/src-tencentdb-agent-memory-architecture.html">src-tencentdb-agent-memory-architecture</a>。 <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/v2.0.4/README_CN.md">版本 README</a> · <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/releases/tag/v2.0.4">发布说明</a></td>
 </tr>
 </tbody>
 </table></div>
+<p>原 <code>oceanbase/powermem</code> 仓库地址已跳转到后继项目 PowerContext。表中的 <a class="wikilink" href="../entities/powermem.html">powermem</a> 仍对应已摄入的 PowerMem 架构版本。 <a href="https://github.com/oceanbase/powercontext#community">PowerContext 上游 README</a></p>
 <h2 id="按需求选">按需求选</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>需求</th>
 <th>推荐</th>
-<th>为什么</th>
+<th>接入成本和验证重点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Claude Code 用户马上要跨会话记忆</td>
+<td>Claude Code 用户需要跨会话记忆</td>
 <td><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a></td>
-<td>hook 接入自然，自动采集和注入路径成熟</td>
+<td>使用宿主 hook 和后台 worker。验证自动收集与注入范围。</td>
 </tr>
 <tr>
 <td>多个 coding agent 共用本地记忆</td>
-<td><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a> 或 <a class="wikilink" href="../entities/memsearch.html">memsearch</a></td>
-<td>agentmemory 偏服务/工具面，memsearch 偏 Markdown 可审计</td>
+<td><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a></td>
+<td>接入 hooks、REST 或 MCP，并运维本地 worker。若需要直接审阅并编辑 Markdown，再看 <a class="wikilink" href="../entities/memsearch.html">memsearch</a> 或 <a class="wikilink" href="../entities/reme.html">reme</a>。</td>
 </tr>
 <tr>
-<td>多项目/多客户 scoped facts</td>
+<td>多项目或多客户各自管理结构化事实</td>
 <td><a class="wikilink" href="../entities/agent-recall.html">agent-recall</a></td>
-<td>scope hierarchy、bitemporal slots、MCP instructions 更明确</td>
+<td>以 MCP 写入，需在接入时明确 scope 层级。验证跨 scope 读取和事实版本。</td>
 </tr>
 <tr>
-<td>产品应用内用户记忆</td>
+<td>给应用加用户记忆或跨框架的记忆 API</td>
+<td><a class="wikilink" href="../entities/mem0.html">mem0</a></td>
+<td>用 SDK 或自托管 API 接入，配置模型与向量库。验证身份过滤、更新删除语义和旧数据兼容。</td>
+</tr>
+<tr>
+<td>研究数据库驱动的应用内混合检索和记忆治理</td>
 <td><a class="wikilink" href="../entities/powermem.html">powermem</a></td>
-<td>SDK/API/MCP/Dashboard、provider 和存储适配完整</td>
+<td>旧版支持 SDK/API/MCP。新接入需按正在采用的版本核对后端、检索和权限配置。</td>
 </tr>
 <tr>
-<td>OpenClaw/Hermes 长任务和 persona</td>
+<td>AgentScope 或其他本地 Agent 要压缩上下文并保留可编辑记忆</td>
+<td><a class="wikilink" href="../entities/reme.html">reme</a></td>
+<td>接工作区和宿主生命周期。验证自动采集、压缩和召回效果，以及共享工作区的访问范围。</td>
+</tr>
+<tr>
+<td>给多成员、多 Agent 团队分发 Chat Memory、Skill、Wiki 或 CodeGraph</td>
 <td><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></td>
-<td>L0→L3 语义金字塔 + context offload</td>
+<td>部署 Core、Hub 和 Proxy，配置客户端和团队权限。用不同角色的账号实测私有资产、共享、撤销和 Agent 绑定。</td>
 </tr>
 <tr>
-<td>人类要能 review/修正记忆</td>
-<td><a class="wikilink" href="../entities/memsearch.html">memsearch</a></td>
-<td>Markdown source-of-truth，索引可重建</td>
+<td>研究 OpenClaw/Hermes 的长任务日志卸载或画像注入</td>
+<td><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></td>
+<td>参照 <code>v0.3.6</code> 插件分析中的 hook、L0→L3 和 offload。升级到 Hub 前需另核对数据格式与客户端接入。</td>
+</tr>
+<tr>
+<td>让人直接审阅和修正会话记忆</td>
+<td><a class="wikilink" href="../entities/memsearch.html">memsearch</a> 或 <a class="wikilink" href="../entities/reme.html">reme</a></td>
+<td>两者都保留可编辑 Markdown。前者侧重会话下钻和 Milvus 影子索引，后者还整理长期知识与跨 Agent 工作区。</td>
 </tr>
 </tbody>
 </table></div>
@@ -138,86 +117,144 @@
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>维度</th>
-<th><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a></th>
-<th><a class="wikilink" href="../entities/agent-recall.html">agent-recall</a></th>
-<th><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a></th>
-<th><a class="wikilink" href="../entities/powermem.html">powermem</a></th>
-<th><a class="wikilink" href="../entities/memsearch.html">memsearch</a></th>
-<th><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></th>
+<th>项目</th>
+<th>写入边界</th>
+<th>持久事实源与索引</th>
+<th>LLM 成本</th>
+<th>注入策略</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>写入边界</td>
+<td><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a></td>
 <td>hook 被动采集</td>
-<td>Agent 主动 MCP 写入</td>
-<td>hooks/REST/MCP 多入口</td>
-<td>SDK/API 显式写入</td>
-<td>hook 追加 Markdown</td>
-<td>hook 捕获 + 分层 pipeline</td>
-</tr>
-<tr>
-<td>真相层</td>
-<td>SQLite observations</td>
-<td>SQLite graph/slots</td>
-<td>iii-engine SQLite KV</td>
-<td>OceanBase/SeekDB/PG/SQLite</td>
-<td>Markdown files</td>
-<td>JSONL/files + SQLite/TCVDB</td>
-</tr>
-<tr>
-<td>索引层</td>
-<td>FTS5 + Chroma</td>
-<td>FTS5/LIKE</td>
-<td>BM25 + vector + graph</td>
-<td>vector + FTS + sparse + graph</td>
-<td>Milvus dense + sparse</td>
-<td>SQLite/TCVDB hybrid</td>
-</tr>
-<tr>
-<td>LLM 成本</td>
-<td>压缩核心</td>
-<td>briefing 可选/cache</td>
-<td>默认零 LLM</td>
-<td>抽取/评估核心</td>
-<td>维护摘要/可选</td>
-<td>L0→L3 管线核心</td>
-</tr>
-<tr>
-<td>注入策略</td>
+<td>SQLite observations，FTS5 与 Chroma</td>
+<td>后台压缩</td>
 <td>SessionStart 自动上下文</td>
-<td>scoped briefing</td>
-<td>默认可关闭注入</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/agent-recall.html">agent-recall</a></td>
+<td>Agent 主动调用 MCP</td>
+<td>SQLite graph/slots，FTS5/LIKE</td>
+<td>briefing 可选且可缓存</td>
+<td>按 scope 生成 briefing</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a></td>
+<td>hooks、REST、MCP</td>
+<td>iii-engine SQLite KV，BM25 + vector + graph</td>
+<td>默认零 LLM</td>
+<td>可关闭自动注入</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/powermem.html">powermem</a></td>
+<td>SDK/API 显式写入</td>
+<td>OceanBase、SeekDB、PG 或 SQLite，索引能力随存储后端而异</td>
+<td>抽取和重要性评估</td>
 <td>应用决定</td>
-<td>search/expand 渐进</td>
-<td>before_prompt_build + offload</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/memsearch.html">memsearch</a></td>
+<td>hook 追加 Markdown</td>
+<td>Markdown 文件，Milvus dense + sparse</td>
+<td>摘要维护可选</td>
+<td>搜索后逐级展开</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/mem0.html">mem0</a></td>
+<td>SDK/API 显式提交消息或事实</td>
+<td>向量库保存事实和元数据，Python SDK 以 SQLite 保存操作历史。新版结合语义、BM25 与实体信号</td>
+<td>模型抽取和 embedding</td>
+<td>应用决定如何将搜索结果放入上下文</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/reme.html">reme</a></td>
+<td>宿主采集、CLI/工具或资料导入</td>
+<td>Markdown 长期记忆及会话来源，BM25、可选向量和 wikilink</td>
+<td>整理和压缩可用 LLM，基础文件/BM25 搜索可独立运行</td>
+<td>宿主集成按生命周期召回，或逐次检索并展开来源</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></td>
+<td>早期插件通过 hook 捕获。Hub 支持代理会话及资产导入</td>
+<td>早期是 JSONL、分层文件和 SQLite/TCVDB 检索。Hub 加入按身份管理的记忆资产</td>
+<td>L0→L3 抽取，多种知识资产可按需构建</td>
+<td>早期通过宿主 hook 召回及 offload。Hub 先经权限和装配过滤，再按需注入或读工具</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="关键取舍">关键取舍</h2>
 <ul>
-<li><strong>自动记忆 vs 主动记忆</strong>：<a class="wikilink" href="../entities/claude-mem.html">claude-mem</a>、<a class="wikilink" href="../entities/agentmemory.html">agentmemory</a>、<a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a> 覆盖率高但需要去噪；<a class="wikilink" href="../entities/agent-recall.html">agent-recall</a> 结构更清楚但依赖 Agent 主动保存。</li>
-<li><strong>数据库 truth vs Markdown truth</strong>：数据库查询快、结构强；Markdown 可 diff、可审计、可手改。<a class="wikilink" href="../entities/memsearch.html">memsearch</a> 是 Markdown truth 的代表。</li>
-<li><strong>零 LLM 默认 vs AI 压缩</strong>：<a class="wikilink" href="../entities/agentmemory.html">agentmemory</a> 默认保护 token 成本；<a class="wikilink" href="../entities/powermem.html">powermem</a> 和 <a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a> 更依赖 LLM 抽取换取语义质量。</li>
-<li><strong>个人插件 vs 服务化层</strong>：<a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 贴近宿主；<a class="wikilink" href="../entities/powermem.html">powermem</a> 更像应用基础设施；<a class="wikilink" href="../entities/agentmemory.html">agentmemory</a> 在中间。</li>
+<li>自动采集减轻使用者负担，同时增加了噪声治理和上下文预算的成本。主动 MCP 写入适合结构化事实，需要 Agent 在合适时机保存。</li>
+<li>需要编辑、复核和重新索引时，可以从 ReMe 或 memsearch 的文件工作区开始。保存和召回应用用户事实时，mem0 或 PowerMem 的应用接口更直接。</li>
+<li>团队采用要区分应用传入的身份过滤、本地工作区的文件权限，以及 Hub 的资产管理和授权。用两组身份验证实际的读、写和撤销边界。</li>
 </ul>
-<h2 id="避坑条件">避坑条件</h2>
-<ul>
-<li>记忆系统必须区分 truth store 和 shadow index；不要把 embedding collection 当唯一事实。</li>
-<li>自动注入默认要保守，否则会消耗 coding agent 上下文窗口。</li>
-<li>多 Agent 共享记忆必须有 scope / tenant / project 边界。</li>
-<li>“支持 MCP”不等于写入策略成熟；要看 tool instructions、权限 enforcement 和恢复模型。</li>
-</ul>
+<h2 id="历史仓库快照">历史仓库快照</h2>
+<p>这组 GitHub API 数据取自 2026-06-11，用于回看第一轮对比。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>仓库</th>
+<th>当时最近 push</th>
+<th>当时 stars</th>
+<th>主语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a></td>
+<td><a href="https://github.com/thedotmack/claude-mem">thedotmack/claude-mem</a></td>
+<td>2026-06-11</td>
+<td>81k</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/agent-recall.html">agent-recall</a></td>
+<td><a href="https://github.com/mnardit/agent-recall">mnardit/agent-recall</a></td>
+<td>2026-04-03</td>
+<td>12</td>
+<td>Python</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a></td>
+<td><a href="https://github.com/rohitg00/agentmemory">rohitg00/agentmemory</a></td>
+<td>2026-06-10</td>
+<td>22k</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/powermem.html">powermem</a></td>
+<td><a href="https://github.com/oceanbase/powermem">oceanbase/powermem</a></td>
+<td>2026-06-10</td>
+<td>703</td>
+<td>Python</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/memsearch.html">memsearch</a></td>
+<td><a href="https://github.com/zilliztech/memsearch">zilliztech/memsearch</a></td>
+<td>2026-06-01</td>
+<td>1.9k</td>
+<td>Python</td>
+</tr>
+<tr>
+<td><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></td>
+<td><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentCloud/TencentDB-Agent-Memory</a></td>
+<td>2026-06-04</td>
+<td>5.2k</td>
+<td>TypeScript</td>
+</tr>
+</tbody>
+</table></div>
 
-  <nav class="page-navigation" aria-label="页面阅读导航"><div class="page-navigation-actions"><a class="page-navigation-link previous" href="../analysis/coding-agent-selection-map.html"><span class="navigation-label">← 上一页</span><strong class="navigation-title">Coding Agent / Personal Agent 选型地图</strong></a><a class="page-navigation-index" href="../index.html">返回索引</a><a class="page-navigation-link next recommended" href="../analysis/agent-runtime-sandbox-selection-map.html"><span class="navigation-label">推荐阅读下一页 →</span><strong class="navigation-title">Agent Runtime / Sandbox 细分选型地图</strong></a></div><span class="page-navigation-progress">阅读顺序 304/317</span><section class="related-panel" aria-labelledby="related-frontmatter"><h2 id="related-frontmatter">相关页面</h2><ul><li><a class="wikilink" href="../concepts/agent-memory.html">agent-memory</a></li><li><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a></li><li><a class="wikilink" href="../entities/agent-recall.html">agent-recall</a></li><li><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a></li><li><a class="wikilink" href="../entities/powermem.html">powermem</a></li><li><a class="wikilink" href="../entities/memsearch.html">memsearch</a></li><li><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></li><li><a class="wikilink" href="../concepts/hybrid-search-rrf.html">hybrid-search-rrf</a></li></ul></section></nav>
+  <nav class="page-navigation" aria-label="页面阅读导航"><div class="page-navigation-actions"><a class="page-navigation-link previous" href="../analysis/coding-agent-selection-map.html"><span class="navigation-label">← 上一页</span><strong class="navigation-title">Coding Agent / Personal Agent 选型地图</strong></a><a class="page-navigation-index" href="../index.html">返回索引</a><a class="page-navigation-link next recommended" href="../analysis/agent-runtime-sandbox-selection-map.html"><span class="navigation-label">推荐阅读下一页 →</span><strong class="navigation-title">Agent Runtime / Sandbox 细分选型地图</strong></a></div><span class="page-navigation-progress">阅读顺序 305/318</span><section class="related-panel" aria-labelledby="related-frontmatter"><h2 id="related-frontmatter">相关页面</h2><ul><li><a class="wikilink" href="../concepts/agent-memory.html">agent-memory</a></li><li><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a></li><li><a class="wikilink" href="../entities/agent-recall.html">agent-recall</a></li><li><a class="wikilink" href="../entities/agentmemory.html">agentmemory</a></li><li><a class="wikilink" href="../entities/powermem.html">powermem</a></li><li><a class="wikilink" href="../entities/memsearch.html">memsearch</a></li><li><a class="wikilink" href="../entities/tencentdb-agent-memory.html">tencentdb-agent-memory</a></li><li><a class="wikilink" href="../entities/mem0.html">mem0</a></li><li><a class="wikilink" href="../entities/reme.html">reme</a></li><li><a class="wikilink" href="../concepts/hybrid-search-rrf.html">hybrid-search-rrf</a></li></ul></section></nav>
 
   <div class="footer">
     🦊 llm-wiki · analysis · <a href="../../analysis/agent-memory-selection-matrix.md">查看 Markdown 源</a>
   </div>
   </main>
 
-  <aside class="right-rail"><aside class="side-panel page-relations"><div class="side-panel-head"><h3>关系图谱</h3><a href="../graph.html?focus=agent-memory-selection-matrix">全局打开</a></div><svg class="mini-graph" viewBox="0 0 240 150" role="img" aria-label="本页一跳关系图"><line x1="120.0" y1="82.0" x2="120.0" y2="24.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="41.0" /><line x1="120.0" y1="82.0" x2="178.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="120.0" y2="140.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="62.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="41.0" /><circle class="mini-node mini-node-current" cx="120" cy="82" r="10" /><text x="120" y="108" text-anchor="middle">Agent Memory 细分选</text><circle class="mini-node mini-node-concepts" cx="120.0" cy="24.0" r="7"><title>Agent 长期记忆</title></circle><circle class="mini-node mini-node-analysis" cx="161.0" cy="41.0" r="7"><title>Agent Memory 项目地图</title></circle><circle class="mini-node mini-node-entities" cx="178.0" cy="82.0" r="7"><title>agent-recall</title></circle><circle class="mini-node mini-node-entities" cx="161.0" cy="123.0" r="7"><title>agentmemory</title></circle><circle class="mini-node mini-node-entities" cx="120.0" cy="140.0" r="7"><title>claude-mem</title></circle><circle class="mini-node mini-node-concepts" cx="79.0" cy="123.0" r="7"><title>混合检索与 RRF 重排</title></circle><circle class="mini-node mini-node-entities" cx="62.0" cy="82.0" r="7"><title>memsearch</title></circle><circle class="mini-node mini-node-entities" cx="79.0" cy="41.0" r="7"><title>PowerMem</title></circle></svg><h4>它指向</h4><ul class="side-link-list"><li><a href="../concepts/agent-memory.html">Agent 长期记忆</a><span>概念 · related</span></li><li><a href="../analysis/agent-memory-project-map.html">Agent Memory 项目地图</a><span>分析 · wikilink</span></li><li><a href="../entities/agent-recall.html">agent-recall</a><span>实体 · related</span></li><li><a href="../entities/agentmemory.html">agentmemory</a><span>实体 · related</span></li><li><a href="../entities/claude-mem.html">claude-mem</a><span>实体 · related</span></li><li><a href="../concepts/hybrid-search-rrf.html">混合检索与 RRF 重排</a><span>概念 · related</span></li><li><a href="../entities/memsearch.html">memsearch</a><span>实体 · related</span></li><li><a href="../entities/powermem.html">PowerMem</a><span>实体 · related</span></li></ul><h4>反向链接</h4><ul class="side-link-list"><li><a href="../analysis/github-stars-backlog-implementation-map.html">GitHub Stars P0-P2 实现地图</a><span>分析 · related</span></li><li><a href="../analysis/github-stars-ingest-candidates.html">GitHub Stars 下一批摄入候选清单</a><span>分析 · related</span></li><li><a href="../entities/mem0.html">mem0</a><span>实体 · related</span></li><li><a href="../entities/reme.html">ReMe</a><span>实体 · related</span></li><li><a href="../sources/src-github-stars-backlog-current-state.html">GitHub Stars P0-P2 当前状态核验</a><span>源文件 · related</span></li><li><a href="../sources/src-mem0-architecture.html">mem0 架构与设计思路分析</a><span>源文件 · related</span></li><li><a href="../sources/src-reme-architecture.html">ReMe 架构与设计思路分析</a><span>源文件 · related</span></li><li><a href="../sources/src-tokscale-architecture.html">Tokscale 架构与设计思路分析</a><span>源文件 · related</span></li></ul></aside><aside class="toc"><h4>本页目录</h4><ul><li class=""><a href="#github-当前核验">GitHub 当前核验</a></li><li class=""><a href="#按需求选">按需求选</a></li><li class=""><a href="#架构差异">架构差异</a></li><li class=""><a href="#关键取舍">关键取舍</a></li><li class=""><a href="#避坑条件">避坑条件</a></li></ul></aside></aside>
+  <aside class="right-rail"><aside class="side-panel page-relations"><div class="side-panel-head"><h3>关系图谱</h3><a href="../graph.html?focus=agent-memory-selection-matrix">全局打开</a></div><svg class="mini-graph" viewBox="0 0 240 150" role="img" aria-label="本页一跳关系图"><line x1="120.0" y1="82.0" x2="120.0" y2="24.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="41.0" /><line x1="120.0" y1="82.0" x2="178.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="120.0" y2="140.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="62.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="41.0" /><circle class="mini-node mini-node-current" cx="120" cy="82" r="10" /><text x="120" y="108" text-anchor="middle">Agent Memory 细分选</text><circle class="mini-node mini-node-concepts" cx="120.0" cy="24.0" r="7"><title>Agent 长期记忆</title></circle><circle class="mini-node mini-node-analysis" cx="161.0" cy="41.0" r="7"><title>Agent Memory 项目地图</title></circle><circle class="mini-node mini-node-entities" cx="178.0" cy="82.0" r="7"><title>agent-recall</title></circle><circle class="mini-node mini-node-entities" cx="161.0" cy="123.0" r="7"><title>agentmemory</title></circle><circle class="mini-node mini-node-entities" cx="120.0" cy="140.0" r="7"><title>claude-mem</title></circle><circle class="mini-node mini-node-concepts" cx="79.0" cy="123.0" r="7"><title>混合检索与 RRF 重排</title></circle><circle class="mini-node mini-node-entities" cx="62.0" cy="82.0" r="7"><title>mem0</title></circle><circle class="mini-node mini-node-entities" cx="79.0" cy="41.0" r="7"><title>memsearch</title></circle></svg><h4>它指向</h4><ul class="side-link-list"><li><a href="../concepts/agent-memory.html">Agent 长期记忆</a><span>概念 · related</span></li><li><a href="../analysis/agent-memory-project-map.html">Agent Memory 项目地图</a><span>分析 · wikilink</span></li><li><a href="../entities/agent-recall.html">agent-recall</a><span>实体 · related</span></li><li><a href="../entities/agentmemory.html">agentmemory</a><span>实体 · related</span></li><li><a href="../entities/claude-mem.html">claude-mem</a><span>实体 · related</span></li><li><a href="../concepts/hybrid-search-rrf.html">混合检索与 RRF 重排</a><span>概念 · related</span></li><li><a href="../entities/mem0.html">mem0</a><span>实体 · related</span></li><li><a href="../entities/memsearch.html">memsearch</a><span>实体 · related</span></li></ul><h4>反向链接</h4><ul class="side-link-list"><li><a href="../analysis/agent-memory-project-map.html">Agent Memory 项目地图</a><span>分析 · related</span></li><li><a href="../analysis/github-stars-backlog-implementation-map.html">GitHub Stars P0-P2 实现地图</a><span>分析 · related</span></li><li><a href="../analysis/github-stars-ingest-candidates.html">GitHub Stars 下一批摄入候选清单</a><span>分析 · related</span></li><li><a href="../entities/mem0.html">mem0</a><span>实体 · related</span></li><li><a href="../entities/reme.html">ReMe</a><span>实体 · related</span></li><li><a href="../sources/src-github-stars-backlog-current-state.html">GitHub Stars P0-P2 当前状态核验</a><span>源文件 · related</span></li><li><a href="../sources/src-mem0-architecture.html">mem0 架构与设计思路分析</a><span>源文件 · related</span></li><li><a href="../sources/src-reme-architecture.html">ReMe 架构与设计思路分析</a><span>源文件 · related</span></li></ul></aside><aside class="toc"><h4>本页目录</h4><ul><li class=""><a href="#2026-12-07-上游核验">2026-12-07 上游核验</a></li><li class=""><a href="#按需求选">按需求选</a></li><li class=""><a href="#架构差异">架构差异</a></li><li class=""><a href="#关键取舍">关键取舍</a></li><li class=""><a href="#历史仓库快照">历史仓库快照</a></li></ul></aside></aside>
 </div>
 
 <script>

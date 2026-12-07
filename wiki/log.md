@@ -509,3 +509,10 @@ Rohit Ghumare 出品的本地化跨 Agent 持久记忆服务。TS + iii-engine�
 
 - 新增 [[wiki-diagram-audit]]。精简 Serving 容量主图和扩容时序，重画 Memory、Sandbox、vLLM 生命周期与 GPU Decode 示意，并补充 MCP 与 Code RAG 的对照图。
 - 将选型地图和运维手册链接到对应专题主图。更新索引、生成 HTML 和关系图谱。
+
+## [2026-12-08] query | 更新 Wiki 模块与发布校验
+
+- 校准 [[llm-d]] v1.1.0 和 [[dynamo]] v1.7.1 的引擎兼容、KV 迁移与扩缩容路径。[[llm-serving-engine-selection-map]] 链接到各项目的固定版本证据。
+- [[agent-memory-selection-matrix]] 加入 Mem0 和 ReMe，区分团队 Memory Hub 与旧插件。[[kubernetes-hpa-autoscaling-design]] 增加 CPU 和推理队列两种扩容案例。
+- [[code-semantic-search-rag-map]] 用固定提交下的 Mermaid 渲染函数对照三类代码证据，并记录可复跑的测试。
+- Pages 预检运行两组测试。首页显示各 PDF 的实际导出日期，本轮试导出 Serving。[[claude-code-plugin]] 加入索引，待建清单清理已完成项。

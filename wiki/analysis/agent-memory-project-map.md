@@ -1,14 +1,14 @@
 ---
 title: Agent Memory 项目地图
 tags: [agent-memory, project-map, ai-agent, llm-infra]
-date: 2026-06-09
+date: 2026-12-07
 sources: [src-claude-mem-architecture, src-powermem-architecture, src-agentmemory-architecture, src-agent-recall-architecture, src-memsearch-architecture, src-tencentdb-agent-memory-architecture]
-related: [[agent-memory]], [[claude-mem]], [[powermem]], [[agentmemory]], [[agent-recall]], [[memsearch]], [[tencentdb-agent-memory]], [[event-driven-memory-pipeline]], [[three-tier-search-protocol]], [[hybrid-search-rrf]], [[ai-as-compressor]]
+related: ["[[agent-memory]]", "[[agent-memory-selection-matrix]]", "[[claude-mem]]", "[[powermem]]", "[[agentmemory]]", "[[agent-recall]]", "[[memsearch]]", "[[tencentdb-agent-memory]]", "[[event-driven-memory-pipeline]]", "[[three-tier-search-protocol]]", "[[hybrid-search-rrf]]", "[[ai-as-compressor]]"]
 ---
 
 # Agent Memory 项目地图
 
-这页把当前已摄入的 memory 相关项目横向整理。核心结论：这些项目不是在做同一件事，而是在同一个问题空间里选择了不同的事实源、宿主入口、压缩成本、检索治理边界和上下文注入策略。
+这页以第一轮摄入的六个项目为例，比较事实源、宿主入口、压缩成本、检索治理和上下文注入。包含 mem0、ReMe 的选型见 [[agent-memory-selection-matrix]]。
 
 从一次会话写入和下一次会话召回的角度看，事实源连接了两条路径。
 
@@ -50,9 +50,11 @@ flowchart TB
 | [[agentmemory]] | 跨 Agent 本地记忆服务，REST/MCP/hooks + iii-engine + BM25/vector/graph 三流检索 | 多个 coding agent 共用一个本地 memory worker 和 viewer |
 | [[powermem]] | 应用级记忆中间件，SDK/CLI/API/MCP/Dashboard 多入口 + OceanBase/SeekDB 后端 | 把 LLM app / agent framework 的记忆做成可部署服务 |
 | [[memsearch]] | 跨平台 coding agent 语义记忆，Markdown source-of-truth + Milvus shadow index | 让 Codex/Claude/OpenCode/OpenClaw 从历史会话 Markdown 里渐进式回溯 |
-| [[tencentdb-agent-memory]] | OpenClaw/Hermes 记忆插件，L0→L3 分层长期记忆 + context offload | 同时处理长期 persona/scene memory 和短期工具日志压缩 |
+| [[tencentdb-agent-memory]] | `v2.0.4` 团队 Memory Hub，早期 `v0.3.6` 为 OpenClaw/Hermes 分层记忆插件 | 团队资产共享与 Agent 装配，早期插件适合研究画像和上下文卸载 |
 
 ## 横向对比
+
+下表记录首轮摄入时的实现。TencentDB 列对应 `v0.3.6`，其当前团队部署及迁移路径见 [[tencentdb-agent-memory]]。
 
 | 维度 | [[claude-mem]] | [[agent-recall]] | [[agentmemory]] | [[powermem]] | [[memsearch]] | [[tencentdb-agent-memory]] |
 |------|----------------|------------------|-----------------|--------------|---------------|----------------------------|
@@ -406,9 +408,9 @@ hook summary
 - Milvus/Milvus Lite 仍是额外运行时依赖。
 - 自动摘要如果写得太粗，后续检索只能找到粗粒度结论。
 
-### [[tencentdb-agent-memory]]：长期记忆和短期 offload 合并
+### [[tencentdb-agent-memory]] v0.3.6 的分层记忆与 offload
 
-[[tencentdb-agent-memory]] 最有辨识度的是同时处理两类“记忆”：
+早期 OpenClaw / Hermes 插件同时处理两类记忆：
 
 - 长期语义记忆：L0/L1/L2/L3。
 - 短期任务上下文：tool result offload + Mermaid MMD。
@@ -434,7 +436,9 @@ before_prompt_build
 
 - LLM 参与文件改写，必须处理沙箱、备份、半写入恢复。
 - L1/L2/L3 多层一致性和 stale propagation 很复杂。
-- 宿主生态偏 OpenClaw/Hermes，迁移到其他 agent runtime 需要适配 hook/context 协议。
+- 旧插件迁移到其他 agent runtime 需要适配 hook/context 协议。
+
+`v2.0.4` 的团队 Memory Hub 继续用 L0→L3 组织 Chat Memory，同时管理 Skill、Wiki 和 CodeGraph，按团队、成员与 Agent 分配资产。支持的客户端可以经 MemoryProxy 接入。团队接入和旧数据迁移的具体边界见 [[tencentdb-agent-memory]]。 [固定版本 README](https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/v2.0.4/README_CN.md)
 
 ## 核心难点
 
@@ -554,7 +558,8 @@ Hybrid search 的难点不是“同时跑两路”，而是结果融合后的质
 | 本地常驻 worker 型 | [[agentmemory]] | 多入口、统一服务、viewer、低成本默认 | 多个 coding agent 共享记忆 |
 | 应用中间件型 | [[powermem]] | SDK/API、多后端、多租户、provider matrix | 产品化 LLM app / 企业 memory service |
 | Markdown truth 型 | [[memsearch]] | 可审计 source-of-truth、可重建索引 | coding agent 历史会话回溯 |
-| 分层语义金字塔型 | [[tencentdb-agent-memory]] | L0 证据 → L1 事实 → L2 场景 → L3 画像 | 长期 persona + 短期 offload 合一 |
+| 分层语义金字塔型 | [[tencentdb-agent-memory]] 早期插件 | L0 证据 → L1 事实 → L2 场景 → L3 画像 | 长期 persona + 短期 offload 合一 |
+| 团队记忆资产服务 | [[tencentdb-agent-memory]] v2.0.4 | 记忆资产归属、Agent 绑定、团队共享与 ACL | 多成员和多 Agent 协作 |
 
 这些分型可以组合。例如一个理想的 coding agent memory 可能采用：
 
@@ -583,6 +588,7 @@ Hybrid search 的难点不是“同时跑两路”，而是结果融合后的质
 | 想把 memory 做成应用中间件或企业服务 | [[powermem]] | StorageAdapter、provider matrix、多租户 controller、hybrid/RRF |
 | 想保留 Markdown 事实源，并用 Milvus 做可重建索引 | [[memsearch]] | chunk ID、Markdown anchor、Milvus dense/BM25、expand |
 | 想研究 OpenClaw/Hermes 的分层记忆和 context offload | [[tencentdb-agent-memory]] | L0-L3 pipeline、offload refs/MMD、prompt cache 分层注入 |
+| 想为不同团队成员和 Agent 分发可复用的记忆资产 | [[tencentdb-agent-memory]] v2.0.4 | Core、Hub 和 Proxy 部署，资产归属及 Team/User/Agent 授权 |
 
 ## 当前知识库缺口
 

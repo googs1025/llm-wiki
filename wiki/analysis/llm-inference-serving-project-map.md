@@ -1,7 +1,7 @@
 ---
 title: LLM Inference / Serving 项目地图
 tags: [llm-inference, llm-serving, kv-cache, project-map, ai-infra]
-date: 2026-10-03
+date: 2026-12-07
 sources: [src-dynamo-architecture, src-sglang-architecture, src-skypilot-architecture, src-k8s-gpu-device-plugins-stars, src-llm-d-architecture, src-llm-d-router-architecture, src-llm-d-kv-cache-architecture, src-llm-d-batch-gateway-architecture, src-llm-d-benchmark-architecture, src-llm-d-workload-variant-autoscaler-architecture, src-llm-d-inference-sim-architecture, src-vllm-architecture, src-aibrix-architecture, src-k8s-serving-stack-comparison]
 related: ["[[dynamo]]", "[[vllm]]", "[[sglang]]", "[[llm-d]]", "[[llm-d-router]]", "[[llm-d-kv-cache]]", "[[llm-d-batch-gateway]]", "[[llm-d-benchmark]]", "[[llm-d-workload-variant-autoscaler]]", "[[llm-d-inference-sim]]", "[[batch-inference]]", "[[llm-inference]]", "[[paged-attention]]", "[[radix-attention]]", "[[disaggregated-serving]]", "[[kv-cache-offload]]", "[[kubernetes]]", "[[llm-d-kubernetes-sigs-candidate-map]]", "[[aibrix]]", "[[inference-routing]]", "[[model-serving-operator]]", "[[continuous-batching]]", "[[llm-serving-performance]]", "[[llm-serving-reliability]]", "[[llm-serving-engine-selection-map]]"]
 ---
@@ -12,20 +12,20 @@ related: ["[[dynamo]]", "[[vllm]]", "[[sglang]]", "[[llm-d]]", "[[llm-d-router]]
 
 请求执行的统一入口是 [[llm-inference]]，P/D 与 KV 交接见 [[disaggregated-serving]]，选点与异步信号见 [[inference-routing]]。本页只展开 Kubernetes 控制面及就绪传播，避免重复维护请求/KV 流程图。
 
-## 当前上游核验（2026-10-03）
+## 上游核验记录
 
-下表是 2026-10-03 对官方 GitHub release、固定 tag 源码及官方文档的直接核验。发布日期为 GitHub API 的 UTC 日期；release 标签与 latest/dev 文档分别记录，不推定二者完全一致。frontmatter 中的 Source 页面保留旧分析时点，其调用路径和配置不能自动外推到今天。
+llm-d 与 Dynamo 于 2026-12-07 复核。vLLM、SGLang 和 AIBrix 各行保留 2026-10-03 的核验记录。发布日期采用 GitHub API 的 UTC 日期。部署使用目标 release 的镜像、tag 配置和版本化文档。frontmatter 所列 Source 页面保存原分析时点的实现和配置。
 
 | 项目 | 核验版本与日期 | 当前观察及直接官方证据 | 使用边界 |
 |------|----------------|--------------------------|----------|
 | [[vllm]] | [v0.30.0](https://github.com/vllm-project/vllm/releases/tag/v0.30.0)，2026-09-22 发布；latest docs checked 2026-10-03 | [V1 进程架构](https://docs.vllm.ai/en/latest/design/arch_overview/#v1-process-architecture)区分 API Server、Engine Core、GPU Workers 与条件启用的 DP Coordinator | scheduler、local KV 与模型执行属于 engine；进程数及 connector 支持按部署版本核验 |
 | [[sglang]] | [v0.5.21](https://github.com/sgl-project/sglang/releases/tag/v0.5.21)，2026-10-02 发布 | 固定 tag 中存在 [Scheduler](https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/managers/scheduler.py)、[ModelRunner](https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/model_executor/model_runner.py)、[RadixCache](https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/mem_cache/radix_cache.py)；[同 tag P/D 指南](https://github.com/sgl-project/sglang/blob/v0.5.21/docs/docs/advanced_features/pd_disaggregation.mdx)描述 Mooncake/NIXL 集成 | runtime 结构与 P/D backend 按版本和硬件限定，不等于全部特性可任意组合 |
-| [[dynamo]] | [v1.5.0](https://github.com/ai-dynamo/dynamo/releases/tag/v1.5.0)，2026-09-21 发布；dev docs checked 2026-10-03 | [架构文档](https://docs.nvidia.com/dynamo/dev/knowledge-base/concepts/architecture)分离 request、event、discovery 及控制连接；Planner 决策、Operator 收敛 worker 数 | release 中的 backend 版本与独立引擎最新版分开；可模块化采用，不能假定所有 transport/缓存组件必选 |
-| [[llm-d]] | [v0.10.0](https://github.com/llm-d/llm-d/releases/tag/v0.10.0)，2026-09-29 发布；[公开架构页](https://llm-d.ai/docs/architecture)仍标 v0.9 latest，checked 2026-10-03 | Proxy/EPP、InferencePool、Model Server 为核心；[dev 扩缩说明](https://llm-d.ai/docs/dev/architecture#autoscaling)为 EPP metrics → KEDA Prometheus scaler → HPA | release 已记录 WVA 指南废弃及 KV-cache 仓库迁入 router；旧 Source 保留迁移前边界 |
+| [[dynamo]] | 2026-12-04 发布，[v1.7.1](https://github.com/ai-dynamo/dynamo/releases/tag/v1.7.1) | Planner 决策，Operator 收敛 worker 数，Kubernetes 通过 `DynamoWorkerMetadata` 与 `EndpointSlice` 发现，[v1.7.1 架构](https://docs.nvidia.com/dynamo/v1.7.1/knowledge-base/concepts/architecture) | 锁定 vLLM `v0.33.0`、SGLang `v0.5.23` 或 TensorRT-LLM `v1.4.0rc2` 所对应镜像与 NIXL 版本，[v1.7.1 兼容矩阵](https://docs.nvidia.com/dynamo/v1.7.1/reference/compatibility) |
+| [[llm-d]] | 2026-12-07 发布，[v1.1.0](https://github.com/llm-d/llm-d/releases/tag/v1.1.0)；公开页标 [v1.0 latest](https://llm-d.ai/docs/architecture) | Proxy/EPP、InferencePool、Model Server；EPP metrics → Prometheus → KEDA → HPA，[v1.1.0 扩缩指南](https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/README.md) | vLLM `v0.34.0` 与 SGLang `v0.5.23` 是标准镜像，硬件 overlay 另核对，[release 测试矩阵](https://github.com/llm-d/llm-d/blob/v1.1.0/release/README.md#release-testing) |
 | [[aibrix]] | [v0.7.0](https://github.com/vllm-project/aibrix/releases/tag/v0.7.0)，2026-06-18 发布 | release 明确多引擎、KV-centric P/D、Batch API 和 HA Gateway；Console、Batch API、Resource Manager/Cloud GPU 仍有 preview 提示 | 按组件与目标引擎版本判断成熟度，不能把 production 表述当成所有 API 稳定承诺 |
 
 > [!warning] Conflict
-> 2026-10-03 核验时，[llm-d v0.9 架构页](https://llm-d.ai/docs/architecture#autoscaling)仍并列 HPA/KEDA 与 WVA；[dev 架构页](https://llm-d.ai/docs/dev/architecture#autoscaling)已将 WVA 标为 deprecated，[v0.10.0 release](https://github.com/llm-d/llm-d/releases/tag/v0.10.0)也确认 WVA 指南废弃并将仓库重命名为 llm-d-autoscaling。[[src-llm-d-workload-variant-autoscaler-architecture]] 与 [[llm-d-workload-variant-autoscaler]] 是历史设计参考，部署应核验目标 release 的扩缩路径，不能照搬旧 WVA 方案。
+> [[src-llm-d-workload-variant-autoscaler-architecture]] 与 [[llm-d-workload-variant-autoscaler]] 保存 WVA 历史设计。v0.10.0 废弃其指南并更名仓库，v1.1.0 清理 WVA 引用。迁移时按目标工作负载选 KEDA/HPA 指标，确认旧控制器已交接目标副本数。见 [v0.10.0 发布说明](https://github.com/llm-d/llm-d/releases/tag/v0.10.0)与 [v1.1.0 扩缩指南](https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/README.md)。
 
 ## 一句话分层
 
@@ -62,7 +62,7 @@ flowchart TB
 
 图中箭头表示容量收敛的先后关系。使用 KEDA 的部署可通过它向 HPA 提供外部指标。端点进入选点集合后的请求转发与 KV 事件见 [[inference-routing]]。假设 readiness 检查覆盖模型可服务状态，endpoint 发现再把该状态传播给选点方。HPA 根据指标计算副本目标并写入 workload 的 `/scale`；workload controllers 再收敛 Pods。平台 Planner 也可写自己的角色池目标，由 Operator 转换并执行。图中是候选控制路径，每个目标只应有一个扩缩写入者。
 
-不要从图中推断 Dynamo、llm-d、AIBrix 实现同一组框或能直接互换。Dynamo 的 [Planner/Operator 控制连接](https://docs.nvidia.com/dynamo/dev/knowledge-base/concepts/architecture#control-connections)、llm-d 的 [EPP/KEDA/HPA 组合](https://llm-d.ai/docs/dev/architecture#autoscaling)、AIBrix 的 [Gateway/controller/runtime 组件](https://aibrix.readthedocs.io/latest/getting_started/overview.html)拥有不同接口和对象。InferencePool/HTTPRoute 是配置与发现契约，Proxy/Frontend 才承接连接；EPP 咨询不要求 token stream 穿过 EPP 进程。控制权、信号时效及故障边界见 [[model-serving-operator]]、[[inference-routing]]。
+Dynamo Planner 更新期望 worker 数，由 Operator 收敛。llm-d 的 KEDA/HPA 组合更新 Kubernetes 扩缩目标。AIBrix 通过 Gateway/controller/runtime 接口管理各自的对象。InferencePool/HTTPRoute 是配置与发现契约，Proxy/Frontend 承接连接，EPP 返回选点结果。控制权、信号时效及故障边界见 [[model-serving-operator]] 与 [[inference-routing]]。上游入口见 [Dynamo v1.7.1 控制连接](https://docs.nvidia.com/dynamo/v1.7.1/knowledge-base/concepts/architecture#control-connections)、[llm-d v1.1.0 扩缩指南](https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/README.md)与 [AIBrix 组件说明](https://aibrix.readthedocs.io/latest/getting_started/overview.html)。
 
 ## S3 · 扩缩与就绪传播时序
 
@@ -90,7 +90,7 @@ sequenceDiagram
 
 图中虚线表示异步交接。容量目标先写入平台或 Kubernetes 对象，再由控制器观察并收敛。就绪状态经 EndpointSlice 或平台 registry 传播给 Router。假设所选 autoscaler、部署控制器和 discovery 能形成反馈闭环；GPU 容量不足、镜像拉取失败还可能让 Pod 在加载模型前停滞，同样不能计入可服务容量。
 
-HPA 位于决策与目标写入侧：它计算 desired replicas 并更新目标 workload 的 `/scale`，不负责创建或收敛 Pods；Operator 与 Deployment 等 workload controllers 负责后续执行。平台 Planner 可改写自己的角色池目标，再由 Operator 收敛。在 llm-d 路径中，KEDA 的 Prometheus scaler 读取 EPP 信号，KEDA 配置并拥有 HPA、向其提供外部指标，HPA 执行副本决策。见 [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)、[KEDA 概念](https://keda.sh/docs/2.18/concepts/)与 [llm-d dev 扩缩说明](https://llm-d.ai/docs/dev/architecture#autoscaling)。这里聚焦非零副本扩容，KEDA 的零副本激活路径需另按配置核验。
+HPA 计算 desired replicas 并更新目标 workload 的 `/scale`，Operator 与 Deployment 等 workload controllers 收敛 Pod。Dynamo Planner 更新自己的角色池目标，由 Operator 执行。llm-d 的 KEDA Prometheus scaler 读取 EPP 在途量等信号，KEDA 管理 HPA 并提供外部指标，HPA 执行副本决策。图中聚焦非零副本扩容，KEDA 的零副本激活需按目标配置验证。见 [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)、[KEDA 概念](https://keda.sh/docs/2.18/concepts/)与 [llm-d v1.1.0 KEDA/EPP 指南](https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/keda-epp/README.md)。
 
 不要从图中推断期望副本增加即等于可用容量增加，或 Ready 保证后续每次请求成功。采样窗口、决策周期、GPU provisioning、镜像/权重下载、warmup 和发现传播均进入 scale-up lag；有界队列、admission/load shedding 必须显式配置。缩容需停止新选点、排空在飞请求，再终止 worker，不能简单反转扩容箭头。容量与 goodput 见 [[llm-serving-performance]]，重试、取消和 draining 见 [[llm-serving-reliability]]。readiness/EndpointSlice 语义见 [Kubernetes Pod 生命周期](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)。
 
@@ -102,8 +102,8 @@ HPA 位于决策与目标写入侧：它计算 desired replicas 并更新目标 
 |------|---------------|--------------------|----------------|----------|--------------------|--------------------------|----------|----------|-------------------|
 | [[vllm]] | Engine | 是，API/engine execution | 是，KV blocks 与 scheduler | engine 角色与 connector | 实例执行协调，不包办 fleet | v0.30.0 + V1 latest docs，2026-10-03 | 建立目标模型/硬件的可测基线 | 目标模型或硬件不支持关键要求 | 模型质量、batching、CPU 配额、TTFT/ITL、connector |
 | [[sglang]] | Engine/runtime | 是，服务进程与执行 | 是，RadixCache/KV pools | 版本限定的 Mooncake/NIXL 等集成 | 实例/并行组协调 | v0.5.21 tag，2026-10-03 | 前缀复用或执行特性匹配负载 | 目标特性组合尚无硬件验证 | prefix 分布、特性共存、P/D timeout/cancel |
-| [[dynamo]] | Distributed runtime | 是，Frontend/Router/worker 协作 | 底层 engine 拥有，外围索引/传输按组件 | 组织 aggregated 或分离 worker pools | Planner 决策、Operator 收敛等可选模块 | v1.5.0 + dev docs，2026-10-03 | 多节点协调有实测收益 | 普通副本达标，或网络/KV 成本抵消收益 | 高采用成本，核对 backend pins、transport、故障与 goodput |
-| [[llm-d]] | K8s routing/serving stack | 是，Proxy + EPP，engine 执行 | 否，engine 拥有，生态提供索引/offload | 路由与 sidecar 协调，依 engine 契约 | InferencePool 发现与 EPP metrics，扩缩配 KEDA/HPA | release v0.10.0 / docs v0.9 与 dev，2026-10-03 | 需要 inference-aware endpoint picking | 普通 LB 达标或不能运维 Gateway/EPP | 中到高成本，验证 Gateway/GAIE、组件矩阵、WVA 迁移与陈旧信号 |
+| [[dynamo]] | Distributed runtime | 是，Frontend/Router/worker 协作 | 底层 engine 拥有，外围索引/传输按组件 | 组织 aggregated 或分离 worker pools | Planner 决策、Operator 收敛等可选模块 | release 和文档 v1.7.1，2026-12-07 | 多节点协调有实测收益 | 普通副本达标，或网络/KV 成本抵消收益 | 高采用成本，核对 backend pins、transport、故障与 goodput |
+| [[llm-d]] | K8s routing/serving stack | 是，Proxy + EPP，engine 执行 | 否，engine 拥有，生态提供索引/offload | 路由与 sidecar 协调，依 engine 契约 | InferencePool 发现与 EPP metrics，扩缩配 KEDA/HPA | release 和配置 v1.1.0，2026-12-07 | 需要 inference-aware endpoint picking | 普通 LB 达标或不能运维 Gateway/EPP | 中到高成本，验证 Gateway/GAIE、组件矩阵、WVA 迁移与信号时效 |
 | [[aibrix]] | Serving/control plane | 是，Gateway plugins 与 PD 路由 | engine 拥有，外围 KV substrate/connector 集成 | 多引擎路由与角色编排 | controllers、autoscaling、model/adapter lifecycle | v0.7.0，2026-10-03，部分模块 preview | 多项明确的 fleet 运维需求 | 控制器重叠或 preview API 不能接受 | 按组件计成本，验证引擎适配、CRD 升级、HA 状态与 replica 所有权 |
 | [[src-skypilot-architecture|SkyPilot]] | 资源控制面 | 资源选择不逐请求执行，Serve 子系统另计 | 否 | 部署/供给底层 worker | 云/K8s/Slurm 资源与任务生命周期 | [README](https://github.com/skypilot-org/skypilot)，checked 2026-10-03，内部细节取旧 Source | 跨集群资源位置与容量选择 | 单集群已满足资源管理需求 | 云凭据/配额、启动时延、恢复与现有 scheduler 分工 |
 | [[k8s-gpu-device-stack]] | 设备基础设施 | 否 | 否 | 提供设备、网络与拓扑约束 | GPU 分配、驱动、健康、观测 | [Kubernetes GPU 指南](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/)，checked 2026-10-03 | 上述项目的 GPU 运行底座 | 试图用设备插件解决 token 调度或缓存路由 | 驱动/镜像、隔离、NUMA/NVLink/RDMA、健康与真实可分配容量 |
@@ -138,13 +138,13 @@ V1 的 API/Engine Core/GPU worker 分工要求部署同时为 tokenization/调�
 
 ### [[dynamo]]：模块化分布式协作
 
-工程重点是 worker membership、信号延迟、KV transfer、Planner 与 Operator 的所有权。[v1.5.0 release](https://github.com/ai-dynamo/dynamo/releases/tag/v1.5.0)列出的 engine 依赖为 vLLM v0.28.0、SGLang v0.5.18，并记录 backend 已知限制；不能把本页所有独立最新版直接拼成已验证栈。
+工程重点是 worker membership、信号延迟、KV transfer 和容量写入权。v1.7.1 的 Planner 默认按队列与 KV 使用率阈值扩缩，按 TTFT/ITL 控制需选 `sla` 并准备性能模型。接入前以 advisory 模式观察建议副本数，测试缩容时在飞 prefill 与等待 KV 的 decode，再交接角色池写入权。见 [[dynamo]] 与 [v1.7.1 Planner 调优指南](https://docs.nvidia.com/dynamo/v1.7.1/kubernetes/auto-deployment/dynamo-planner)。
 
-KVBM 已在 Dynamo v1.5.0 被标为 deprecated，计划在 v1.6.0 移除；host/disk 分层 offload 用户应迁向 engine-native KV offloading。KV Cache Runner（KVCR）是针对跨节点 KV 共享的独立早期项目，release 明确它不替代 KVBM。上述状态来自 [v1.5.0 release 的废弃与迁移说明](https://github.com/ai-dynamo/dynamo/releases/tag/v1.5.0)。[[src-dynamo-architecture]] 保留整体架构与 cache offload 的历史快照，[[kv-cache-offload]] 中的项目映射也需按这一版本边界解读。
+v1.7 起停止随发行版交付 KVBM。host/disk 分层走 engine-native offload 或经核验的 LMCache/FlexKV，跨节点共享单独评估 KVCR。[[src-dynamo-architecture]] 保存原架构快照，迁移版本和 connector 检查见 [[dynamo]] 与 [[kv-cache-offload]]。见 [v1.7.0 迁移记录](https://github.com/ai-dynamo/dynamo/releases/tag/v1.7.0#deprecated-and-removed)。
 
 ### [[llm-d]]：Gateway/EPP 与 Kubernetes serving 组合
 
-Proxy 负责连接与流，EPP 选 endpoint，InferencePool 表达后端集合，Model Server 执行。[v0.10.0 release](https://github.com/llm-d/llm-d/releases/tag/v0.10.0)记录 KV-cache 仓库迁入 router、WVA 指南废弃及组件版本表；[[src-llm-d-architecture]]、[[src-llm-d-router-architecture]]、[[src-llm-d-kv-cache-architecture]] 反映早期仓库划分。迁移需核对镜像、chart、CRD 和插件配置，不能只升级总项目 tag。
+Proxy 负责连接与流，EPP 选 endpoint，InferencePool 表达后端集合，Model Server 执行。v1.1.0 部署需对齐镜像、chart、CRD 与插件配置。Router 内的 KV indexer 用 engine 事件维护选点元数据，offload 由 engine connector 实现。WVA 迁移需检查 EPP 指标与 KEDA/HPA 目标，P/D 还需检查角色各自的扩缩配置。早期仓库划分见 [[src-llm-d-architecture]]、[[src-llm-d-router-architecture]] 与 [[src-llm-d-kv-cache-architecture]]。配置入口见 [[llm-d]] 与 [v1.1.0 发布说明](https://github.com/llm-d/llm-d/releases/tag/v1.1.0)。
 
 ### [[aibrix]]：多引擎 fleet 的组合式运维
 

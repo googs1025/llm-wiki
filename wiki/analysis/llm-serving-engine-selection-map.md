@@ -1,7 +1,7 @@
 ---
 title: LLM Serving / 推理引擎选型地图
 tags: [llm-inference, llm-serving, kv-cache, selection, ai-infra]
-date: 2026-10-03
+date: 2026-12-07
 sources: [src-dynamo-architecture, src-sglang-architecture, src-skypilot-architecture, src-k8s-gpu-device-plugins-stars, src-vllm-architecture, src-aibrix-architecture, src-k8s-serving-stack-comparison]
 related: ["[[llm-inference-serving-project-map]]", "[[llm-inference]]", "[[vllm]]", "[[sglang]]", "[[dynamo]]", "[[llm-d]]", "[[paged-attention]]", "[[radix-attention]]", "[[disaggregated-serving]]", "[[kv-cache-offload]]", "[[aibrix]]", "[[inference-routing]]", "[[model-serving-operator]]", "[[continuous-batching]]", "[[llm-serving-performance]]", "[[llm-serving-reliability]]", "[[batch-inference]]"]
 ---
@@ -10,20 +10,20 @@ related: ["[[llm-inference-serving-project-map]]", "[[llm-inference]]", "[[vllm]
 
 选型从 workload 和 SLO 开始：先确定在线/批处理、输入输出分布、缓存重复与失败预算，再确认模型/硬件适配、engine、部署形态、routing/control plane 和运维约束。不存在统一最优栈；每层都应以真实负载的收益和运行成本决定是否加入。职责与控制面时序见 [[llm-inference-serving-project-map]]。
 
-## 当前上游核验（2026-10-03）
+## 上游核验记录
 
-以下 release 经官方 GitHub API 核验，日期为 UTC 发布日；文档观察以 2026-10-03 为准。旧 Source 保留原分析时点，不能用旧组件图或 latest 文档替代目标 release 的兼容矩阵。
+llm-d 与 Dynamo 于 2026-12-07 复核。vLLM、SGLang 与 AIBrix 各行保留 2026-10-03 的核验记录。发布日为 GitHub API UTC 日期。选型时以目标 release 的兼容矩阵、版本化文档和部署配置为准。
 
 | 项目 | 观察到的版本 | 本次选型证据与限制 |
 |------|----------------|----------------------|
 | [[vllm]] | [v0.30.0](https://github.com/vllm-project/vllm/releases/tag/v0.30.0)，2026-09-22 | [V1 latest 架构](https://docs.vllm.ai/en/latest/design/arch_overview/#v1-process-architecture)，checked 2026-10-03：API Server / Engine Core / GPU Workers 分进程，CPU 与 GPU 都需容量验证 |
 | [[sglang]] | [v0.5.21](https://github.com/sgl-project/sglang/releases/tag/v0.5.21)，2026-10-02 | [Scheduler](https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/managers/scheduler.py)、[ModelRunner](https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/model_executor/model_runner.py)、[RadixCache](https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/mem_cache/radix_cache.py)；[P/D 集成](https://github.com/sgl-project/sglang/blob/v0.5.21/docs/docs/advanced_features/pd_disaggregation.mdx)受版本/backend 约束 |
-| [[dynamo]] | [v1.5.0](https://github.com/ai-dynamo/dynamo/releases/tag/v1.5.0)，2026-09-21 | [dev 架构](https://docs.nvidia.com/dynamo/dev/knowledge-base/concepts/architecture)，checked 2026-10-03：模块化 request/event/discovery 与控制连接；该 release 的 vLLM/SGLang pins 与独立最新版不同 |
-| [[llm-d]] | [v0.10.0](https://github.com/llm-d/llm-d/releases/tag/v0.10.0)，2026-09-29；[架构文档](https://llm-d.ai/docs/architecture)仍显示 v0.9 latest | [dev 扩缩路径](https://llm-d.ai/docs/dev/architecture#autoscaling)，checked 2026-10-03：EPP metrics → KEDA/HPA，WVA deprecated；release 记录 WVA 指南废弃与组件迁移 |
+| [[dynamo]] | 2026-12-04，[v1.7.1](https://github.com/ai-dynamo/dynamo/releases/tag/v1.7.1) | vLLM `v0.33.0`、SGLang `v0.5.23`、TensorRT-LLM `v1.4.0rc2`；NIXL 随 backend 锁定，SGLang remote-prefill 取消和 LoRA + P/D 有限制，[v1.7.1 兼容性](https://docs.nvidia.com/dynamo/v1.7.1/reference/compatibility) |
+| [[llm-d]] | 2026-12-07，[v1.1.0](https://github.com/llm-d/llm-d/releases/tag/v1.1.0) | 标准镜像为 vLLM `v0.34.0`、SGLang `v0.5.23`，GKE 有两种 engine 的 Aggregated 与 P/D 测试项，部署按实际 accelerator overlay 核对，[release 测试矩阵](https://github.com/llm-d/llm-d/blob/v1.1.0/release/README.md#release-testing) |
 | [[aibrix]] | [v0.7.0](https://github.com/vllm-project/aibrix/releases/tag/v0.7.0)，2026-06-18 | 多引擎、P/D、Batch、HA Gateway 均进入比较范围；Console、Batch API、Resource Manager/Cloud GPU 保留 preview 提示 |
 
 > [!warning] Conflict
-> WVA 旧设计见 [[llm-d-workload-variant-autoscaler]]。2026-10-03 的 [llm-d dev 文档](https://llm-d.ai/docs/dev/architecture#autoscaling)明确 WVA deprecated，[v0.10.0 release](https://github.com/llm-d/llm-d/releases/tag/v0.10.0)确认指南废弃，但 v0.9 架构页仍并列 WVA 与 HPA/KEDA。新部署应核验目标 release 的 EPP/KEDA/HPA 配置，旧 Source 不作为当前默认方案。
+> [[llm-d-workload-variant-autoscaler]] 保存旧 WVA 设计。v0.10.0 废弃 WVA 指南，v1.1.0 按 EPP 信号接入 KEDA/HPA。P/D 采用 token-aware 或实验性的 uncached-concurrency 方案时，先核对角色指标和目标对象，再交接副本写入权。见 [v0.10.0 发布说明](https://github.com/llm-d/llm-d/releases/tag/v0.10.0)与 [v1.1.0 扩缩指南](https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/README.md)。
 
 ## F4 · Workload / SLO-first 选型决策树
 
@@ -77,8 +77,8 @@ flowchart TD
 |------|----------|----------|------------------|------------|
 | [[vllm]] | 目标模型/硬件可用，需要执行与 API 基线 | 必需模型、量化或 backend 特性未支持 | 低到中；镜像、权重、API、并行与监控；换 engine 需重验输出和缓存行为 | TTFT/ITL/goodput、CPU 配额、显存、稳定性与 [[paged-attention]] |
 | [[sglang]] | prefix reuse 或执行特性在目标流量上有收益 | 关键模型/硬件或高级特性组合未验证 | 低到中；重新调参和输出回归，P/D backend 增加复杂度 | [[radix-attention]] 命中收益、chunking/speculation 共存、尾延迟和取消 |
-| [[dynamo]] | 多节点 worker 协作、P/D 或 KV routing 值得集中协调 | 共置副本达标，或网络/运维成本超过收益 | 高；worker 集成、runtime、状态/传输、Planner/Operator 与观测 | 固定 backend pins，比较 aggregated/P/D，测试 transfer、failure 与 readiness |
-| [[llm-d]] | K8s 上需要 Gateway API、EPP、InferencePool 与智能路由 | 普通 Service/LB 足够，或缺 K8s/Gateway 运维条件 | 中到高；CRD/chart/Proxy/EPP 兼容及旧插件、WVA/KV-cache 迁移 | release 组件矩阵、信号时效、KEDA/HPA 所有权、fallback 与实际收益 |
+| [[dynamo]] | 多节点 worker 协作、P/D 或 KV routing 值得集中协调 | 共置副本达标，或网络/运维成本超过收益 | 高；worker 集成、runtime、传输、Planner/Operator 和 KVBM 迁移 | 固定 backend/NIXL，验证 P/D 的 handoff、取消与 readiness；Planner 先以 advisory 模式观察，再验证缩容 |
+| [[llm-d]] | K8s 上需要 Gateway API、EPP、InferencePool 与智能路由 | 普通 Service/LB 足够，或缺 K8s/Gateway 运维条件 | 中到高；CRD/chart/Proxy/EPP 兼容及旧插件、WVA/KV-cache 迁移 | 按 accelerator/connector 锁定版本，验证 EPP 指标、KEDA/HPA 写入权和缓存回退 |
 | [[aibrix]] | 路由、扩缩、model/adapter lifecycle 或多引擎 fleet 缺口明确 | 所需能力已有 owner，或 preview API 不能接受 | 中到高；按组件引入 controller/CRD/runtime，确认状态迁移与回滚 | engine 支持版本、HA 状态同步、controller 恢复、Batch/Console 成熟度 |
 
 不同层不能组成 engine 单选题。引擎先通过模型与 SLO 验收，外围层再处理其边界之外的问题；GPU 基础设施是所有组合的运行条件。跨云/K8s/Slurm 资源位置需求可另评估 [[src-skypilot-architecture|SkyPilot]]，当前范围见[官方 README](https://github.com/skypilot-org/skypilot)。
@@ -93,7 +93,7 @@ flowchart TD
 | Inference operations platform | engine + 选定 [[aibrix]] 组件 | fleet、autoscaling 或多引擎运维缺口明确 | 与已有 Gateway/autoscaler/operator 重复管理状态 | 中到高；组件级 CRD、runtime 与状态恢复 | reconciliation、升级/回滚、HA 与 replica ownership |
 | 异步 batch 服务 | engine + [[llm-d-batch-gateway]] 或 AIBrix Batch 等任务层 | 需要任务提交/查询/取消、文件 I/O 与 deadline 管理 | 只需本地离线执行，或 API 成熟度不符要求 | 中到高；持久队列、任务状态、结果、幂等与调度 | [[batch-inference]] 生命周期、重试、完成时限及在线流量隔离 |
 
-组合是候选设计，不代表任意版本交叉兼容。[Dynamo v1.5.0](https://github.com/ai-dynamo/dynamo/releases/tag/v1.5.0)的引擎依赖与本页独立 release 不同，[AIBrix v0.7.0](https://github.com/vllm-project/aibrix/releases/tag/v0.7.0)的 Batch API 仍有 preview 提示。混合平台前，逐项确认 request ownership、KV 契约、扩缩写入权、状态后端和升级顺序。
+组合部署按各平台的发布矩阵选择 engine。llm-d 的标准 vLLM `v0.34.0` 与 Dynamo 的 `v0.33.0` 分属不同测试组合，避免直接共用镜像或 P/D connector。Dynamo KVBM 用户先验证 host/disk offload 迁移与 NIXL handoff，llm-d 旧文件系统 offload 用户先验证 vLLM 的新 `fs` tier。混合平台前，逐项确认请求所有权、KV 契约、扩缩写入权、状态后端和升级顺序。见 [[dynamo]]、[[llm-d]]、[Dynamo v1.7.1 发布矩阵](https://github.com/ai-dynamo/dynamo/releases/tag/v1.7.1#key-dependencies)与 [llm-d v1.1.0 镜像矩阵](https://github.com/llm-d/llm-d/releases/tag/v1.1.0#model-server-images)。AIBrix Batch API 的 preview 提示见 [v0.7.0 发布说明](https://github.com/vllm-project/aibrix/releases/tag/v0.7.0)。
 
 ## 采用前的最小证据包
 

@@ -8,11 +8,11 @@ related: [[agentscope]], [[agent-memory]], [[agent-memory-selection-matrix]], [[
 
 # ReMe
 
-ReMe 是 [[agentscope]] 生态的 memory management toolkit。它同时提供文件优先的 ReMeLight 和更完整的 vector/service pipeline，把 personal memory、task memory、tool memory、working memory 拆成独立 summary / retrieve op。详见 [[src-reme-architecture]]。
+ReMe 是 [[agentscope]] 生态的 memory management toolkit。`v0.4.2.3` 以 Markdown workspace 保存记忆，提供 BM25、可选向量检索和 wikilink 展开。接入方式包括宿主集成、CLI、HTTP 和 MCP。见 [[agent-memory-selection-matrix]]。[v0.4.2.3 README](https://github.com/agentscope-ai/ReMe/blob/v0.4.2.3/README.md)
 
 ## 架构边界
 
-ReMe 关注的是 AgentScope 应用里的 context management 和跨 session 记忆，不是独立的通用记忆服务。ReMeLight 偏个人可读、可迁移、可手改；vector/service pipeline 偏规模化 agent 应用。
+ReMe 适合需要可编辑记忆的 AgentScope 应用和本地 Agent 工作区。早期实现包含文件优先的 ReMeLight 和 vector/service pipeline。下列设计来自 [[src-reme-architecture]] 所记录的早期快照。
 
 ## 关键设计
 
@@ -23,4 +23,4 @@ ReMe 关注的是 AgentScope 应用里的 context management 和跨 session 记�
 
 ## 选型判断
 
-AgentScope 内部应用优先看 ReMe；需要跨 framework、server、MCP 和插件生态的通用记忆层看 [[mem0]]；需要 Markdown source-of-truth + Milvus hybrid search 看 [[memsearch]]；需要 OpenClaw/Hermes 深度集成看 [[tencentdb-agent-memory]]。
+AgentScope 应用可先验证 ReMe 的工作区隔离、上下文压缩和按需召回。通用应用的记忆 SDK 可对照 [[mem0]]，Markdown 与 Milvus 方案见 [[memsearch]]，团队资产分发见 [[tencentdb-agent-memory]]。
