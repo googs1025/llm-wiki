@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from pypdf import PdfWriter
+from pypdf import PdfReader, PdfWriter
 
 
 BUILD_PATH = Path(__file__).resolve().parents[1] / "wiki" / "html-assets" / "build.py"
@@ -82,6 +82,22 @@ class TopicDownloadLinkTests(unittest.TestCase):
                 self.assertTrue(resolved_target.is_file())
                 accessible_label = aria_label or visible_text
                 self.assertIn(group["title"], accessible_label)
+                cover = PdfReader(expected_target).pages[0].extract_text()
+                cover_date = re.search(r"篇\s*·\s*(\d{4}-\d{2}-\d{2})", cover)
+                self.assertIsNotNone(cover_date)
+                self.assertEqual(visible_text, f"下载 PDF（导出于 {cover_date[1]}）")
+
+    def test_undated_pdf_link_does_not_claim_an_export_date(self):
+        groups = BUILD.build_topic_groups(BUILD.collect_page_meta())[:1]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            pdf_dir = Path(temp_dir)
+            writer = PdfWriter()
+            writer.add_blank_page(width=200, height=200)
+            writer.write(pdf_dir / f'{groups[0]["slug"]}.pdf')
+            with mock.patch.object(BUILD, "PDF_OUT", pdf_dir):
+                topic_grid = BUILD.render_topic_grid(groups)
+
+        self.assertIn("导出日期未标注", topic_grid)
 
 
 class TopicBookTests(unittest.TestCase):
@@ -499,6 +515,42 @@ class TopicExportTests(unittest.TestCase):
 
             self.assertEqual(sentinel.read_text(encoding="utf-8"), original)
 
+    def test_cli_refreshes_dates_when_a_batch_export_stops_partway(self):
+        first_snapshot = BUILD.PDF_OUT / "ai-agent-memory.pdf"
+        first_date = BUILD.topic_pdf_export_date(first_snapshot)
+        self.assertIsNotNone(first_date)
+        with tempfile.TemporaryDirectory(dir=BUILD.ROOT) as temp_dir:
+            wiki = Path(temp_dir) / "wiki"
+            assets = wiki / "html-assets"
+            assets.mkdir(parents=True)
+            (assets / "style.css").write_text("", encoding="utf-8")
+            (wiki / "index.md").write_text("# Wiki\n", encoding="utf-8")
+            output = wiki / "html"
+            pdf_dir = output / "pdf"
+
+            def export(group, _resolver):
+                if group["slug"] != "ai-agent-memory":
+                    raise RuntimeError("second PDF export failed")
+                pdf_dir.mkdir(parents=True)
+                target = pdf_dir / first_snapshot.name
+                target.write_bytes(first_snapshot.read_bytes())
+                return target
+
+            with (
+                mock.patch.multiple(BUILD, WIKI=wiki, OUT=output, PDF_OUT=pdf_dir),
+                mock.patch.object(BUILD, "export_topic_pdf", side_effect=export),
+                mock.patch.object(sys, "argv", [os.fspath(BUILD_PATH), "--pdf-topics"]),
+                mock.patch.object(sys, "stdout", io.StringIO()),
+                mock.patch.object(sys, "stderr", io.StringIO()) as stderr,
+                self.assertRaisesRegex(SystemExit, "2"),
+            ):
+                BUILD.main()
+
+            self.assertIn("second PDF export failed", stderr.getvalue())
+            homepage = (output / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f"导出于 {first_date}", homepage)
+            self.assertIn("导出日期未标注", homepage)
+
     def test_cli_dry_run_does_not_require_renderer_or_write_pdf(self):
         output = BUILD.PDF_OUT / "ai-agent-memory.pdf"
         existed_before = output.exists()
@@ -524,9 +576,6 @@ class TopicExportTests(unittest.TestCase):
         self.assertEqual(output.exists(), existed_before)
 
     def test_direct_cli_uses_inline_dependencies(self):
-        env = os.environ.copy()
-        env["UV_CACHE_DIR"] = "/private/tmp/llm-wiki-test-uv-cache"
-
         result = subprocess.run(
             [
                 os.fspath(BUILD_PATH),
@@ -537,7 +586,6 @@ class TopicExportTests(unittest.TestCase):
             check=False,
             capture_output=True,
             text=True,
-            env=env,
         )
 
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.util
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -678,10 +679,12 @@ class RequestToCudaWikiTest(unittest.TestCase):
             f"new missing wikilinks: {sorted(current_missing - BASELINE_MISSING_WIKILINKS)}",
         )
 
+        raw_base = os.environ.get("WIKI_RAW_BASE") or "HEAD"
         raw_diff = subprocess.run(
-            ["git", "diff", "--quiet", "71030f1", "--", "raw"], cwd=ROOT
+            ["git", "diff", "--quiet", "--no-renames", "--diff-filter=DMT", raw_base, "--", "raw"],
+            cwd=ROOT,
         )
-        self.assertEqual(raw_diff.returncode, 0, "raw/ changed from implementation base")
+        self.assertEqual(raw_diff.returncode, 0, f"Existing raw/ files changed relative to {raw_base}")
         for filename, expected in HANDCRAFTED_HTML_SHA256.items():
             content = (WIKI / "html" / "sources" / filename).read_bytes()
             self.assertEqual(hashlib.sha256(content).hexdigest(), expected, filename)

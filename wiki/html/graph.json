@@ -30,11 +30,11 @@
         "selection",
         "ai-agent"
       ],
-      "date": "2026-06-11",
-      "description": "Agent Memory 细分选型矩阵（claude-mem / agent-recall / agentmemory / PowerMem / memsearch / TencentDB-Agent-Memory）",
-      "degree": 17,
-      "inbound": 8,
-      "outbound": 9
+      "date": "2026-12-07",
+      "description": "对照应用记忆、框架内记忆和团队共享场景，包含 Mem0、ReMe 和 TencentDB Memory Hub。",
+      "degree": 18,
+      "inbound": 10,
+      "outbound": 14
     },
     {
       "id": "agent-memory-project-map",
@@ -48,11 +48,11 @@
         "ai-agent",
         "llm-infra"
       ],
-      "date": "2026-06-09",
+      "date": "2026-12-07",
       "description": "Agent Memory 项目地图（claude-mem / agent-recall / agentmemory / powermem / memsearch / TencentDB-Agent-Memory 横向对比与选型）",
       "degree": 17,
-      "inbound": 6,
-      "outbound": 11
+      "inbound": 7,
+      "outbound": 12
     },
     {
       "id": "agent-runtime-sandbox-selection-map",
@@ -181,10 +181,10 @@
         "selection"
       ],
       "date": "2026-06-11",
-      "description": "Code Semantic Search / Code RAG 对比地图（Claude Context / memsearch / Milvus / tree-sitter）",
-      "degree": 19,
+      "description": "用固定提交上的同一处改动，对照代码片段、调用关系、生成 Wiki 和可复现测试各自提供的证据。",
+      "degree": 20,
       "inbound": 13,
-      "outbound": 6
+      "outbound": 8
     },
     {
       "id": "coding-agent-selection-map",
@@ -318,11 +318,11 @@
         "autoscaling",
         "design-deep-dive"
       ],
-      "date": "2026-09-22",
-      "description": "HPA tolerance、container resource metrics、pod selection、scale from zero 和 external metric fallback 设计详解。",
-      "degree": 11,
+      "date": "2026-12-07",
+      "description": "HPA 设计与 KEP 状态，附 CPU 利用率和 llm-d 等待队列两个扩容案例。",
+      "degree": 13,
       "inbound": 6,
-      "outbound": 8
+      "outbound": 10
     },
     {
       "id": "kubernetes-in-place-pod-resize-design",
@@ -574,7 +574,7 @@
         "project-map",
         "ai-infra"
       ],
-      "date": "2026-10-03",
+      "date": "2026-12-07",
       "description": "LLM Serving 项目边界地图：用五个锚点项目对照 engine、routing、runtime、Kubernetes control plane 与 KV infrastructure，补齐 A4 控制面和 S3 就绪传播。",
       "degree": 47,
       "inbound": 21,
@@ -593,8 +593,8 @@
         "selection",
         "ai-infra"
       ],
-      "date": "2026-10-03",
-      "description": "从 workload / SLO 与实测瓶颈选择架构层和项目组合，明确避免条件、采用成本和验证项。",
+      "date": "2026-12-07",
+      "description": "按 workload、SLO、版本兼容和实测瓶颈选择 Serving 组合，链接到 llm-d 与 Dynamo 的版本证据。",
       "degree": 41,
       "inbound": 26,
       "outbound": 24
@@ -678,8 +678,8 @@
       ],
       "date": "2026-10-11",
       "description": "llm-d Proxy/EPP/InferencePool/coordinator 的 vLLM/SGLang aggregated/P-D 请求流。",
-      "degree": 12,
-      "inbound": 8,
+      "degree": 13,
+      "inbound": 9,
       "outbound": 10
     },
     {
@@ -1289,8 +1289,8 @@
       ],
       "date": "2026-10-11",
       "description": "KV 数据的分层驻留、迁移与恢复；Dynamo KVBM 为历史实现，当前 offload 需按 engine/connector 版本核验",
-      "degree": 42,
-      "inbound": 36,
+      "degree": 43,
+      "inbound": 37,
       "outbound": 20
     },
     {
@@ -1826,7 +1826,7 @@
         "plugin-system"
       ],
       "date": "2026-06-12",
-      "description": "",
+      "description": "Claude Code 插件的 manifest、hook、Skill 和 MCP 配置，以 PowerMem 插件为例。",
       "degree": 6,
       "inbound": 3,
       "outbound": 5
@@ -2031,8 +2031,8 @@
       ],
       "date": "2026-06-12",
       "description": "open-source DeepWiki/repo wiki generator（Next.js UI + Python API/tools + LiteLLM）",
-      "degree": 7,
-      "inbound": 4,
+      "degree": 8,
+      "inbound": 5,
       "outbound": 5
     },
     {
@@ -2089,8 +2089,8 @@
         "autoscaling",
         "nvidia"
       ],
-      "date": "2026-10-11",
-      "description": "NVIDIA distributed serving runtime：KV-aware routing、可选 P/D 与 Planner/Operator；v1.5.0 已弃用 KVBM，host/disk offload 转向 engine-native integrations。",
+      "date": "2026-12-07",
+      "description": "NVIDIA distributed serving runtime，提供 KV-aware routing、可选 P/D 和 Planner/Operator。v1.7.1 的引擎兼容范围与 KVBM 迁移见实体页。",
       "degree": 35,
       "inbound": 30,
       "outbound": 18
@@ -2169,7 +2169,7 @@
       "date": "2026-06-13",
       "description": "browser-side repo knowledge graph / Graph RAG / static analysis 项目",
       "degree": 10,
-      "inbound": 1,
+      "inbound": 2,
       "outbound": 9
     },
     {
@@ -2818,11 +2818,11 @@
         "inference-routing",
         "distributed-inference"
       ],
-      "date": "2026-10-11",
-      "description": "CNCF Sandbox 的 K8s routing/serving stack（Router/EPP + InferencePool + KV/P-D/autoscaling）",
-      "degree": 48,
-      "inbound": 41,
-      "outbound": 23
+      "date": "2026-12-07",
+      "description": "Kubernetes 推理路由与服务栈。v1.1.0 的标准引擎镜像、P/D 发布矩阵和 EPP → KEDA → HPA 路径见实体页。",
+      "degree": 50,
+      "inbound": 42,
+      "outbound": 24
     },
     {
       "id": "llm-d-batch-gateway",
@@ -3099,7 +3099,7 @@
       "date": "2026-06-12",
       "description": "通用 AI memory layer（SDK/server/OpenMemory/MCP/agent plugins）",
       "degree": 9,
-      "inbound": 3,
+      "inbound": 4,
       "outbound": 6
     },
     {
@@ -3611,7 +3611,7 @@
       "date": "2026-06-13",
       "description": "AgentScope 生态 memory toolkit（ReMeLight 文件记忆 + personal/task/tool/working memory pipeline）",
       "degree": 8,
-      "inbound": 1,
+      "inbound": 2,
       "outbound": 8
     },
     {
@@ -3777,11 +3777,11 @@
         "open-source",
         "tencent-cloud"
       ],
-      "date": "2026-06-07",
-      "description": "腾讯云出品的 OpenClaw / Hermes Agent 记忆插件（L0→L3 分层长期记忆 + Mermaid context offload + SQLite/TCVDB hybrid search）",
+      "date": "2026-12-07",
+      "description": "腾讯云团队 Memory Hub，管理可分配给 Agent 的记忆和知识资产；旧 OpenClaw / Hermes 插件有独立版本记录。",
       "degree": 17,
       "inbound": 10,
-      "outbound": 8
+      "outbound": 10
     },
     {
       "id": "tokscale",
@@ -5346,7 +5346,7 @@
       "date": "2026-06-12",
       "description": "mem0 架构（HEAD 2c796d1，通用 AI memory layer：Python SDK + TS SDK + self-host server/OpenMemory + MCP/CLI/agent plugins；核心检索走 ADD-only fact extraction、entity linking、BM25/semantic/entity fusion）",
       "degree": 11,
-      "inbound": 1,
+      "inbound": 2,
       "outbound": 10
     },
     {
@@ -5780,7 +5780,7 @@
       "date": "2026-06-12",
       "description": "ReMe 架构（HEAD f458566，AgentScope 生态 memory kit：ReMeLight 文件记忆 + vector/service pipeline + personal/task/tool/working memory summarization/retrieval）",
       "degree": 11,
-      "inbound": 1,
+      "inbound": 2,
       "outbound": 10
     },
     {
@@ -5926,8 +5926,8 @@
       ],
       "date": "2026-06-07",
       "description": "TencentDB-Agent-Memory 架构（v0.3.6 / HEAD f92b102，OpenClaw/Hermes 记忆插件，L0→L3 分层语义金字塔 + context offload + SQLite/TCVDB hybrid search）",
-      "degree": 9,
-      "inbound": 1,
+      "degree": 10,
+      "inbound": 2,
       "outbound": 9
     },
     {
@@ -6172,6 +6172,11 @@
     },
     {
       "source": "agent-memory-project-map",
+      "target": "agent-memory-selection-matrix",
+      "kind": "related"
+    },
+    {
+      "source": "agent-memory-project-map",
       "target": "agent-recall",
       "kind": "related"
     },
@@ -6252,6 +6257,11 @@
     },
     {
       "source": "agent-memory-selection-matrix",
+      "target": "mem0",
+      "kind": "related"
+    },
+    {
+      "source": "agent-memory-selection-matrix",
       "target": "memsearch",
       "kind": "related"
     },
@@ -6259,6 +6269,26 @@
       "source": "agent-memory-selection-matrix",
       "target": "powermem",
       "kind": "related"
+    },
+    {
+      "source": "agent-memory-selection-matrix",
+      "target": "reme",
+      "kind": "related"
+    },
+    {
+      "source": "agent-memory-selection-matrix",
+      "target": "src-mem0-architecture",
+      "kind": "wikilink"
+    },
+    {
+      "source": "agent-memory-selection-matrix",
+      "target": "src-reme-architecture",
+      "kind": "wikilink"
+    },
+    {
+      "source": "agent-memory-selection-matrix",
+      "target": "src-tencentdb-agent-memory-architecture",
+      "kind": "wikilink"
     },
     {
       "source": "agent-memory-selection-matrix",
@@ -7679,6 +7709,16 @@
       "source": "code-semantic-search-rag-map",
       "target": "code-semantic-search",
       "kind": "related"
+    },
+    {
+      "source": "code-semantic-search-rag-map",
+      "target": "deepwiki-open",
+      "kind": "wikilink"
+    },
+    {
+      "source": "code-semantic-search-rag-map",
+      "target": "gitnexus",
+      "kind": "wikilink"
     },
     {
       "source": "code-semantic-search-rag-map",
@@ -10882,6 +10922,16 @@
     },
     {
       "source": "kubernetes-hpa-autoscaling-design",
+      "target": "llm-d",
+      "kind": "related"
+    },
+    {
+      "source": "kubernetes-hpa-autoscaling-design",
+      "target": "llm-d-inference-request-flow",
+      "kind": "related"
+    },
+    {
+      "source": "kubernetes-hpa-autoscaling-design",
       "target": "llm-d-workload-variant-autoscaler",
       "kind": "related"
     },
@@ -11923,6 +11973,11 @@
     {
       "source": "llm-d",
       "target": "kubeai",
+      "kind": "wikilink"
+    },
+    {
+      "source": "llm-d",
+      "target": "kv-cache-offload",
       "kind": "wikilink"
     },
     {
@@ -18933,6 +18988,16 @@
     {
       "source": "tencentdb-agent-memory",
       "target": "agent-memory",
+      "kind": "related"
+    },
+    {
+      "source": "tencentdb-agent-memory",
+      "target": "agent-memory-project-map",
+      "kind": "related"
+    },
+    {
+      "source": "tencentdb-agent-memory",
+      "target": "agent-memory-selection-matrix",
       "kind": "related"
     },
     {

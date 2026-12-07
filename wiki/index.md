@@ -55,6 +55,7 @@ date: 2026-10-12
 ### Coding Agent / Agent 生态
 - [[claude-code]] — Anthropic 出品的 CLI AI Agent，提供 Lifecycle Hook 插件机制
 - [[claude-agent-sdk]] — `@anthropic-ai/claude-agent-sdk`，Agent 编程 SDK
+- [[claude-code-plugin]] — Claude Code 插件的 manifest、hook、Skill 和 MCP 配置，以 PowerMem 插件为例。
 - [[codex]] — OpenAI Codex CLI，Rust terminal coding agent（approval/sandbox/AGENTS.md/patch 工具链）
 - [[pi]] — TypeScript agent harness monorepo（统一 LLM provider API + agent core + coding CLI + TUI）
 - [[oh-my-pi]] — Pi fork 的强工具 coding-agent 产品（LSP/DAP/hashline/browser/subagents/memory）
@@ -87,17 +88,17 @@ date: 2026-10-12
 - [[mem0]] — 通用 AI memory layer（SDK/server/OpenMemory/MCP/agent plugins）
 - [[agent-recall]] — 本地优先的 MCP-native Agent 记忆库（SQLite + scope hierarchy + AI briefing）
 - [[memsearch]] — Zilliz 出品的跨平台 AI coding agent 语义记忆系统（Markdown source-of-truth + Milvus hybrid search + progressive recall）
-- [[tencentdb-agent-memory]] — 腾讯云出品的 OpenClaw / Hermes Agent 记忆插件（L0→L3 分层长期记忆 + Mermaid context offload + SQLite/TCVDB hybrid search）
+- [[tencentdb-agent-memory]] — 腾讯云团队 Memory Hub，管理可分配给 Agent 的记忆和知识资产；旧 OpenClaw / Hermes 插件有独立版本记录。
 - [[agentmemory]] — Rohit Ghumare 出品的本地化跨 Agent 记忆服务（TS + iii-engine + SQLite，三流 RRF + 零 LLM 默认）
 - [[mcp-lifecycle-operator]] — MCP Lifecycle Operator 用声明式 API 部署、管理和安全滚动 MCP Servers，把 Agent tool server 生命周期放进 Kubernetes control plane。
 
 ### LLM Serving / AI Gateway
-- [[dynamo]] — NVIDIA distributed serving runtime：KV-aware routing、可选 P/D 与 Planner/Operator；v1.5.0 已弃用 KVBM，host/disk offload 转向 engine-native integrations。
+- [[dynamo]] — NVIDIA distributed serving runtime，提供 KV-aware routing、可选 P/D 和 Planner/Operator。v1.7.1 的引擎兼容范围与 KVBM 迁移见实体页。
 - [[vllm]] — engine 层的高吞吐 LLM 推理引擎（UC Berkeley，PagedAttention 创始者，Dynamo backend 之一）
 - [[sglang]] — engine 层的高性能 LLM 推理引擎（LMSYS，RadixAttention 创始者，Dynamo backend 之一）
 - [[kvcached]] — vLLM/SGLang 的 GPU VMM KV memory plugin：稳定虚拟 tensor + 按需 physical page backing，用于同卡多模型弹性显存共享
 - [[aibrix]] — K8s inference control plane（gateway/routing/autoscaling/LoRA/KV events）
-- [[llm-d]] — CNCF Sandbox 的 K8s routing/serving stack（Router/EPP + InferencePool + KV/P-D/autoscaling）
+- [[llm-d]] — Kubernetes 推理路由与服务栈。v1.1.0 的标准引擎镜像、P/D 发布矩阵和 EPP → KEDA → HPA 路径见实体页。
 - [[llm-d-router]] — llm-d 智能入口层，用 EPP filters/scorers/scrapers 对 InferencePool endpoints 做选择。
 - [[llm-d-kv-cache]] — KV locality index / scorer 历史组件入口；llm-d v0.10.0 已迁入 [[llm-d-router]]，旧页保留迁移前的边界与证据。
 - [[llm-d-batch-gateway]] — llm-d OpenAI Batch API / 离线推理控制面（API server + PostgreSQL/Redis/Object Store + processor/GC）
@@ -332,7 +333,8 @@ date: 2026-10-12
 - [[kubernetes-workload-gang-scheduling-design]] — M5-B L1 入口：D1–D5 串联 Workload → Admission → Placement → Capacity、生命周期与失败边界，并保留 Workload/PodGroup 的 KEP 演进。
 - M5-B 阅读路径：[[kubernetes-workload-gang-scheduling-design]] → [[kubernetes-scheduler-core-design]] → [[jobset]] / [[lws]] → [[kueue]] → [[scheduler-plugins]] → [[karpenter]]。
 - [[kubernetes-dra-design-deep-dive]] — M5-C DRA 下钻：分项 feature stage、Claim allocation/binding、kubelet Prepare/CDI/release 与失败恢复，保留历史 KEP 演进。
-- [[kubernetes-hpa-autoscaling-design]] — HPA tolerance、container resource metrics、pod selection、scale from zero 和 external metric fallback 设计详解。
+- [[kubernetes-hpa-autoscaling-design]] — HPA 设计与 KEP 状态，附 CPU 利用率和 llm-d 等待队列两个扩容案例。
+- HPA 阅读路径：[[metrics-server]] / [[prometheus-adapter]] → [[kubernetes-hpa-autoscaling-design]] → [[llm-d]]。
 - [[kubernetes-in-place-pod-resize-design]] — Pod `/resize`、资源状态机、Pod-level resources、static CPU manager 和 resize preemption 设计详解。
 - [[kubernetes-node-runtime-observability-security-design]] — kubelet/CRI、resource managers、sidecar lifecycle、user namespace/rootless kubelet、CRI stats、PSI 和 resource health 设计详解。
 - [[agent-memory-project-map]] — Agent Memory 项目地图（claude-mem / agent-recall / agentmemory / powermem / memsearch / TencentDB-Agent-Memory 横向对比与选型）
@@ -354,12 +356,12 @@ date: 2026-10-12
 - [[kvcached-integration-implementation-guide]] — KVCacheD × SGLang × vLLM 集成与实验手册：版本锁定、安装验证、同/跨引擎共置、prefix/limit、TP/PP、故障注入、正确性与升级流程。
 - [[ai-agent-frameworks-map]] — AI Agent Frameworks 项目地图（coding agent / framework / MCP / skills / memory / runtime 分层）
 - [[coding-agent-selection-map]] — Coding Agent / Personal Agent 选型地图（Claude Code / OpenCode / OpenClaude / NemoClaw / nanobot）
-- [[agent-memory-selection-matrix]] — Agent Memory 细分选型矩阵（claude-mem / agent-recall / agentmemory / PowerMem / memsearch / TencentDB-Agent-Memory）
+- [[agent-memory-selection-matrix]] — 对照应用记忆、框架内记忆和团队共享场景，包含 Mem0、ReMe 和 TencentDB Memory Hub。
 - [[agent-runtime-sandbox-selection-map]] — Agent Runtime / Sandbox 细分选型地图（agent-sandbox / OpenKruise Agents / AgentCube / OpenShell / NemoClaw / HiClaw / AgentScope / agentgateway）
-- [[llm-serving-engine-selection-map]] — 从 workload / SLO 与实测瓶颈选择架构层和项目组合，明确避免条件、采用成本和验证项。
+- [[llm-serving-engine-selection-map]] — 按 workload、SLO、版本兼容和实测瓶颈选择 Serving 组合，链接到 llm-d 与 Dynamo 的版本证据。
 - [[mcp-gateway-tooling-map]] — MCP Server / Tool Gateway 对比地图（FastMCP / GitHub MCP / Playwright MCP / kubectl MCP / agentgateway / Plano）
 - [[agent-skills-plugin-system-map]] — Agent Skills / Plugin System 对比地图（plugin / skill / MCP tool 三种扩展形态）
-- [[code-semantic-search-rag-map]] — Code Semantic Search / Code RAG 对比地图（Claude Context / memsearch / Milvus / tree-sitter）
+- [[code-semantic-search-rag-map]] — 用固定提交上的同一处改动，对照代码片段、调用关系、生成 Wiki 和可复现测试各自提供的证据。
 - [[agent-framework-programming-model-map]] — Agent Framework 编程模型对比地图（LangGraph / LangChain / Dify / AgentScope / Eino / ADK / AutoGen / CrewAI）
 - [[github-stars-ingest-candidates]] — GitHub Stars 下一批摄入候选清单（P0-P2：agent-substrate / AgentScope Runtime / mem0 / Codex / llm-d / AI Gateway / K8s GPU 等）
 - [[github-stars-backlog-implementation-map]] — GitHub Stars P0-P2 实现地图（把 backlog 项目落到 runtime/memory/coding agent/serving/gateway/AI Ops/code graph/GPU 正式选型结构）
@@ -384,9 +386,7 @@ date: 2026-10-12
 - OpenKruise P2 支撑材料：charts / API definition repos / openkruise.io docs，可随主项目摄入时引用。
 - aws-load-balancer-controller — 用户明确暂不需要；网络 P0/P1 其余候选已建页
 - aws-ebs-csi-driver / aws-efs-csi-driver — 用户明确暂不需要；存储 P0/P1 其余候选已建页
-- 调度/队列/弹性 P0/P1 候选已建页：[[kueue]] / [[karpenter]] / [[scheduler-plugins]] / [[descheduler]] / [[kwok]] / [[node-feature-discovery]]
 - usage-metrics-collector — P2 容量/使用率指标候选；metrics-server/prometheus-adapter/inference-perf 已建页
-- 计算/runtime/分布式 workload P0/P1 候选已建页：[[kind]] / [[kubespray]] / [[cri-tools]] / [[security-profiles-operator]] / [[lws]] / [[jobset]]
 - opentelemetry — 可观测性框架
 - ebpf — 内核级可编程技术
 - ingress-nginx — 已退役的 K8s 入口控制器
@@ -395,7 +395,6 @@ date: 2026-10-12
 - prometheus — 监控系统
 - serverless-wasm — Serverless 与 WebAssembly
 - platform-engineering — 平台工程
-- kueue — K8s 多租户作业队列（agent-sandbox examples 用 v1beta2）
 - cilium — eBPF CNI，扩展 NetworkPolicy 到 L7（agent-sandbox examples 用作 Unmanaged 模式后端）
 - envoy — Istio / agentgateway 数据面对照（agentgateway 实现 Envoy xDS 协议但数据面是 Rust 自家实现）
 - a2a-protocol — Google Agent-to-Agent 协议（agentgateway A2A gateway 代理对象）

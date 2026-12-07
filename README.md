@@ -90,6 +90,8 @@ wiki/           # LLM 生成和维护的知识页
 
 PDF 输出到 `wiki/html/pdf/`，因此本地 HTML 与 GitHub Pages 使用相同的下载路径；全部主题导出会刷新首页四个主题对应的四份下载文件。为了让不同操作系统上的字体选择可重现，构建使用 `wiki/html-assets/fonts/` 中锁定版本的 OFL Noto CJK、Noto Sans Mono CJK、Noto Sans Symbols 2 和 Noto Emoji；字体来源、commit 与校验值见该目录的 `README.md`。
 
+首页下载链接显示对应 PDF 封面的导出日期。一次只导出一个主题时，其余主题继续提供已有快照。PDF 里的 Mermaid 图以可复制的图源呈现，网页版会渲染图示。
+
 ## 当前关注方向
 
 - AI Agent 长期记忆：采集、压缩、检索、注入、scope 隔离与事实一致性。

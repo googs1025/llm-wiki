@@ -37,6 +37,7 @@ from pathlib import Path
 
 import markdown as md
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 WIKI = ROOT / "wiki"
@@ -1309,6 +1310,17 @@ def is_complete_pdf(path: Path) -> bool:
         return False
 
 
+def topic_pdf_export_date(path: Path) -> date | None:
+    """Read the date printed on the cover of this downloadable snapshot."""
+    try:
+        with path.open("rb") as stream:
+            cover = PdfReader(stream, strict=True).pages[0].extract_text()
+        match = re.search(r"(?m)^\s*\d+\s*篇\s*·\s*(\d{4}-\d{2}-\d{2})\s*$", cover)
+        return date.fromisoformat(match[1]) if match else None
+    except (OSError, PdfReadError, IndexError, ValueError):
+        return None
+
+
 def render_root_navigation(
     resolver: Resolver,
     order: list[tuple[str, str]],
@@ -1760,9 +1772,14 @@ def render_topic_grid(topic_groups: list[dict[str, object]]) -> str:
             f'<a href="{esc(p.href)}">{esc(p.title)}</a>'
             for p in links
         )
+        pdf_name = f'{group["slug"]}.pdf'
+        exported_on = topic_pdf_export_date(PDF_OUT / pdf_name)
+        pdf_date = f"导出于 {exported_on.isoformat()}" if exported_on else "导出日期未标注"
+        pdf_text = f"下载 PDF（{pdf_date}）"
+        pdf_label = f'{pdf_text} · {group["title"]}'
         pdf_link = (
-            f'<a class="topic-pdf-link" href="pdf/{esc(group["slug"])}.pdf">'
-            f'下载 {esc(group["title"])} PDF</a>'
+            f'<a class="topic-pdf-link" href="pdf/{esc(pdf_name)}" aria-label="{esc(pdf_label)}">'
+            f'{esc(pdf_text)}</a>'
         )
         cards.append(
             '<section class="topic-card">'
@@ -2656,6 +2673,19 @@ def main() -> int:
         else:
             stats["skipped"] += 1
 
+    # Read the newly exported PDFs when labeling the download links below.
+    pdf_error = None
+    try:
+        for topic in selected_topics:
+            output_path = PDF_OUT / f"{topic['slug']}.pdf"
+            if args.dry_run:
+                print(f"  would write: {output_path.relative_to(ROOT)}")
+            else:
+                export_topic_pdf(topic, resolver)
+                print(f"  ✓ {output_path.relative_to(ROOT)}")
+    except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+        pdf_error = exc
+
     # Site index
     dst = OUT / "index.html"
     stats["total"] += 1
@@ -2696,16 +2726,8 @@ def main() -> int:
     else:
         stats["skipped"] += 1
 
-    try:
-        for topic in selected_topics:
-            output_path = PDF_OUT / f"{topic['slug']}.pdf"
-            if args.dry_run:
-                print(f"  would write: {output_path.relative_to(ROOT)}")
-            else:
-                export_topic_pdf(topic, resolver)
-                print(f"  ✓ {output_path.relative_to(ROOT)}")
-    except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
-        ap.error(str(exc))
+    if pdf_error is not None:
+        ap.error(str(pdf_error))
 
     print(
         f"\nDone. wrote {stats['written']} · skipped {stats['skipped']} (hand-crafted) · total {stats['total']}"

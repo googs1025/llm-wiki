@@ -3,13 +3,16 @@ name: Deploy wiki to GitHub Pages
 on:
   push:
     branches: [main]
-    # Rebuild Pages when wiki content or the Pages workflow changes.
     paths:
       - "wiki/**"
+      - "raw/**"
+      - "tests/**"
       - ".github/workflows/pages.yml"
   pull_request:
     paths:
       - "wiki/**"
+      - "raw/**"
+      - "tests/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -27,12 +30,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Install uv
         uses: astral-sh/setup-uv@v3
 
+      - name: Set up Node.js for Mermaid tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Build HTML from markdown
         run: uv run --with markdown wiki/html-assets/build.py
+
+      - name: Check wiki content and generated output
+        env:
+          WIKI_RAW_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$WIKI_RAW_BASE" =~ ^0+$ ]]; then
+            unset WIKI_RAW_BASE
+          elif [[ -n "$WIKI_RAW_BASE" ]] && ! git cat-file -e "${WIKI_RAW_BASE}^{commit}"; then
+            git fetch --no-tags --depth=1 origin "$WIKI_RAW_BASE"
+          fi
+          uv run --no-project --with markdown==3.10.2 --with pypdf==6.19.0 python -m unittest discover -s tests
+          uv run --no-project --with markdown==3.10.2 --with pypdf==6.19.0 python -m unittest discover -s wiki/html-assets
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

@@ -14,7 +14,7 @@
   <a class="brand" href="../index.html"><span class="brand-dot"></span>llm-wiki</a>
   <span class="meta">wiki · analysis</span>
   <span class="spacer"></span>
-  <span class="meta">2026-09-22</span>
+  <span class="meta">2026-12-07</span>
   <button id="theme-toggle" aria-label="切换主题">🌓 主题</button>
 </header>
 
@@ -23,11 +23,11 @@
 
   <header class="page-header">
     <h1>Kubernetes HPA Autoscaling Design</h1>
-    <p class="page-meta">2026-09-22 · 来源：src-kubernetes-keps-design-tracking.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/4951-configurable-hpa-tolerance/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/2021-scale-from-zero/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/5679-external-metric-fallback/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/1610-container-resource-autoscaling/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/5325-hpa-pod-selection-accuracy/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/5030-attach-limit-autoscaler/README.md</p>
+    <p class="page-meta">2026-12-07 · 来源：src-kubernetes-keps-design-tracking.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/4951-configurable-hpa-tolerance/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/2021-scale-from-zero/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/5679-external-metric-fallback/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/1610-container-resource-autoscaling/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/5325-hpa-pod-selection-accuracy/README.md、/Users/zhenyu.jiang/enhancements/keps/sig-autoscaling/5030-attach-limit-autoscaler/README.md</p>
     <div class="tags"><span class="tag">analysis</span><span class="tag">kubernetes</span><span class="tag">kep</span><span class="tag">sig-autoscaling</span><span class="tag">hpa</span><span class="tag">metrics</span><span class="tag">autoscaling</span><span class="tag">design-deep-dive</span></div>
   </header>
 
-  <p>这页拉出 <code>sig-autoscaling</code> 中最值得详细讲解的一组设计文档：HPA tolerance、container resource metrics、pod selection accuracy、scale from zero、external metric fallback，以及 Cluster Autoscaler 的 attach limit integration。逐个 KEP 的 Alpha/Beta/GA、是否实现和 feature gate 见 <a class="wikilink" href="../analysis/kubernetes-keps-implementation-matrix.html">kubernetes-keps-implementation-matrix</a>。</p>
+  <p>本页梳理 HPA tolerance、container resource metrics、Pod 选择、从零扩容、外部指标兜底，以及 Cluster Autoscaler 的 CSI 挂载上限。两个案例沿指标、<code>/scale</code>、Pod 就绪与流量入口追踪一次扩容。更多提案见 <a class="wikilink" href="../analysis/kubernetes-keps-implementation-matrix.html">kubernetes-keps-implementation-matrix</a>。</p>
 <h2 id="一句话定位">一句话定位</h2>
 <p>这组 KEP 的共同目标是让 HPA 从“基于粗粒度全局参数和 selector 的普通副本数调节器”，变成更可解释、更可靠、更适合高成本 workload 的 autoscaling 控制面。</p>
 <h2 id="hpa-的设计问题">HPA 的设计问题</h2>
@@ -52,7 +52,7 @@
 <li>GPU/LLM serving workload 的每个副本很贵，scale-down tolerance 又不能太激进。</li>
 <li>scale-up 和 scale-down 通常应该有不同策略。</li>
 </ul>
-<p>新字段让 workload owner 可以对单个 HPA 配置 scale-up 和 scale-down 的容忍区间。字段缺省时仍使用全局默认值，因此兼容性好。</p>
+<p>新字段让 workload owner 可以对单个 HPA 配置 scale-up 和 scale-down 的容忍区间。字段缺省时沿用全局默认值。该能力在 Kubernetes v1.35 进入 Beta 并默认开启，v1.37 成为 GA。 <a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#tolerance">HPA tolerance 文档</a></p>
 <p>设计取舍：它没有改变 HPA 算法，只是把一个已有参数从 cluster-wide 下放到 workload-level。这种 KEP 风险小、收益明确。</p>
 <h2 id="container-resource-autoscaling">Container Resource Autoscaling</h2>
 <p><code>1610-container-resource-autoscaling</code> 解决的是 sidecar 干扰。传统 resource metrics 以 Pod 为单位聚合，适合“Pod 中只有一个主要业务容器”的假设。但现在常见 Pod 包含：</p>
@@ -63,10 +63,10 @@
 <li>proxy 或 adapter sidecar</li>
 </ul>
 <p>如果 HPA 读 Pod 总 CPU/memory，主容器压力会被 sidecar 稀释，或者 sidecar 抖动会误导扩缩容。</p>
-<p>Container resource metrics 让 HPA 指定某个 container 的 CPU/memory 作为 scaling 信号。它把指标目标从“Pod 总和”改成“业务容器”。这对 LLM inference、agent runtime、带 proxy 的 serving workload 很关键。</p>
+<p><code>ContainerResource</code> 让 HPA 只用指定容器的 CPU 或内存作为扩缩容信号，Kubernetes v1.30 起为 GA。 <a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#container-resource-metrics">Container resource metrics 文档</a></p>
 <h2 id="pod-selection-accuracy">Pod Selection Accuracy</h2>
 <p><code>5325-hpa-pod-selection-accuracy</code> 的问题更隐蔽：HPA 通常先用 target workload 的 label selector 找 Pod。但 label 不等于 ownership。不同 controller、canary、历史 Pod 或同 label workload 都可能被选中。</p>
-<p>它提出 <code>SelectionStrategy</code>：</p>
+<p>KEP 提议增加 <code>SelectionStrategy</code>。截至 v1.37.3，发布版 HPA API 仍按目标的 selector 选 Pod。 <a href="https://github.com/kubernetes/enhancements/tree/master/keps/sig-autoscaling/5325-hpa-pod-selection-accuracy">KEP 5325</a> · <a href="https://github.com/kubernetes/kubernetes/blob/v1.37.3/staging/src/k8s.io/api/autoscaling/v2/types.go">v1.37.3 HPA API</a></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -88,17 +88,17 @@
 <p><code>OwnerReference</code> 需要 controller 做额外 API 查询，因此设计里包含 cache、TTL、fallback 行为。如果 ownership 检查失败，系统回退到默认 selector 行为，避免因为 RBAC 或 API 错误导致 autoscaling 完全失效。</p>
 <p>这条 KEP 的本质是：HPA 的准确性依赖“指标分母是否正确”。如果 Pod 集合错了，再精细的 metrics 和算法都没用。</p>
 <h2 id="scale-from-zero">Scale From Zero</h2>
-<p><code>2021-scale-from-zero</code> 让 HPA 支持基于 object/external metrics 从 0 副本启动。它明确不支持 resource metrics 从 0 启动，因为 CPU/memory 需要运行中的 Pod 才能测量。</p>
+<p><code>2021-scale-from-zero</code> 让原生 HPA 基于 Object 或 External 指标从 0 副本启动。CPU 和内存指标需要有运行中的 Pod。该能力在 v1.36 仍为 Alpha 且默认关闭，v1.37 进入 Beta 并默认开启。 <a href="https://v1-36.docs.kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/">v1.36 Feature Gates</a> · <a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#scaling-to-and-from-zero">v1.37 从零扩容文档</a></p>
 <p>关键设计点：</p>
 <ul>
 <li>允许 <code>minReplicas: 0</code>。</li>
 <li>引入 HPA status condition 表达 <code>ScaledToZero</code>。</li>
 <li>当 HPA 自己把 workload 从 1 缩到 0 时记录条件。</li>
-<li>当外部/object metric 表明需要恢复时，从 0 扩到 1 并清掉条件。</li>
+<li>当 Object 或 External 指标表明需要恢复时，从 0 扩到正副本数并更新条件。</li>
 </ul>
 <p>为什么需要 condition？因为在 Kubernetes 里 <code>replicas: 0</code> 也可能是用户手动暂停 workload。如果 HPA 看到 0 就自动拉起，会破坏用户意图；如果永远不拉起，又无法实现 scale-from-zero。<code>ScaledToZero</code> 用状态区分“这是 HPA 自动缩到 0”还是“用户手动设置为 0”。</p>
 <h2 id="external-metric-fallback">External Metric Fallback</h2>
-<p><code>5679-external-metric-fallback</code> 处理外部指标不可用。外部指标经常来自 CloudWatch、Prometheus adapter、队列系统、第三方监控或 SaaS API，这些系统不在 Kubernetes 控制面直接掌控内。</p>
+<p><code>5679-external-metric-fallback</code> 提议在外部指标不可用时为原生 HPA 增加兜底。截至 v1.37.3，HPA API 与 feature gate 注册表都未提供这项提案中的配置。KEDA 的 <code>ScaledObject.spec.fallback</code> 是其自身的机制。 <a href="https://github.com/kubernetes/enhancements/tree/master/keps/sig-autoscaling/5679-external-metric-fallback">KEP 5679</a> · <a href="https://github.com/kubernetes/kubernetes/blob/v1.37.3/staging/src/k8s.io/api/autoscaling/v2/types.go">v1.37.3 HPA API</a> · <a href="https://keda.sh/docs/2.21/reference/scaledobject-spec/#fallback">KEDA fallback</a></p>
 <p>设计选择：</p>
 <ul>
 <li>fallback 只用于 external metrics。</li>
@@ -116,7 +116,6 @@
 pod selection
   |
   +-- label selector
-  +-- optional owner-reference filtering
   |
 replica calculation
   |
@@ -127,10 +126,28 @@ replica calculation
 multi-metric merge
   |
   +-- max desired replicas
-  +-- fallback desired replicas can join here
   |
 scale subresource update
 </code></pre>
+<h2 id="两个扩容案例">两个扩容案例</h2>
+<p>以下均以 Kubernetes <code>v1.36.6</code> 为目标。副本数和负载采样用于推演，假设相关时序完整、扩容策略允许，结论需要在目标集群验证。</p>
+<h3 id="http-api-通过-cpu-利用率扩容">HTTP API 通过 CPU 利用率扩容</h3>
+<p>Deployment <code>checkout-api</code> 有 3 个已就绪的单容器 Pod，每个请求 <code>500m</code> CPU，当前分别使用 <code>420m</code>、<code>450m</code> 和 <code>480m</code>。HPA 使用 <code>autoscaling/v2</code>、<code>Resource</code> 类型的 <code>cpu</code> 指标，目标为 <code>averageUtilization: 60</code>，副本范围为 2–10。</p>
+<ol>
+<li>kubelet 暴露 <code>/metrics/resource</code>，<a class="wikilink" href="../entities/metrics-server.html">metrics-server</a> <code>v0.9.1</code> 聚合后由 <code>metrics.k8s.io/v1beta1</code> 提供给 HPA。CPU 利用率按 requests 计算，这轮是 <code>1350m / 1500m = 90%</code>。 <a href="https://github.com/kubernetes-sigs/metrics-server/tree/v0.9.1">metrics-server v0.9.1</a> · <a href="https://v1-36.docs.kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#support-for-resource-metrics">HPA 资源指标</a></li>
+<li>HPA 计算 <code>ceil(3 × 90 / 60) = 5</code>，经 tolerance 和扩容策略校验后，把 Deployment 的 <code>/scale</code> 设为 5。Deployment 和 ReplicaSet 控制器随后创建两个 Pod。 <a href="https://v1-36.docs.kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#how-does-a-horizontalpodautoscaler-work">HPA 工作原理</a></li>
+<li>新 Pod 通过应用 readiness probe 后变为 Ready。对于默认不发布未就绪地址且 selector 匹配的 <code>checkout-api</code> Service，EndpointSlice 控制器把新增端点标记为可接流量。 <a href="https://v1-36.docs.kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">EndpointSlice 条件</a></li>
+</ol>
+<p><strong>排障。</strong> 如果 <code>kubectl top pods -l app=checkout-api</code> 能看到 CPU，但 <code>kubectl describe hpa checkout-api</code> 显示 <code>FailedGetResourceMetric</code>，检查 Deployment 模板的 <code>resources.requests.cpu</code>。有用量而缺请求值时，控制器仍无法计算 <code>Utilization</code>。 <a href="https://v1-36.docs.kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#algorithm-details">HPA 资源指标算法</a></p>
+<h3 id="llm-d-推理池通过-epp-等待队列扩容">llm-d 推理池通过 EPP 等待队列扩容</h3>
+<p>使用 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> <code>v1.1.0</code> 的 KEDA + EPP queue overlay、KEDA <code>v2.21.1</code> 与指南中的 Prometheus 采集。KEDA 2.21 的上游测试范围覆盖 Kubernetes v1.34–v1.36。该版本指南默认使用 inflight 指标。本例显式选择 <code>SIGNAL=queue</code> 并启用 EPP 的 <code>flowControl</code>。 <a href="https://keda.sh/docs/2.21/operate/cluster/#kubernetes-compatibility">KEDA 兼容矩阵</a> · <a href="https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/keda-epp/README.md">llm-d v1.1.0 指南</a></p>
+<ol>
+<li>EPP 暴露 <code>llm_d_epp_flow_control_queue_size</code>，表示在 EPP 等待后端容量的请求。Prometheus 抓取 EPP 的 <code>/metrics</code>。按照 overlay 用命名空间、EPP Service 和模型标签隔离该池，PromQL 汇总为一个值。假设 3 个模型 Pod 已就绪，本轮测得等待请求总数 5，另一个 running trigger 测得 42 个正在执行的请求。 <a href="https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/keda-epp/optimized-baseline/overlays/k8s/queue/scaledobject.yaml">发布版 queue overlay</a></li>
+<li>KEDA 的 Prometheus scaler 查询 Prometheus 并将结果提供给 <code>external.metrics.k8s.io/v1beta1</code>。它根据 <code>ScaledObject</code> 生成并管理一个 HPA。overlay 的两个 <code>AverageValue</code> 目标分别为 1 和 16，HPA 得到 <code>ceil(5 / 1) = 5</code> 和 <code>ceil(42 / 16) = 3</code> 的候选值，取较大的 5。经过 1–8 副本边界、稳定窗口和扩容速率限制后，HPA 通过模型 Deployment 的 <code>/scale</code> 执行扩容。 <a href="https://keda.sh/docs/2.21/reference/scaledobject-spec/#triggers">KEDA AverageValue</a> · <a href="https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/keda-epp/optimized-baseline/overlays/k8s/queue/scaledobject.yaml">发布版 queue overlay</a></li>
+<li>新模型 Pod 获得 GPU 并加载权重，readiness probe 成功后成为 Ready。匹配 <code>InferencePool</code> selector 的就绪 Pod 进入 EPP 的可路由候选，后续请求可分配给新增端点。采集查询中的 EPP Service 对应指标来源。路由目标是模型 Pod。 <a href="https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/keda-epp/README.md#verify-scale-up">llm-d 扩容验证</a> · <a href="https://gateway-api-inference-extension.sigs.k8s.io/guides/implementers/">Inference Extension 实现指南</a></li>
+</ol>
+<p><strong>排障。</strong> 如果 HPA 与 Deployment 的期望副本都已上升、Ready 数仍停在 3，查看新增 Pod 的事件。出现 <code>FailedScheduling</code> 就查 GPU 容量或调度约束。Pod 已调度但仍未就绪时，查镜像、权重加载和 readiness probe。 <a href="https://github.com/llm-d/llm-d/blob/v1.1.0/guides/workload-autoscaling/keda-epp/README.md#troubleshooting">llm-d 排障指南</a></p>
+<p>该案例从至少 1 个副本开始。若另行采用 KEDA 缩零，KEDA 管理 0↔1 的激活和冷却，生成的 HPA 管理 1↔N。详细路由路径见 <a class="wikilink" href="../analysis/llm-d-inference-request-flow.html">llm-d-inference-request-flow</a>。 <a href="https://keda.sh/docs/2.21/concepts/scaling-deployments/#activating-and-scaling-thresholds">KEDA 扩缩容阶段</a></p>
 <h2 id="cluster-autoscaler-attach-limit">Cluster Autoscaler Attach Limit</h2>
 <p><code>5030-attach-limit-autoscaler</code> 不在 HPA 内部，但属于 autoscaling 设计链。它解决 CSI volume attach limit 对 scale-up 模拟的影响。</p>
 <p>如果 scheduler 因 volume attach limit 无法放置 Pod，Cluster Autoscaler 需要知道新增什么节点才有用。否则可能出现：</p>
@@ -159,7 +176,7 @@ scale subresource update
 </tr>
 <tr>
 <td>label selector 选错 Pod</td>
-<td>OwnerReference selection strategy。</td>
+<td>检查目标 selector 与 workload 标签。OwnerReference 过滤为 KEP 提案。</td>
 </tr>
 <tr>
 <td>0 副本和手动暂停混淆</td>
@@ -167,7 +184,7 @@ scale subresource update
 </tr>
 <tr>
 <td>外部指标故障导致无法扩容</td>
-<td>per-metric external fallback。</td>
+<td>检查指标提供方的错误。使用 KEDA 时可单独配置 <code>ScaledObject.spec.fallback</code>。</td>
 </tr>
 <tr>
 <td>autoscaler 加节点但仍不可调度</td>
@@ -177,9 +194,9 @@ scale subresource update
 </table></div>
 <h2 id="和指标生态的关系">和指标生态的关系</h2>
 <ul>
-<li><a class="wikilink" href="../entities/metrics-server.html">metrics-server</a> 提供 resource/container resource metrics，是 HPA resource path 的基础。</li>
-<li><a class="wikilink" href="../entities/prometheus-adapter.html">prometheus-adapter</a> 提供 custom/external metrics，是 scale-from-zero、external fallback、business metric scaling 的关键路径。</li>
-<li><a class="wikilink" href="../entities/llm-d-workload-variant-autoscaler.html">llm-d-workload-variant-autoscaler</a> 是 deprecated 的历史设计快照，只用于迁移/设计研究，不再作为当前集成建议。llm-d 新部署使用 <a href="https://llm-d.ai/docs/dev/architecture/advanced/autoscaling">EPP metrics → KEDA Prometheus scaler → HPA</a>；<a class="wikilink" href="../entities/metrics-server.html">metrics-server</a> / <a class="wikilink" href="../entities/prometheus-adapter.html">prometheus-adapter</a> 仍是指标管道参考，不等于采用 WVA。</li>
+<li><a class="wikilink" href="../entities/metrics-server.html">metrics-server</a> 提供 <code>metrics.k8s.io</code> 的 CPU 和内存用量，用于 <code>Resource</code> 与 <code>ContainerResource</code>。</li>
+<li><a class="wikilink" href="../entities/prometheus-adapter.html">prometheus-adapter</a> 能按规则把 Prometheus 指标映射到 Kubernetes 的 Custom 或 External Metrics API，供直接配置的 HPA 查询。 <a href="https://github.com/kubernetes-sigs/prometheus-adapter/blob/master/docs/config.md">Prometheus Adapter 配置</a></li>
+<li>上面的 llm-d 队列路径由 KEDA 直接查询 Prometheus，并由 KEDA 的 metrics API server 提供 External Metrics API。<a class="wikilink" href="../entities/llm-d-workload-variant-autoscaler.html">llm-d-workload-variant-autoscaler</a> 留作 WVA 历史设计参考。 <a href="https://github.com/llm-d/llm-d/blob/v1.1.0/docs/architecture/autoscaling/keda-epp.md">llm-d v1.1.0 扩缩架构</a></li>
 </ul>
 <h2 id="阅读顺序">阅读顺序</h2>
 <ol>
@@ -191,6 +208,7 @@ scale subresource update
 <li><code>5030-attach-limit-autoscaler</code>：理解 autoscaler 和 scheduler 模拟一致性。</li>
 </ol>
 <h2 id="关键-kep-实现状态">关键 KEP 实现状态</h2>
+<p>Kubernetes 功能以 v1.37.3 发布代码为核验基准。表内注明提案的里程碑时，仍需与发布版 API 和 feature gate 对照。CSI 挂载上限属于 Cluster Autoscaler 的发布线。 <a href="https://github.com/kubernetes/kubernetes/blob/v1.37.3/pkg/features/kube_features.go">v1.37.3 feature gate 注册表</a></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -204,9 +222,9 @@ scale subresource update
 <tbody>
 <tr>
 <td><code>4951-configurable-hpa-tolerance</code></td>
-<td><code>implementable / stable</code>，GA 目标 v1.37</td>
+<td>v1.37 GA</td>
 <td>v1.33 / v1.35 / v1.37</td>
-<td><code>HPAConfigurableTolerance</code></td>
+<td><code>HPAConfigurableTolerance</code>，GA 后锁定开启</td>
 <td><code>HPAScalingRules.tolerance</code> 下放到单个 HPA 的 scaleUp/scaleDown。</td>
 </tr>
 <tr>
@@ -225,9 +243,9 @@ scale subresource update
 </tr>
 <tr>
 <td><code>1610-container-resource-autoscaling</code></td>
-<td><code>implemented / stable</code>，已实现/GA</td>
+<td>v1.30 GA</td>
 <td>v1.20 / v1.27 / v1.30</td>
-<td><code>HPAContainerMetrics</code></td>
+<td><code>HPAContainerMetrics</code> 已移除</td>
 <td>HPA 使用指定 container 的 CPU/memory 指标。</td>
 </tr>
 <tr>
@@ -239,29 +257,29 @@ scale subresource update
 </tr>
 <tr>
 <td><code>5325-hpa-pod-selection-accuracy</code></td>
-<td><code>implementable / alpha</code>，仍在 alpha</td>
-<td>v1.35 / v1.36 / v1.37</td>
-<td><code>HPASelectionStrategy</code></td>
-<td><code>OwnerReference</code> selection strategy，过滤非目标 workload Pod。</td>
+<td>KEP 为 Alpha 提案，v1.37.3 发布版未提供</td>
+<td>KEP 计划 v1.35 / v1.36 / v1.37</td>
+<td>提案名 <code>HPASelectionStrategy</code></td>
+<td><code>OwnerReference</code> 过滤非目标 workload Pod。</td>
 </tr>
 <tr>
 <td><code>2021-scale-from-zero</code></td>
-<td><code>implementable / beta</code>，仍在 beta</td>
-<td>v1.16 / v1.37 / x.y</td>
+<td>v1.37 Beta，默认开启</td>
+<td>v1.16 / v1.37 / —</td>
 <td><code>HPAScaleToZero</code></td>
-<td>HPA 基于 object/external metrics 从 0 恢复，并用 condition 标记自动缩零。</td>
+<td>HPA 基于 Object/External 指标从 0 恢复，并用 condition 标记自动缩零。</td>
 </tr>
 <tr>
 <td><code>5679-external-metric-fallback</code></td>
-<td><code>implementable / alpha</code>，仍在 alpha</td>
-<td>v1.36 / v1.37 / v1.38</td>
-<td><code>HPAExternalMetricFallback</code></td>
-<td>external metric 连续失败后用固定 fallback replicas 进入 max 合并。</td>
+<td>KEP 为 Alpha 提案，v1.37.3 发布版未提供</td>
+<td>KEP 计划 v1.36 / v1.37 / v1.38</td>
+<td>提案名 <code>HPAExternalMetricFallback</code></td>
+<td>External 指标持续失败后用固定 fallback 副本数参与合并。</td>
 </tr>
 <tr>
 <td><code>5030-attach-limit-autoscaler</code></td>
-<td><code>implementable / beta</code>，仍在 beta</td>
-<td>v1.35 / v1.37 / v1.38</td>
+<td>KEP 标记 Beta</td>
+<td>KEP 计划 v1.35 / v1.37 / v1.38</td>
 <td><code>VolumeLimitScaling</code></td>
 <td>Cluster Autoscaler scale-up 模拟纳入 CSI attach limit。</td>
 </tr>
@@ -276,14 +294,14 @@ scale subresource update
 <li>DRA、PodGroup、volume attach、topology 等复杂约束是否继续进入 autoscaler 模拟。</li>
 </ul>
 
-  <nav class="page-navigation" aria-label="页面阅读导航"><div class="page-navigation-actions"><a class="page-navigation-link previous" href="../analysis/kubernetes-dra-design-deep-dive.html"><span class="navigation-label">← 上一页</span><strong class="navigation-title">Kubernetes DRA Design Deep Dive</strong></a><a class="page-navigation-index" href="../index.html">返回索引</a><a class="page-navigation-link next recommended" href="../analysis/kubernetes-in-place-pod-resize-design.html"><span class="navigation-label">推荐阅读下一页 →</span><strong class="navigation-title">Kubernetes In-Place Pod Resize Design</strong></a></div><span class="page-navigation-progress">阅读顺序 285/317</span><section class="related-panel" aria-labelledby="related-frontmatter"><h2 id="related-frontmatter">相关页面</h2><ul><li><a class="wikilink" href="../entities/kubernetes.html">kubernetes</a></li><li><a class="wikilink" href="../analysis/kubernetes-keps-design-tracking.html">kubernetes-keps-design-tracking</a></li><li><a class="wikilink" href="../analysis/kubernetes-keps-implementation-matrix.html">kubernetes-keps-implementation-matrix</a></li><li><a class="wikilink" href="../entities/metrics-server.html">metrics-server</a></li><li><a class="wikilink" href="../entities/prometheus-adapter.html">prometheus-adapter</a></li><li><a class="wikilink" href="../entities/karpenter.html">karpenter</a></li><li><a class="wikilink" href="../concepts/kubernetes-workload-automation.html">kubernetes-workload-automation</a></li><li><a class="wikilink" href="../entities/llm-d-workload-variant-autoscaler.html">llm-d-workload-variant-autoscaler</a></li></ul></section></nav>
+  <nav class="page-navigation" aria-label="页面阅读导航"><div class="page-navigation-actions"><a class="page-navigation-link previous" href="../analysis/kubernetes-dra-design-deep-dive.html"><span class="navigation-label">← 上一页</span><strong class="navigation-title">Kubernetes DRA Design Deep Dive</strong></a><a class="page-navigation-index" href="../index.html">返回索引</a><a class="page-navigation-link next recommended" href="../analysis/kubernetes-in-place-pod-resize-design.html"><span class="navigation-label">推荐阅读下一页 →</span><strong class="navigation-title">Kubernetes In-Place Pod Resize Design</strong></a></div><span class="page-navigation-progress">阅读顺序 286/318</span><section class="related-panel" aria-labelledby="related-frontmatter"><h2 id="related-frontmatter">相关页面</h2><ul><li><a class="wikilink" href="../entities/kubernetes.html">kubernetes</a></li><li><a class="wikilink" href="../analysis/kubernetes-keps-design-tracking.html">kubernetes-keps-design-tracking</a></li><li><a class="wikilink" href="../analysis/kubernetes-keps-implementation-matrix.html">kubernetes-keps-implementation-matrix</a></li><li><a class="wikilink" href="../entities/metrics-server.html">metrics-server</a></li><li><a class="wikilink" href="../entities/prometheus-adapter.html">prometheus-adapter</a></li><li><a class="wikilink" href="../entities/karpenter.html">karpenter</a></li><li><a class="wikilink" href="../concepts/kubernetes-workload-automation.html">kubernetes-workload-automation</a></li><li><a class="wikilink" href="../entities/llm-d.html">llm-d</a></li><li><a class="wikilink" href="../analysis/llm-d-inference-request-flow.html">llm-d-inference-request-flow</a></li><li><a class="wikilink" href="../entities/llm-d-workload-variant-autoscaler.html">llm-d-workload-variant-autoscaler</a></li></ul></section></nav>
 
   <div class="footer">
     🦊 llm-wiki · analysis · <a href="../../analysis/kubernetes-hpa-autoscaling-design.md">查看 Markdown 源</a>
   </div>
   </main>
 
-  <aside class="right-rail"><aside class="side-panel page-relations"><div class="side-panel-head"><h3>关系图谱</h3><a href="../graph.html?focus=kubernetes-hpa-autoscaling-design">全局打开</a></div><svg class="mini-graph" viewBox="0 0 240 150" role="img" aria-label="本页一跳关系图"><line x1="120.0" y1="82.0" x2="120.0" y2="24.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="41.0" /><line x1="120.0" y1="82.0" x2="178.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="120.0" y2="140.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="62.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="41.0" /><circle class="mini-node mini-node-current" cx="120" cy="82" r="10" /><text x="120" y="108" text-anchor="middle">Kubernetes HPA A</text><circle class="mini-node mini-node-entities" cx="120.0" cy="24.0" r="7"><title>Karpenter</title></circle><circle class="mini-node mini-node-entities" cx="161.0" cy="41.0" r="7"><title>Kubernetes</title></circle><circle class="mini-node mini-node-analysis" cx="178.0" cy="82.0" r="7"><title>Kubernetes KEPs Design Tracking</title></circle><circle class="mini-node mini-node-analysis" cx="161.0" cy="123.0" r="7"><title>Kubernetes KEP Implementation Matrix</title></circle><circle class="mini-node mini-node-concepts" cx="120.0" cy="140.0" r="7"><title>Kubernetes Workload Automation</title></circle><circle class="mini-node mini-node-entities" cx="79.0" cy="123.0" r="7"><title>llm-d Workload Variant Autoscaler</title></circle><circle class="mini-node mini-node-entities" cx="62.0" cy="82.0" r="7"><title>metrics-server</title></circle><circle class="mini-node mini-node-entities" cx="79.0" cy="41.0" r="7"><title>prometheus-adapter</title></circle></svg><h4>它指向</h4><ul class="side-link-list"><li><a href="../entities/karpenter.html">Karpenter</a><span>实体 · related</span></li><li><a href="../entities/kubernetes.html">Kubernetes</a><span>实体 · related</span></li><li><a href="../analysis/kubernetes-keps-design-tracking.html">Kubernetes KEPs Design Tracking</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-keps-implementation-matrix.html">Kubernetes KEP Implementation Matrix</a><span>分析 · related</span></li><li><a href="../concepts/kubernetes-workload-automation.html">Kubernetes Workload Automation</a><span>概念 · related</span></li><li><a href="../entities/llm-d-workload-variant-autoscaler.html">llm-d Workload Variant Autoscaler</a><span>实体 · related</span></li><li><a href="../entities/metrics-server.html">metrics-server</a><span>实体 · related</span></li><li><a href="../entities/prometheus-adapter.html">prometheus-adapter</a><span>实体 · related</span></li></ul><h4>反向链接</h4><ul class="side-link-list"><li><a href="../entities/kubernetes.html">Kubernetes</a><span>实体 · related</span></li><li><a href="../analysis/kubernetes-keps-design-tracking.html">Kubernetes KEPs Design Tracking</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-keps-feature-coverage.html">Kubernetes KEP Feature Coverage</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-keps-implementation-matrix.html">Kubernetes KEP Implementation Matrix</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-node-runtime-observability-security-design.html">Kubernetes Node Runtime Observability Security Design</a><span>分析 · wikilink</span></li><li><a href="../sources/src-kubernetes-keps-design-tracking.html">Kubernetes KEP Design Tracking</a><span>源文件 · related</span></li></ul></aside><aside class="toc"><h4>本页目录</h4><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#hpa-的设计问题">HPA 的设计问题</a></li><li class=""><a href="#configurable-hpa-tolerance">Configurable HPA Tolerance</a></li><li class=""><a href="#container-resource-autoscaling">Container Resource Autoscaling</a></li><li class=""><a href="#pod-selection-accuracy">Pod Selection Accuracy</a></li><li class=""><a href="#scale-from-zero">Scale From Zero</a></li><li class=""><a href="#external-metric-fallback">External Metric Fallback</a></li><li class=""><a href="#hpa-决策链路">HPA 决策链路</a></li><li class=""><a href="#cluster-autoscaler-attach-limit">Cluster Autoscaler Attach Limit</a></li><li class=""><a href="#关键失败模式">关键失败模式</a></li><li class=""><a href="#和指标生态的关系">和指标生态的关系</a></li><li class=""><a href="#阅读顺序">阅读顺序</a></li><li class=""><a href="#关键-kep-实现状态">关键 KEP 实现状态</a></li><li class=""><a href="#追踪重点">追踪重点</a></li></ul></aside></aside>
+  <aside class="right-rail"><aside class="side-panel page-relations"><div class="side-panel-head"><h3>关系图谱</h3><a href="../graph.html?focus=kubernetes-hpa-autoscaling-design">全局打开</a></div><svg class="mini-graph" viewBox="0 0 240 150" role="img" aria-label="本页一跳关系图"><line x1="120.0" y1="82.0" x2="120.0" y2="24.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="41.0" /><line x1="120.0" y1="82.0" x2="178.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="161.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="120.0" y2="140.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="123.0" /><line x1="120.0" y1="82.0" x2="62.0" y2="82.0" /><line x1="120.0" y1="82.0" x2="79.0" y2="41.0" /><circle class="mini-node mini-node-current" cx="120" cy="82" r="10" /><text x="120" y="108" text-anchor="middle">Kubernetes HPA A</text><circle class="mini-node mini-node-entities" cx="120.0" cy="24.0" r="7"><title>Karpenter</title></circle><circle class="mini-node mini-node-entities" cx="161.0" cy="41.0" r="7"><title>Kubernetes</title></circle><circle class="mini-node mini-node-analysis" cx="178.0" cy="82.0" r="7"><title>Kubernetes KEPs Design Tracking</title></circle><circle class="mini-node mini-node-analysis" cx="161.0" cy="123.0" r="7"><title>Kubernetes KEP Implementation Matrix</title></circle><circle class="mini-node mini-node-concepts" cx="120.0" cy="140.0" r="7"><title>Kubernetes Workload Automation</title></circle><circle class="mini-node mini-node-entities" cx="79.0" cy="123.0" r="7"><title>llm-d</title></circle><circle class="mini-node mini-node-analysis" cx="62.0" cy="82.0" r="7"><title>llm-d 推理请求全链路：vLLM/SGLang 与 Aggregated/P-D</title></circle><circle class="mini-node mini-node-entities" cx="79.0" cy="41.0" r="7"><title>llm-d Workload Variant Autoscaler</title></circle></svg><h4>它指向</h4><ul class="side-link-list"><li><a href="../entities/karpenter.html">Karpenter</a><span>实体 · related</span></li><li><a href="../entities/kubernetes.html">Kubernetes</a><span>实体 · related</span></li><li><a href="../analysis/kubernetes-keps-design-tracking.html">Kubernetes KEPs Design Tracking</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-keps-implementation-matrix.html">Kubernetes KEP Implementation Matrix</a><span>分析 · related</span></li><li><a href="../concepts/kubernetes-workload-automation.html">Kubernetes Workload Automation</a><span>概念 · related</span></li><li><a href="../entities/llm-d.html">llm-d</a><span>实体 · related</span></li><li><a href="../analysis/llm-d-inference-request-flow.html">llm-d 推理请求全链路：vLLM/SGLang 与 Aggregated/P-D</a><span>分析 · related</span></li><li><a href="../entities/llm-d-workload-variant-autoscaler.html">llm-d Workload Variant Autoscaler</a><span>实体 · related</span></li></ul><h4>反向链接</h4><ul class="side-link-list"><li><a href="../entities/kubernetes.html">Kubernetes</a><span>实体 · related</span></li><li><a href="../analysis/kubernetes-keps-design-tracking.html">Kubernetes KEPs Design Tracking</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-keps-feature-coverage.html">Kubernetes KEP Feature Coverage</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-keps-implementation-matrix.html">Kubernetes KEP Implementation Matrix</a><span>分析 · related</span></li><li><a href="../analysis/kubernetes-node-runtime-observability-security-design.html">Kubernetes Node Runtime Observability Security Design</a><span>分析 · wikilink</span></li><li><a href="../sources/src-kubernetes-keps-design-tracking.html">Kubernetes KEP Design Tracking</a><span>源文件 · related</span></li></ul></aside><aside class="toc"><h4>本页目录</h4><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#hpa-的设计问题">HPA 的设计问题</a></li><li class=""><a href="#configurable-hpa-tolerance">Configurable HPA Tolerance</a></li><li class=""><a href="#container-resource-autoscaling">Container Resource Autoscaling</a></li><li class=""><a href="#pod-selection-accuracy">Pod Selection Accuracy</a></li><li class=""><a href="#scale-from-zero">Scale From Zero</a></li><li class=""><a href="#external-metric-fallback">External Metric Fallback</a></li><li class=""><a href="#hpa-决策链路">HPA 决策链路</a></li><li class=""><a href="#两个扩容案例">两个扩容案例</a></li><li class="level-3"><a href="#http-api-通过-cpu-利用率扩容">HTTP API 通过 CPU 利用率扩容</a></li><li class="level-3"><a href="#llm-d-推理池通过-epp-等待队列扩容">llm-d 推理池通过 EPP 等待队列扩容</a></li><li class=""><a href="#cluster-autoscaler-attach-limit">Cluster Autoscaler Attach Limit</a></li><li class=""><a href="#关键失败模式">关键失败模式</a></li><li class=""><a href="#和指标生态的关系">和指标生态的关系</a></li><li class=""><a href="#阅读顺序">阅读顺序</a></li><li class=""><a href="#关键-kep-实现状态">关键 KEP 实现状态</a></li><li class=""><a href="#追踪重点">追踪重点</a></li></ul></aside></aside>
 </div>
 
 <script>
