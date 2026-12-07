@@ -73,33 +73,28 @@ Running session
 
 ## 分层图谱
 
+```mermaid
+%%{init: {"flowchart":{"nodeSpacing":18,"rankSpacing":30,"diagramPadding":8}}}%%
+flowchart TB
+    Cube["AgentCube"]
+    Base["agent-sandbox"]
+    Kruise["OpenKruise Agents"]
+    Pod["Sandbox Pod"]
+    Nemo["NemoClaw"]
+    Shell["OpenShell"]
+    Agent["Agent 进程"]
+    Edge["agentgateway"]
+
+    Cube -->|申领 Sandbox| Base
+    Base -->|收敛| Pod
+    Kruise -->|管理实例| Pod
+    Nemo -->|配置并启动| Shell
+    Shell -->|运行| Agent
+    Pod -->|运行| Agent
+    Agent -. 可选工具出口 .-> Edge
 ```
-┌────────────────────────────────────────────────────────────────────────────┐
-│ App / Agent framework layer                                                │
-│ AgentScope: event stream ReAct, toolkit, MCP, workspace, FastAPI service    │
-│ nanobot: lightweight personal agent loop, channels, providers, skills       │
-└────────────────────────────────────────────────────────────────────────────┘
-                                      ↓
-┌────────────────────────────────────────────────────────────────────────────┐
-│ Multi-agent / session product layer                                         │
-│ HiClaw: Worker/Team/Human/Manager CRD + Matrix + Higress                    │
-│ OpenKruise Agents: SandboxSet/Claim + E2B API + Envoy route                 │
-│ AgentCube: AgentRuntime/CodeInterpreter + Router + WorkloadManager          │
-│ NemoClaw: OpenShell onboarding + OpenClaw/Hermes setup                      │
-└────────────────────────────────────────────────────────────────────────────┘
-                                      ↓
-┌────────────────────────────────────────────────────────────────────────────┐
-│ Sandbox / runtime primitive layer                                           │
-│ agent-sandbox: Sandbox/Claim/Template/WarmPool → Pod/PVC/Service            │
-│ OpenShell: Gateway desired state → driver → Supervisor/proxy enforcement    │
-└────────────────────────────────────────────────────────────────────────────┘
-                                      ↓
-┌────────────────────────────────────────────────────────────────────────────┐
-│ Network / credential / tool gateway layer                                   │
-│ agentgateway: LLM/MCP/A2A proxy, Gateway API, CEL, HBONE, xDS               │
-│ Higress/OpenShell gateway: provider credentials and inference routing        │
-└────────────────────────────────────────────────────────────────────────────┘
-```
+
+实线表示项目间的依赖或运行关系。图中的 Kubernetes 与 OpenShell 路径各自提供执行环境，工具出口按部署需要接入。参见 [AgentCube](https://github.com/volcano-sh/agentcube)、[OpenKruise Agents](https://github.com/openkruise/agents)和 [NemoClaw](https://github.com/NVIDIA/NemoClaw)。
 
 关键关系：
 

@@ -50,8 +50,8 @@
       ],
       "date": "2026-06-09",
       "description": "Agent Memory 项目地图（claude-mem / agent-recall / agentmemory / powermem / memsearch / TencentDB-Agent-Memory 横向对比与选型）",
-      "degree": 16,
-      "inbound": 5,
+      "degree": 17,
+      "inbound": 6,
       "outbound": 11
     },
     {
@@ -69,8 +69,8 @@
       ],
       "date": "2026-09-14",
       "description": "Agent Runtime / Sandbox 细分选型地图（agent-sandbox / OpenKruise Agents / AgentCube / OpenShell / NemoClaw / HiClaw / AgentScope / agentgateway）",
-      "degree": 23,
-      "inbound": 13,
+      "degree": 24,
+      "inbound": 14,
       "outbound": 10
     },
     {
@@ -88,8 +88,8 @@
       ],
       "date": "2026-09-14",
       "description": "Agent Runtime / Sandbox 项目地图（agent-sandbox / OpenKruise Agents / AgentCube / OpenShell / NemoClaw / HiClaw / AgentScope / agentgateway 分层对比）",
-      "degree": 20,
-      "inbound": 6,
+      "degree": 21,
+      "inbound": 7,
       "outbound": 14
     },
     {
@@ -164,8 +164,8 @@
       ],
       "date": "2026-10-11",
       "description": "AIBrix Envoy ext_proc、combined fallback、vLLM response-merge 与 SGLang bootstrap/watchdog 四象限请求流。",
-      "degree": 8,
-      "inbound": 6,
+      "degree": 9,
+      "inbound": 7,
       "outbound": 8
     },
     {
@@ -182,8 +182,8 @@
       ],
       "date": "2026-06-11",
       "description": "Code Semantic Search / Code RAG 对比地图（Claude Context / memsearch / Milvus / tree-sitter）",
-      "degree": 18,
-      "inbound": 12,
+      "degree": 19,
+      "inbound": 13,
       "outbound": 6
     },
     {
@@ -255,8 +255,8 @@
       ],
       "date": "2026-09-22",
       "description": "M5-A Kubernetes Controller 工具链入口：D1 职责图、D3 Reconcile 控制循环、D4 状态与一致性、D5 失败边界。",
-      "degree": 54,
-      "inbound": 13,
+      "degree": 55,
+      "inbound": 14,
       "outbound": 49
     },
     {
@@ -278,8 +278,8 @@
       ],
       "date": "2026-09-27",
       "description": "M5-C DRA 下钻：分项 feature stage、Claim allocation/binding、kubelet Prepare/CDI/release 与失败恢复，保留历史 KEP 演进。",
-      "degree": 20,
-      "inbound": 18,
+      "degree": 21,
+      "inbound": 19,
       "outbound": 15
     },
     {
@@ -298,8 +298,8 @@
       ],
       "date": "2026-09-27",
       "description": "M5-C L1 入口：D1–D5 区分发现、节点软件、Device Plugin/DRA 分配、runtime 注入、共享隔离与失败边界。",
-      "degree": 35,
-      "inbound": 23,
+      "degree": 36,
+      "inbound": 24,
       "outbound": 27
     },
     {
@@ -454,8 +454,8 @@
       ],
       "date": "2026-09-25",
       "description": "M5-B scheduler 下钻：职责边界、scheduling/binding cycle、queue/requeue feedback 与失败路径，保留 framework/profiles/topology/preemption 的 KEP 演进。",
-      "degree": 18,
-      "inbound": 12,
+      "degree": 19,
+      "inbound": 13,
       "outbound": 14
     },
     {
@@ -497,8 +497,8 @@
       ],
       "date": "2026-09-25",
       "description": "M5-B L1 入口：D1–D5 串联 Workload → Admission → Placement → Capacity、生命周期与失败边界，并保留 Workload/PodGroup 的 KEP 演进。",
-      "degree": 18,
-      "inbound": 12,
+      "degree": 19,
+      "inbound": 13,
       "outbound": 15
     },
     {
@@ -576,8 +576,8 @@
       ],
       "date": "2026-10-03",
       "description": "LLM Serving 项目边界地图：用五个锚点项目对照 engine、routing、runtime、Kubernetes control plane 与 KV infrastructure，补齐 A4 控制面和 S3 就绪传播。",
-      "degree": 46,
-      "inbound": 20,
+      "degree": 47,
+      "inbound": 21,
       "outbound": 42
     },
     {
@@ -616,8 +616,8 @@
       ],
       "date": "2026-10-11",
       "description": "Framework op 到 CUDA stream/grid/block/warp/SM、Tensor Core/CUDA core、HBM 与 NCCL/NIXL 的 GPU 下钻。",
-      "degree": 11,
-      "inbound": 10,
+      "degree": 12,
+      "inbound": 11,
       "outbound": 8
     },
     {
@@ -678,8 +678,8 @@
       ],
       "date": "2026-10-11",
       "description": "llm-d Proxy/EPP/InferencePool/coordinator 的 vLLM/SGLang aggregated/P-D 请求流。",
-      "degree": 11,
-      "inbound": 7,
+      "degree": 12,
+      "inbound": 8,
       "outbound": 10
     },
     {
@@ -697,8 +697,8 @@
       ],
       "date": "2026-06-11",
       "description": "MCP Server / Tool Gateway 对比地图（FastMCP / GitHub MCP / Playwright MCP / kubectl MCP / agentgateway / Plano）",
-      "degree": 20,
-      "inbound": 15,
+      "degree": 21,
+      "inbound": 16,
       "outbound": 5
     },
     {
@@ -718,8 +718,8 @@
       ],
       "date": "2026-10-11",
       "description": "Dynamo Frontend/Runtime/KV Router 三平面、vLLM/SGLang aggregated/P-D 与 NIXL 路径。",
-      "degree": 9,
-      "inbound": 7,
+      "degree": 10,
+      "inbound": 8,
       "outbound": 9
     },
     {
@@ -779,8 +779,8 @@
       ],
       "date": "2026-10-12",
       "description": "vLLM 启动、probes、Preload、Sleep 各级、权重更新、滚动升级、故障诊断与回滚的生产操作手册。",
-      "degree": 6,
-      "inbound": 4,
+      "degree": 7,
+      "inbound": 5,
       "outbound": 6
     },
     {
@@ -821,9 +821,27 @@
       ],
       "date": "2026-10-12",
       "description": "vLLM process/engine/worker/preload daemon 状态机，覆盖启动、Warmup、Drain、Sleep/Wake、Reload、LoRA 与 Shutdown 的资源 ownership。",
-      "degree": 8,
-      "inbound": 6,
+      "degree": 9,
+      "inbound": 7,
       "outbound": 8
+    },
+    {
+      "id": "wiki-diagram-audit",
+      "title": "Wiki 项目图示审查",
+      "category": "analysis",
+      "category_label": "分析",
+      "href": "analysis/wiki-diagram-audit.html",
+      "tags": [
+        "analysis",
+        "wiki",
+        "diagrams",
+        "architecture"
+      ],
+      "date": "2026-12-07",
+      "description": "项目图示审查、主图更新和后续实测证据。",
+      "degree": 19,
+      "inbound": 0,
+      "outbound": 19
     },
     {
       "id": "agent-delegation",
@@ -1195,8 +1213,8 @@
       ],
       "date": "2026-10-11",
       "description": "按 KV cache、语义、成本、模型质量、负载做推理请求路由",
-      "degree": 48,
-      "inbound": 47,
+      "degree": 49,
+      "inbound": 48,
       "outbound": 25
     },
     {
@@ -3761,8 +3779,8 @@
       ],
       "date": "2026-06-07",
       "description": "腾讯云出品的 OpenClaw / Hermes Agent 记忆插件（L0→L3 分层长期记忆 + Mermaid context offload + SQLite/TCVDB hybrid search）",
-      "degree": 16,
-      "inbound": 9,
+      "degree": 17,
+      "inbound": 10,
       "outbound": 8
     },
     {
@@ -19241,6 +19259,101 @@
       "source": "vllm-production-operations-runbook",
       "target": "vllm-operational-lifecycle",
       "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "agent-memory-project-map",
+      "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "agent-runtime-sandbox-project-map",
+      "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "agent-runtime-sandbox-selection-map",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "aibrix-inference-request-flow",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "code-semantic-search-rag-map",
+      "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "dynamo-inference-request-flow",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "inference-routing",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "k8s-core-controller-map",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "k8s-gpu-device-stack",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "kubernetes-dra-design-deep-dive",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "kubernetes-scheduler-core-design",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "kubernetes-workload-gang-scheduling-design",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "llm-d-inference-request-flow",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "llm-gpu-kernel-execution-path",
+      "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "llm-inference-serving-project-map",
+      "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "mcp-gateway-tooling-map",
+      "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "tencentdb-agent-memory",
+      "kind": "wikilink"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "vllm-operational-lifecycle",
+      "kind": "related"
+    },
+    {
+      "source": "wiki-diagram-audit",
+      "target": "vllm-production-operations-runbook",
+      "kind": "wikilink"
     }
   ],
   "categories": [
@@ -19262,7 +19375,7 @@
     {
       "id": "analysis",
       "label": "分析",
-      "count": 41
+      "count": 42
     }
   ]
 }

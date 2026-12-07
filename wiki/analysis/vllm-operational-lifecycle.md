@@ -44,33 +44,32 @@ related: ["[[vllm]]", "[[vllm-production-operations-runbook]]", "[[vllm-gpu-exec
 
 ## Lifecycle 状态机
 
-```text
-CREATED
-   │ process/distributed init
-   ▼
-LOADING
-   ├── disk/object-store loader
-   └── preload daemon → ipc_cache map/copy
-   │ weights constructed and validated
-   ▼
-WARMING
-   │ memory profile · KV allocation · kernel warmup · optional graph capture
-   ▼
-READY / SERVING
-   │ external admission off · request policy chosen
-   ▼
-DRAINING / PAUSED
-   ├── Sleep L0 ─────────────► PAUSED, memory stays resident
-   ├── Sleep L1 ─────────────► SLEEPING, weights CPU-backed, KV discarded
-   ├── Sleep L2 ─────────────► SLEEPING, weights/KV discarded
-   └── process shutdown ─────► STOPPED
-
-SLEEPING
-   │ wake tags / reload / allocate KV
-   ▼
-WAKING
-   ├── all ranks succeed + warm check ──► READY
-   └── mismatch/OOM/rank failure ───────► FAILED → rollback/restart
+```mermaid
+%%{init: {"sequence":{"actorMargin":22,"messageMargin":18,"noteMargin":8,"diagramMarginX":8,"width":116,"height":42,"mirrorActors":false}}}%%
+sequenceDiagram
+    participant G as 入口与控制面
+    participant E as Engine / Workers
+    E->>E: 初始化 · 加载 · Warmup
+    E-->>G: 就绪后开放流量
+    G->>E: 先停流，再排空或暂停
+    alt 结束服务
+        E-->>G: 退出 · 入口保持关闭
+    else 进程保留
+        alt Sleep L0
+            Note over E: 保留显存 · 可单独丢弃 KV
+        else Sleep L1
+            Note over E: 权重备份到 CPU · 丢弃 KV
+        else Sleep L2
+            Note over E: 丢弃权重与 KV
+        end
+        G->>E: 按级别恢复或分配显存
+        E->>E: 按需重载权重 · 重建 KV
+        alt 所有 ranks 验证成功
+            E-->>G: 通过就绪检查 · 恢复流量
+        else 失败
+            E-->>G: 保持不可路由 · 回滚或重启
+        end
+    end
 ```
 
 状态机有两个层次：vLLM engine 的真实 scheduler/memory state，以及 `external-control-plane` 对入口的 serving eligibility。Engine 进入 Sleep 不会自动修改 Kubernetes readiness 或 Gateway endpoint membership；外部系统必须先停止新流量并在恢复验证后重新放行。

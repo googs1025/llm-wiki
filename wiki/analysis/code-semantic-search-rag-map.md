@@ -40,6 +40,28 @@ related: [[claude-context]], [[memsearch]], [[milvus]], [[code-semantic-search]]
 | Agent 接口 | MCP search tools | hook/skill/search/expand | SDK/API | library |
 | 核心风险 | 增量同步和 chunk 质量 | Markdown/index 一致性 | 运维复杂度 | 语言 grammar 覆盖 |
 
+
+以「改这个函数会影响谁」为例，同一个仓库可以产出三种不同的线索。最终判断都可以回到对应版本的代码验证。
+
+```mermaid
+%%{init: {"flowchart":{"nodeSpacing":14,"rankSpacing":27,"diagramPadding":8}}}%%
+flowchart TB
+    Repo["固定版本的仓库"]
+    Search["代码语义检索"]
+    Graph["代码图谱"]
+    Wiki["Repo Wiki"]
+    Chunks["相关片段与文件"]
+    Calls["调用者与依赖链"]
+    Guide["模块职责与阅读入口"]
+    Evidence["回看源码与相关测试"]
+
+    Repo --> Search --> Chunks --> Evidence
+    Repo --> Graph --> Calls --> Evidence
+    Repo --> Wiki --> Guide --> Evidence
+```
+
+语义检索帮你找到分散的实现，图谱帮你追调用关系，Wiki 帮你确定从哪个模块开始读。动态分派和生成代码的影响仍要结合仓库实现与测试确认。参见 [Claude Context 核心索引](https://github.com/zilliztech/claude-context/tree/master/packages/core)、[GitNexus](https://github.com/abhigyanpatwari/GitNexus)和 [DeepWiki Open](https://github.com/AsyncFuncAI/deepwiki-open)。
+
 ## Code RAG 的设计轴
 
 - **chunking**：函数/类边界优先，失败时字符切分兜底，避免边缘语言卡死全库。

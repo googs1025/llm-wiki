@@ -1307,12 +1307,9 @@ tr:hover td { background: var(--accent-soft); }
   background: var(--bg-elev);
 }
 
-.mermaid-figure .mermaid {
-  min-width: 680px;
-  text-align: center;
-}
-
 .mermaid-figure .mermaid svg {
+  display: block;
+  margin-inline: auto;
   max-width: none;
   height: auto;
 }

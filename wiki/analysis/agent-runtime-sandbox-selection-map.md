@@ -40,17 +40,7 @@ related: [[agent-runtime-sandbox-project-map]], [[agent-sandbox]], [[openkruise-
 
 ## 架构边界
 
-```
-Agent framework / app
-        ↓
-session orchestration
-        ↓
-sandbox lifecycle primitive
-        ↓
-runtime enforcement
-        ↓
-network / credential / tool gateway
-```
+项目之间的依赖、运行和可选出口见 [[agent-runtime-sandbox-project-map#分层图谱|Runtime / Sandbox 项目图谱]]。
 
 [[agent-sandbox]] 处在 sandbox lifecycle primitive；[[openkruise-agents]] 处在 sandbox platform layer，把 CRD、E2B API、Envoy route、runtime/CSI/identity 扩展组合起来；[[src-openshell-architecture|OpenShell]] 处在 runtime enforcement；[[agentgateway]] 处在 network/tool gateway；[[HiClaw]] 和 [[agentcube]] 是上层产品化编排；[[src-agentscope-architecture|AgentScope]] 是应用框架层。
 

@@ -251,17 +251,30 @@ residual / next layer
 
 Decode 每个 request 每轮通常只新增一个 token，但 continuous batch 会把多个 sequences 合并。与 prefill 相比，矩阵的 `M` 维可能更小，KV 读取随上下文增长，因而更容易受 memory bandwidth、launch gap 和 collective latency 影响。
 
-```text
-CPU scheduler     build batch | metadata H2D | wait/result | update requests
-CUDA compute      [embed/norm][QKV][paged decode attention][MLP][logits][sample]
-NCCL stream                    [AR/AG]                 [AR/AG]
-KV memory                            <------ read historical K,V ------>
-                                             │ write new K,V slot
-                                             ▼
-output token      <-------------------- device/host handoff ------------
-
-next iteration    scheduler admits/continues/finishes sequences → repeat
+```mermaid
+%%{init: {"sequence":{"actorMargin":18,"messageMargin":22,"diagramMarginX":8,"width":90,"mirrorActors":false}}}%%
+sequenceDiagram
+    participant H as CPU 调度
+    participant G as GPU 计算流
+    participant N as 通信流
+    H->>H: 组织 batch · 准备元数据
+    H->>G: 提交计算
+    G->>G: Attention 读历史 KV · 写新 KV
+    opt 并行配置需要 collective
+        G-->>N: 生产者事件
+        par GPU 有独立工作可做
+            G->>G: 执行独立计算
+        and 通信
+            N->>N: NCCL collective
+        end
+        N-->>G: 消费结果前等待事件
+    end
+    G->>G: 后续算子 · Logits · Sample
+    G-->>H: Token 结果回传
+    H->>H: 更新请求 · 进入下一轮
 ```
+
+这是依赖关系示意，纵向间距没有时间单位。实测时可在 Nsight Systems 对齐 CPU API、GPU kernels 和 NCCL 轨道，用 event 与空隙判断 launch gap、同步等待和重叠。参见 [Nsight Systems CUDA Trace 指南](https://docs.nvidia.com/nsight-systems/UserGuide/index.html#basic-cuda-trace)。
 
 若启用 CUDA Graph，`[QKV]...[sample]` 的一部分 launch DAG 可能 replay；动态请求集合、token 数、MoE routing 或不受支持的 op 可能触发不同 capture size 或 eager fallback。
 
