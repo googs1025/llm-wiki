@@ -504,3 +504,8 @@ Rohit Ghumare 出品的本地化跨 Agent 持久记忆服务。TS + iii-engine�
 ## [2026-10-04] query | Add topic-scoped PDF exports
 
 - Added one-command PDF export for each homepage topic and download links from topic cards.
+
+## [2026-12-07] query | Wiki 项目图示审查
+
+- 新增 [[wiki-diagram-audit]]。精简 Serving 容量主图和扩容时序，重画 Memory、Sandbox、vLLM 生命周期与 GPU Decode 示意，并补充 MCP 与 Code RAG 的对照图。
+- 将选型地图和运维手册链接到对应专题主图。更新索引、生成 HTML 和关系图谱。

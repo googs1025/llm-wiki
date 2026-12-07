@@ -10,25 +10,30 @@ related: [[agent-memory]], [[claude-mem]], [[powermem]], [[agentmemory]], [[agen
 
 这页把当前已摄入的 memory 相关项目横向整理。核心结论：这些项目不是在做同一件事，而是在同一个问题空间里选择了不同的事实源、宿主入口、压缩成本、检索治理边界和上下文注入策略。
 
-从工程架构看，Agent Memory 不是一个“向量库 + top-k 搜索”的问题，而是一条完整的数据管线：
+从一次会话写入和下一次会话召回的角度看，事实源连接了两条路径。
 
+```mermaid
+%%{init: {"flowchart":{"nodeSpacing":16,"rankSpacing":24,"diagramPadding":8}}}%%
+flowchart TB
+    Capture["写入 · Hook / 工具 / SDK"]
+    Process["去重 · 按需提取与压缩"]
+    Truth[("事实源 · SQLite / Markdown")]
+    Index[("搜索索引 · 全文 / 向量")]
+    Query["召回 · 会话启动或主动搜索"]
+    Select["检索 · 可见范围与相关性"]
+    Prompt["按预算注入 Prompt"]
+    Evidence["按需展开原始证据"]
+
+    Capture --> Process --> Truth
+    Truth -. 可重建 .-> Index
+    Query --> Select
+    Index --> Select
+    Select --> Prompt
+    Select --> Evidence
+    Truth --> Evidence
 ```
-Agent runtime event / explicit memory call / app SDK call
-        ↓
-capture boundary: hook / MCP tool / REST / SDK / Markdown append
-        ↓
-write policy: dedup / scope / privacy / conflict / budget / queue
-        ↓
-compression: none / heuristic / LLM facts / scene/persona hierarchy
-        ↓
-truth store: SQLite / Markdown / JSONL / OceanBase / KV bus
-        ↓
-shadow index: FTS / BM25 / dense vector / sparse vector / graph
-        ↓
-recall: auto injection / search tool / briefing / progressive drill-down
-        ↓
-context governance: token budget / prompt cache / evidence trace / scope
-```
+
+写入阶段决定保存什么，召回阶段决定当前会话能看什么。Claude-Mem 可从 SQLite 重建搜索投影。memsearch 可从 Markdown 重建索引，并按需回到原始会话。这些是同一设计边界的两种实现。参见 [Claude-Mem 检索架构](https://github.com/thedotmack/claude-mem/blob/main/docs/public/architecture/search-architecture.mdx)和 [memsearch](https://github.com/zilliztech/memsearch)。
 
 真正的架构分歧主要发生在三个地方：
 

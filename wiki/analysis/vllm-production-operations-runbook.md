@@ -12,6 +12,8 @@ related: ["[[vllm-operational-lifecycle]]", "[[vllm]]", "[[llm-serving-reliabili
 
 ## 使用方式与版本标签
 
+对照 [[vllm-operational-lifecycle#Lifecycle 状态机|入口流量和 Engine 状态图]]，确认当前操作位于排空、休眠、恢复验证或重新放流的哪一步。
+
 统一操作模板：
 
 ```text

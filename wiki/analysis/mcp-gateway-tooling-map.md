@@ -31,6 +31,31 @@ MCP 生态已经从“给 Agent 接几个工具”扩展成三层：SDK/framewor
 | Tool server | GitHub MCP, Playwright MCP, kubectl MCP | 把 GitHub、浏览器、K8s 等具体能力暴露给 Agent |
 | Gateway/proxy | [[agentgateway]], Plano | federation、鉴权、RBAC、observability、routing、policy |
 
+
+以下两条时序使用同一个远程 MCP 工具。Host 管理 MCP Client，并在需要时为调用提供用户上下文。
+
+```mermaid
+%%{init: {"sequence":{"actorMargin":18,"messageMargin":25,"diagramMarginX":8,"width":86,"mirrorActors":false}}}%%
+sequenceDiagram
+    participant C as MCP Client
+    participant G as MCP Gateway
+    participant S as Tool Server
+    alt 直连
+        C->>S: 工具调用与凭据
+        Note over S: Server 检查权限
+        S-->>C: 工具结果
+    else 经网关
+        C->>G: 工具调用与身份
+        Note over G: 网关按策略授权
+        G->>S: 转发 · 配置的上游身份
+        Note over S: Server 校验上游请求
+        S-->>G: 工具结果
+        G-->>C: 返回结果
+    end
+```
+
+网关可以按配置转发用户身份或使用受控的上游凭据。直连时，Client 直接使用 Tool Server 所需的授权。参见 [MCP 参与者与传输层](https://modelcontextprotocol.io/docs/learn/architecture)和 [agentgateway 官方架构](https://agentgateway.dev/docs/standalone/latest/documentation/about/architecture/)。
+
 ## 选型
 
 | 需求 | 选择 |

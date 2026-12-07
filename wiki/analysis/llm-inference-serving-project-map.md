@@ -40,103 +40,55 @@ related: ["[[dynamo]]", "[[vllm]]", "[[sglang]]", "[[llm-d]]", "[[llm-d-router]]
 ## A4 · Kubernetes Serving 控制面
 
 ```mermaid
+%%{init: {"flowchart":{"nodeSpacing":16,"rankSpacing":30,"diagramPadding":8}}}%%
 flowchart TB
-    subgraph CTRL["Control plane：期望与异步收敛"]
-        Intent["模型 / SLO / 拓扑意图"]
-        Config["CRD / Deployment / 平台配置"]
-        Decide["Autoscaler / Planner / HPA：计算并写入目标"]
-        Desired["已持久化 workload /scale 或平台角色池目标"]
-        Reconcile["Operator / workload controllers：收敛 Pods"]
-        Keda["KEDA：读取外部指标并配置与拥有 HPA"]
-        Intent -.-> Config
-        Config -.-> Decide
-        Decide -.-> Desired
-        Desired -.-> Reconcile
-        Keda -.-> Decide
-    end
-    subgraph WORK["Worker lifecycle"]
-        Pool["Worker pools / Pod startup"]
-        Load["Model load / warmup"]
-        Ready["Readiness：模型已可服务"]
-        Engine["Ready engine workers / local KV"]
-        Pool -.-> Load
-        Load -.-> Ready
-        Ready -.-> Engine
-    end
-    Discover["Endpoint discovery / EndpointSlice / registry"]
-    subgraph REQ["Request plane：接入、选点与执行"]
-        Client["Client"]
-        Proxy["Gateway / Frontend"]
-        Picker["Router / EPP：endpoint decision"]
-        Client --> Proxy
-        Proxy -->|"咨询选点"| Picker
-        Picker -->|"返回 endpoint"| Proxy
-        Proxy -->|"转发请求 / stream"| Engine
-    end
-    subgraph EVENT["Event / metrics plane：异步观察"]
-        Metrics["Queue / token backlog / SLO / GPU metrics"]
-        KV["KV events / locality index"]
-    end
-    Reconcile -.-> Pool
-    Config -.-> Discover
-    Ready -.-> Discover
-    Discover -.-> Picker
-    Engine -.-> Metrics
-    Proxy -.-> Metrics
-    Engine -.-> KV
-    Metrics -.-> Decide
-    Metrics -.-> Keda
-    Metrics -.-> Picker
-    KV -.-> Picker
+    Intent["配置与扩缩策略"]
+    Signal["队列与外部指标"]
+    Decide["HPA 或平台 Planner"]
+    Target["/scale 或角色池目标"]
+    Controller["Controller / Operator"]
+    Worker["Pod 启动 · 模型加载 · Warmup"]
+    Ready{"模型 Ready？"}
+    Discovery["更新可路由端点"]
+    Hold["等待或报错"]
+    Intent --> Decide
+    Signal --> Decide
+    Decide -->|写入| Target
+    Target -->|观察并收敛| Controller
+    Controller --> Worker --> Ready
+    Ready -->|是| Discovery
+    Ready -->|否| Hold
 ```
 
-图注：这是 Kubernetes 部署的逻辑职责图，实线代表请求/选点交互，虚线代表异步控制、生命周期推进或信号。假设 readiness 检查覆盖模型可服务状态，endpoint 发现再把该状态传播给选点方。HPA 根据指标计算副本目标并写入 workload 的 `/scale`；workload controllers 再收敛 Pods。平台 Planner 也可写自己的角色池目标，由 Operator 转换并执行。图中是候选控制路径，每个目标只应有一个扩缩写入者。
+图中箭头表示容量收敛的先后关系。使用 KEDA 的部署可通过它向 HPA 提供外部指标。端点进入选点集合后的请求转发与 KV 事件见 [[inference-routing]]。假设 readiness 检查覆盖模型可服务状态，endpoint 发现再把该状态传播给选点方。HPA 根据指标计算副本目标并写入 workload 的 `/scale`；workload controllers 再收敛 Pods。平台 Planner 也可写自己的角色池目标，由 Operator 转换并执行。图中是候选控制路径，每个目标只应有一个扩缩写入者。
 
 不要从图中推断 Dynamo、llm-d、AIBrix 实现同一组框或能直接互换。Dynamo 的 [Planner/Operator 控制连接](https://docs.nvidia.com/dynamo/dev/knowledge-base/concepts/architecture#control-connections)、llm-d 的 [EPP/KEDA/HPA 组合](https://llm-d.ai/docs/dev/architecture#autoscaling)、AIBrix 的 [Gateway/controller/runtime 组件](https://aibrix.readthedocs.io/latest/getting_started/overview.html)拥有不同接口和对象。InferencePool/HTTPRoute 是配置与发现契约，Proxy/Frontend 才承接连接；EPP 咨询不要求 token stream 穿过 EPP 进程。控制权、信号时效及故障边界见 [[model-serving-operator]]、[[inference-routing]]。
 
 ## S3 · 扩缩与就绪传播时序
 
 ```mermaid
+%%{init: {"sequence":{"actorMargin":20,"messageMargin":28,"diagramMarginX":8,"width":78,"mirrorActors":false}}}%%
 sequenceDiagram
-    participant M as Metrics / EPP queue / SLO
-    participant K as KEDA 可选指标适配
-    participant D as Autoscaler / Planner / HPA
-    participant A as Workload scale / 平台角色池目标
-    participant C as Operator / workload controllers
-    participant P as New worker Pod
-    participant L as Model loader
-    participant E as Endpoint discovery
-    participant R as Gateway / Router
-    alt llm-d 的 KEDA 与 HPA 路径
-        M-->>K: 提供 EPP 外部指标
-        K-->>D: 配置与拥有 HPA 并提供评估后的指标
-    else Planner 或其他 autoscaler 路径
-        M-->>D: 观察排队、负载与 SLO 偏差
-    end
-    D->>D: 根据指标与策略计算期望容量
-    D-->>A: 持久化 workload /scale 或平台角色池目标
-    A-->>C: watch / reconcile 目标变化
-    C-->>P: 收敛 workload 并等待调度后的 Pod 启动
-    Note over D,R: Scale-up lag 从采样与决策持续到 endpoint 可路由
-    R->>R: 现有容量承载流量并执行有界队列与 load shedding
-    P->>L: 加载模型并执行 warmup
-    alt 模型加载成功且 readiness 通过
-        L-->>P: 模型可服务
-        P-->>E: 发布 Ready endpoint
-        E-->>R: endpoint 集合更新
-        R->>P: 新请求变为 routable
-        P-->>M: 发布新容量指标
-    else 模型加载失败或超时
-        L-->>P: 加载失败
-        P-->>C: NotReady / failure 状态
-        P-->>E: 不发布或撤销 Ready endpoint
-        E-->>R: 传播不可用状态
-        C-->>D: 容量缺口与失败反馈
-        R->>R: 按预算排队、拒绝或选择健康 endpoint
+    participant D as 决策方
+    participant C as 控制器
+    participant W as Worker
+    participant R as Router
+    Note over D: 指标触发扩容
+    D-->>C: 写入容量目标
+    C-->>W: 收敛 Pod
+    W->>W: 加载模型并 Warmup
+    Note over R: 旧容量接流量
+    alt Ready
+        W-->>R: 发现面传播就绪
+        R->>W: 新请求可送达
+    else 未就绪或失败
+        W-->>C: 返回 NotReady
+        C-->>D: 反馈容量缺口
+        Note over R: 有界排队或拒绝
     end
 ```
 
-图注：这是一次扩容的逻辑时序，虚线表示异步状态/信号传播，横向距离不表示时长。假设所选 autoscaler、部署控制器和 discovery 能形成反馈闭环；GPU 容量不足、镜像拉取失败还可能让 Pod 在加载模型前停滞，同样不能计入可服务容量。
+图中虚线表示异步交接。容量目标先写入平台或 Kubernetes 对象，再由控制器观察并收敛。就绪状态经 EndpointSlice 或平台 registry 传播给 Router。假设所选 autoscaler、部署控制器和 discovery 能形成反馈闭环；GPU 容量不足、镜像拉取失败还可能让 Pod 在加载模型前停滞，同样不能计入可服务容量。
 
 HPA 位于决策与目标写入侧：它计算 desired replicas 并更新目标 workload 的 `/scale`，不负责创建或收敛 Pods；Operator 与 Deployment 等 workload controllers 负责后续执行。平台 Planner 可改写自己的角色池目标，再由 Operator 收敛。在 llm-d 路径中，KEDA 的 Prometheus scaler 读取 EPP 信号，KEDA 配置并拥有 HPA、向其提供外部指标，HPA 执行副本决策。见 [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)、[KEDA 概念](https://keda.sh/docs/2.18/concepts/)与 [llm-d dev 扩缩说明](https://llm-d.ai/docs/dev/architecture#autoscaling)。这里聚焦非零副本扩容，KEDA 的零副本激活路径需另按配置核验。
 

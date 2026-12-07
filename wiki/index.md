@@ -370,6 +370,7 @@ date: 2026-10-12
 - M5-A 阅读路径：[[k8s-core-controller-map]] → [[controller-runtime]] → [[kubebuilder]] → [[controller-tools]]，串联运行时框架、作者工作流与生成工具。
 - [[llm-d-kubernetes-sigs-candidate-map]] — llm-d / Kubernetes SIGs 候选项目地图（按网络、存储、调度、可观测、计算、API/operator、AI Infra 交叉维度拆分 P0-P2）
 - [[openkruise-project-candidate-map]] — OpenKruise 项目候选地图（kruise / rollouts / kruise-game / agents / observability / controller isolation）
+- [[wiki-diagram-audit]] — 项目图示审查、主图更新和后续实测证据。
 
 ---
 
