@@ -521,3 +521,8 @@ Rohit Ghumare 出品的本地化跨 Agent 持久记忆服务。TS + iii-engine�
 
 - 新增 [[llm-serving-slo-research]]，汇总框架版本基线、KV 复用与 P/D 的取舍、公开实验和等 GPU 预算的 PoC。
 - 在 [[llm-inference-request-lifecycle]] 补 P/D 交接时序，区分元数据、KV 就绪、Decode 启动与客户端首输出。从 [[llm-inference-serving-project-map]] 和 Wiki 索引链接到报告。
+
+## [2026-09-23] query | 多模态推理 EPD 分离调研
+
+- 新增 [[llm-serving-epd-disaggregation]]，整理 Encode 特征和 Prefill KV 的双交接时序、论文与框架版本证据，以及等 GPU 预算的拓扑对照。
+- 从 Serving 项目地图、SLO 调研、请求生命周期、分离式服务概念和 Wiki 索引加入入口，并重建静态页面与关系图谱。

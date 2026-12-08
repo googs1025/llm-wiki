@@ -12,6 +12,8 @@ related: ["[[llm-inference-serving-project-map]]", "[[llm-inference-request-life
 
 部署比较以 2026-09-23 为版本截点。后续版本的资料用于文档对账。下文引用的性能结果来自论文或上游公开实验，目标负载的收益需通过同口径 A/B 验证。
 
+如果输入包含图片、视频或音频，首先判断媒体预处理和编码在首 token 延迟中的占比。编码特征交接、四种部署拓扑及按模态回放方法见 [[llm-serving-epd-disaggregation]]。
+
 ## 从请求症状找到瓶颈
 
 | 症状 | 优先核对 | 首选对照 |

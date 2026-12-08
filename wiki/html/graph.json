@@ -576,9 +576,9 @@
       ],
       "date": "2026-12-07",
       "description": "LLM Serving 项目边界地图：用五个锚点项目对照 engine、routing、runtime、Kubernetes control plane 与 KV infrastructure，补齐 A4 控制面和 S3 就绪传播。",
-      "degree": 49,
+      "degree": 50,
       "inbound": 22,
-      "outbound": 44
+      "outbound": 45
     },
     {
       "id": "llm-serving-engine-selection-map",
@@ -614,9 +614,9 @@
       ],
       "date": "2026-09-23",
       "description": "LLM Serving 深度调研，按延迟 SLO 对照 KV 复用、P/D 分离与框架选型，附压测和上线判据。",
-      "degree": 26,
-      "inbound": 2,
-      "outbound": 26
+      "degree": 27,
+      "inbound": 3,
+      "outbound": 27
     },
     {
       "id": "llm-gpu-kernel-execution-path",
@@ -656,9 +656,9 @@
       ],
       "date": "2026-10-12",
       "description": "从 OpenAI 请求对象、Gateway/Router、aggregated/P-D 分叉、engine handoff 到 CUDA 的统一 L0–L8 学习入口。",
-      "degree": 20,
-      "inbound": 10,
-      "outbound": 19
+      "degree": 21,
+      "inbound": 11,
+      "outbound": 20
     },
     {
       "id": "llm-d-kubernetes-sigs-candidate-map",
@@ -861,6 +861,25 @@
       "degree": 19,
       "inbound": 0,
       "outbound": 19
+    },
+    {
+      "id": "llm-serving-epd-disaggregation",
+      "title": "多模态推理 EPD 分离与工程验证",
+      "category": "analysis",
+      "category_label": "分析",
+      "href": "analysis/llm-serving-epd-disaggregation.html",
+      "tags": [
+        "analysis",
+        "llm-inference",
+        "llm-serving",
+        "multimodal",
+        "disaggregated-serving"
+      ],
+      "date": "2026-09-23",
+      "description": "多模态 EPD 调研，区分媒体特征和 KV 交接，比较四种拓扑、框架支持与 PoC。",
+      "degree": 12,
+      "inbound": 4,
+      "outbound": 11
     },
     {
       "id": "agent-delegation",
@@ -1118,9 +1137,9 @@
       ],
       "date": "2026-10-11",
       "description": "P/D 角色池、KV handoff 合同与拓扑成本，区分阶段分离和 TP/PP/EP/DP",
-      "degree": 39,
-      "inbound": 37,
-      "outbound": 17
+      "degree": 40,
+      "inbound": 38,
+      "outbound": 18
     },
     {
       "id": "ebbinghaus-forgetting-curve",
@@ -1232,8 +1251,8 @@
       ],
       "date": "2026-10-11",
       "description": "按 KV cache、语义、成本、模型质量、负载做推理请求路由",
-      "degree": 50,
-      "inbound": 49,
+      "degree": 51,
+      "inbound": 50,
       "outbound": 25
     },
     {
@@ -1308,8 +1327,8 @@
       ],
       "date": "2026-10-11",
       "description": "KV 数据的分层驻留、迁移与恢复；Dynamo KVBM 为历史实现，当前 offload 需按 engine/connector 版本核验",
-      "degree": 44,
-      "inbound": 38,
+      "degree": 45,
+      "inbound": 39,
       "outbound": 20
     },
     {
@@ -1345,8 +1364,8 @@
       ],
       "date": "2026-10-03",
       "description": "TTFT、ITL、TPOT、goodput 与成本口径，用负载分布、队列、缓存冷热和失败分母解释压测结果",
-      "degree": 18,
-      "inbound": 16,
+      "degree": 19,
+      "inbound": 17,
       "outbound": 8
     },
     {
@@ -1364,8 +1383,8 @@
       ],
       "date": "2026-10-12",
       "description": "deadline、过载、重试、取消、清理、readiness 与 drain，区分首 token 前后的恢复边界",
-      "degree": 20,
-      "inbound": 16,
+      "degree": 21,
+      "inbound": 17,
       "outbound": 11
     },
     {
@@ -2110,8 +2129,8 @@
       ],
       "date": "2026-12-07",
       "description": "NVIDIA distributed serving runtime，提供 KV-aware routing、可选 P/D 和 Planner/Operator。v1.7.1 的引擎兼容范围与 KVBM 迁移见实体页。",
-      "degree": 36,
-      "inbound": 31,
+      "degree": 37,
+      "inbound": 32,
       "outbound": 18
     },
     {
@@ -2839,8 +2858,8 @@
       ],
       "date": "2026-12-07",
       "description": "Kubernetes 推理路由与服务栈。v1.1.0 的标准引擎镜像、P/D 发布矩阵和 EPP → KEDA → HPA 路径见实体页。",
-      "degree": 51,
-      "inbound": 43,
+      "degree": 52,
+      "inbound": 44,
       "outbound": 24
     },
     {
@@ -3723,8 +3742,8 @@
       ],
       "date": "2026-10-11",
       "description": "engine 层的高性能 LLM 推理引擎（LMSYS，RadixAttention 创始者，Dynamo backend 之一）",
-      "degree": 39,
-      "inbound": 39,
+      "degree": 40,
+      "inbound": 40,
       "outbound": 16
     },
     {
@@ -3837,8 +3856,8 @@
       ],
       "date": "2026-10-12",
       "description": "engine 实现下钻：scheduler、model runner、本地 KV 与并行执行，采用前核验 release 和集成矩阵",
-      "degree": 54,
-      "inbound": 53,
+      "degree": 55,
+      "inbound": 54,
       "outbound": 17
     },
     {
@@ -8272,6 +8291,11 @@
     {
       "source": "disaggregated-serving",
       "target": "llm-inference-serving-project-map",
+      "kind": "wikilink"
+    },
+    {
+      "source": "disaggregated-serving",
+      "target": "llm-serving-epd-disaggregation",
       "kind": "wikilink"
     },
     {
@@ -13066,6 +13090,11 @@
     },
     {
       "source": "llm-inference-request-lifecycle",
+      "target": "llm-serving-epd-disaggregation",
+      "kind": "wikilink"
+    },
+    {
+      "source": "llm-inference-request-lifecycle",
       "target": "llm-serving-slo-research",
       "kind": "wikilink"
     },
@@ -13223,6 +13252,11 @@
       "source": "llm-inference-serving-project-map",
       "target": "llm-serving-engine-selection-map",
       "kind": "related"
+    },
+    {
+      "source": "llm-inference-serving-project-map",
+      "target": "llm-serving-epd-disaggregation",
+      "kind": "wikilink"
     },
     {
       "source": "llm-inference-serving-project-map",
@@ -13445,6 +13479,61 @@
       "kind": "related"
     },
     {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "disaggregated-serving",
+      "kind": "related"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "dynamo",
+      "kind": "wikilink"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "inference-routing",
+      "kind": "related"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "kv-cache-offload",
+      "kind": "related"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "llm-d",
+      "kind": "wikilink"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "llm-inference-request-lifecycle",
+      "kind": "related"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "llm-serving-performance",
+      "kind": "related"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "llm-serving-reliability",
+      "kind": "related"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "llm-serving-slo-research",
+      "kind": "related"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "sglang",
+      "kind": "wikilink"
+    },
+    {
+      "source": "llm-serving-epd-disaggregation",
+      "target": "vllm",
+      "kind": "wikilink"
+    },
+    {
       "source": "llm-serving-performance",
       "target": "continuous-batching",
       "kind": "related"
@@ -13613,6 +13702,11 @@
       "source": "llm-serving-slo-research",
       "target": "llm-serving-engine-selection-map",
       "kind": "related"
+    },
+    {
+      "source": "llm-serving-slo-research",
+      "target": "llm-serving-epd-disaggregation",
+      "kind": "wikilink"
     },
     {
       "source": "llm-serving-slo-research",
@@ -19604,7 +19698,7 @@
     {
       "id": "analysis",
       "label": "分析",
-      "count": 43
+      "count": 44
     }
   ]
 }

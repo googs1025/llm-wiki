@@ -227,6 +227,8 @@ sequenceDiagram
 
 DistServe 由 Prefill 生成首 token，Decode 继续生成后续 token。若入口在交接完成前就发出首 token，客户端的首、次 token 间隔会包含后续的交接等待。记录 Prefill 完成、KV 就绪、客户端首输出和首个生成间隔，才能定位等待落在哪一段。取消或超时后，检查两个角色池的 KV、队列和在途计数是否回收。实验步骤见 [[llm-serving-slo-research#最小 PoC 与上线门槛|最小 PoC 与上线门槛]]。[DistServe §3、§5](https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf)
 
+多模态请求还可能在 Prefill 前经过独立 Encode。新增的交接传输媒体特征及其位置元数据，后续 P/D 仍需完成 KV 交接。两条路径的时序见 [[llm-serving-epd-disaggregation#E/P/D 双交接时序|E/P/D 双交接时序]]。
+
 ## 控制面为什么不在 Token 热路径
 
 平台要持续发现 endpoint、处理故障并调整副本，但这些动作通过状态与事件影响后续请求，不应被误画成每个 decode token 都等待一次 Kubernetes reconcile。
