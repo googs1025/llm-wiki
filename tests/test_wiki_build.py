@@ -94,6 +94,42 @@ class TopicMapHomepageTests(unittest.TestCase):
             self.assertRegex(article[toc.end():], rf'<h[23] id="{re.escape(slug)}"')
 
 
+class ReadingExperienceTests(unittest.TestCase):
+    def test_reader_folds_sources_and_links_only_resolved_wiki_pages(self):
+        resolver = BUILD.Resolver()
+        page = BUILD.load_page(BUILD.WIKI / "analysis" / "llm-inference-serving-project-map.md", "analysis")
+        page.fm.sources = ["src-vllm-architecture.md", "standalone-reference.md"]
+        html = BUILD.build_page(page, resolver)
+
+        sources = re.search(r'<details class="reader-sources">(.*?)</details>', html, re.DOTALL)
+        self.assertIsNotNone(sources)
+        self.assertIn("来源（2）", sources[1])
+        self.assertIn('href="../sources/src-vllm-architecture.html"', sources[1])
+        self.assertIn("<li>standalone-reference.md</li>", sources[1])
+        self.assertLess(html.index('class="mobile-toc"'), sources.start())
+        self.assertLess(sources.end(), html.index('class="reader-body"'))
+
+    def test_reader_links_to_graph_focused_on_article(self):
+        resolver = BUILD.Resolver()
+        page = BUILD.load_page(BUILD.WIKI / "entities" / "vllm.md", "entities")
+        html = BUILD.build_page(page, resolver)
+
+        nav = re.search(r'<nav class="site-nav".*?</nav>', html, re.DOTALL)
+        self.assertIsNotNone(nav)
+        self.assertIn('href="../graph.html?focus=vllm"', nav[0])
+        self.assertIn('href="../index.html#full-index"', nav[0])
+
+    def test_graph_has_semantic_details_and_index_fallback(self):
+        resolver = BUILD.Resolver()
+        html = BUILD.build_graph_page({"nodes": [], "edges": [], "categories": []}, resolver, [])
+
+        self.assertIn('<details id="graph-details" class="graph-inspector">', html)
+        self.assertIn('id="graph-empty" hidden', html)
+        fallback = re.search(r"<noscript>(.*?)</noscript>", html, re.DOTALL)
+        self.assertIsNotNone(fallback)
+        self.assertIn('href="./index.html#full-index"', fallback[1])
+
+
 class TopicDownloadLinkTests(unittest.TestCase):
     def test_every_topic_card_links_to_existing_pdf_with_topic_context(self):
         self.assertEqual(BUILD.PDF_OUT, BUILD.OUT / "pdf")

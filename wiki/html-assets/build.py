@@ -29,7 +29,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Iterator
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlencode, unquote, urlsplit
 from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
@@ -811,26 +811,27 @@ SHELL = """<!doctype html>
 {extra_head}
 {auto_marker}
 </head>
-<body>
+<body class="wiki-reader">
 
 <header class="topbar">
   <a class="brand" href="{home_href}"><span class="brand-dot"></span>llm-wiki</a>
-  <span class="meta">{breadcrumb}</span>
-  <span class="spacer"></span>
-  <span class="meta">{meta_right}</span>
-  <button id="theme-toggle" aria-label="切换主题">🌓 主题</button>
+  <nav class="site-nav" aria-label="站点导航">
+    <a href="{home_href}#full-index">完整索引</a>
+    <a href="{graph_href}">知识图谱</a>
+  </nav>
+  <button id="theme-toggle" aria-label="切换主题">主题</button>
 </header>
 
-<div class="layout">
+<div class="layout reader-layout">
   <main class="content">
 
   <header class="page-header">
+    {meta_html}
     <h1>{title}</h1>
-    {subtitle_html}
     {tags_html}
   </header>
 
-  {mobile_toc_html}{body_html}
+  {reader_tools_html}<article class="reader-body">{body_html}</article>
 
   {navigation_html}
 
@@ -852,17 +853,20 @@ SHELL = """<!doctype html>
     localStorage.setItem("wiki-theme", root.getAttribute("data-theme"));
   }});
 
-  const tocLinks = document.querySelectorAll(".toc a");
-  const headings = Array.from(document.querySelectorAll("h2[id], h3[id]"));
+  const tocLinks = document.querySelectorAll(".toc a, .mobile-toc a");
+  const headings = Array.from(document.querySelectorAll(".reader-body h2[id], .reader-body h3[id]"));
   function updateActive() {{
     let active = headings[0];
     for (const h of headings) {{
       if (h.getBoundingClientRect().top - 100 <= 0) active = h;
     }}
     if (!active) return;
-    tocLinks.forEach((a) =>
-      a.classList.toggle("active", a.getAttribute("href") === "#" + active.id)
-    );
+    tocLinks.forEach((link) => {{
+      const current = link.getAttribute("href") === "#" + active.id;
+      link.classList.toggle("active", current);
+      if (current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }});
   }}
   window.addEventListener("scroll", updateActive, {{ passive: true }});
   updateActive();
@@ -925,7 +929,7 @@ def render_page_relations(page: Page, graph_data: dict[str, object] | None) -> s
 
     neighbors = [nodes[node_id] for node_id in neighbor_ids[:12]]
     mini_nodes = neighbors[:8]
-    graph_href = f"../graph.html?focus={htmllib.escape(current_id, quote=True)}"
+    graph_href = graph_focus_href(current_id)
 
     if mini_nodes:
         center_x = 120
@@ -988,7 +992,7 @@ def render_page_relations(page: Page, graph_data: dict[str, object] | None) -> s
 def render_sidebar(toc_html: str, relation_html: str) -> str:
     if not toc_html and not relation_html:
         return ""
-    return f'<aside class="right-rail">{relation_html}{toc_html}</aside>'
+    return f'<aside class="right-rail">{toc_html}{relation_html}</aside>'
 
 
 def render_tags(tags: list[str]) -> str:
@@ -1022,16 +1026,22 @@ def render_related(items: list[str], resolver: Resolver, from_cat: str | None) -
     )
 
 
-def render_subtitle(fm: Frontmatter) -> str:
-    parts = []
-    if fm.date:
-        parts.append(htmllib.escape(fm.date))
-    if fm.sources:
-        srcs = "、".join(htmllib.escape(s) for s in fm.sources)
-        parts.append(f"来源：{srcs}")
-    if not parts:
+def graph_focus_href(stem: str) -> str:
+    return f"../graph.html?{urlencode({'focus': stem})}"
+
+
+def render_page_sources(sources: list[str], resolver: Resolver, category: str) -> str:
+    if not sources:
         return ""
-    return f'<p class="page-meta">{" · ".join(parts)}</p>'
+    items = []
+    for source in sources:
+        href = resolver.href(source.removesuffix(".md"), from_cat=None if category == "ROOT" else category)
+        label = esc(source)
+        items.append(f'<li><a href="{esc(href)}">{label}</a></li>' if href else f'<li>{label}</li>')
+    return (
+        f'<details class="reader-sources"><summary>来源（{len(sources)}）</summary>'
+        f'<ul>{"".join(items)}</ul></details>'
+    )
 
 
 # ── Page builder ─────────────────────────────────────────────────
@@ -1137,8 +1147,12 @@ def build_page(
     style_href = ASSETS_REL if is_root else f"../{ASSETS_REL}"
     home_href = "./index.html" if is_root else "../index.html"
     md_href = f"../{page.md_path.name}" if is_root else f"../../{page.category}/{page.md_path.name}"
-    breadcrumb = "wiki" if is_root else f"wiki · {page.category}"
-    meta_right = page.fm.date or ""
+    meta = "更新日志" if is_root else CATEGORY_LABELS[page.category]
+    if page.fm.date:
+        meta += f' · <time>{esc(page.fm.date)}</time>'
+    mobile_toc = "" if is_root else render_toc(toc, mobile=True)
+    sources = render_page_sources(page.fm.sources, resolver, page.category)
+    reader_tools = f'<div class="reader-tools">{mobile_toc}{sources}</div>\n' if mobile_toc or sources else ""
     category_label = "ROOT" if is_root else page.category
     extra_head = (
         f'  <script id="mermaid-loader" defer src="https://cdn.jsdelivr.net/npm/mermaid@{MERMAID_VERSION}/dist/mermaid.min.js"></script>'
@@ -1153,11 +1167,10 @@ def build_page(
         extra_script=MERMAID_RUNTIME if has_mermaid else "",
         auto_marker=AUTO_MARKER,
         home_href=home_href,
-        breadcrumb=htmllib.escape(breadcrumb),
-        meta_right=htmllib.escape(meta_right),
-        subtitle_html=render_subtitle(page.fm),
+        graph_href="./graph.html" if is_root else graph_focus_href(page.md_path.stem),
+        meta_html=f'<p class="page-meta">{meta}</p>',
         tags_html=render_tags(page.fm.tags),
-        mobile_toc_html=render_toc(toc, mobile=True) if not is_root else "",
+        reader_tools_html=reader_tools,
         body_html=body_html,
         navigation_html=navigation_html,
         category_label=category_label,
@@ -1931,11 +1944,11 @@ GRAPH_PAGE_SCRIPT = r"""
   const viewport = document.getElementById("graph-viewport");
   const searchInput = document.getElementById("graph-search");
   const resetButton = document.getElementById("graph-reset");
-  const detailsButton = document.getElementById("graph-details");
+  const details = document.getElementById("graph-details");
+  const empty = document.getElementById("graph-empty");
   const zoomInButton = document.getElementById("graph-zoom-in");
   const zoomOutButton = document.getElementById("graph-zoom-out");
   const fitButton = document.getElementById("graph-fit");
-  const workbench = document.querySelector(".graph-workbench");
   const inspector = document.getElementById("graph-inspector");
   const totals = document.getElementById("graph-totals");
   const categoryButtons = Array.from(document.querySelectorAll("[data-graph-category]"));
@@ -1952,20 +1965,21 @@ GRAPH_PAGE_SCRIPT = r"""
 
   let visibleNodes = [];
   let visibleEdges = [];
+  let matches = [];
   let selectedId = null;
-  let highlightedId = null;
   let scale = 1;
   let panX = 0;
   let panY = 0;
   let drag = null;
   let panning = null;
-  let detailsOpen = false;
   const positionsReady = new Set();
   const initialFocus = new URLSearchParams(window.location.search).get("focus");
-  if (initialFocus && nodeById.has(initialFocus)) {
-    selectedId = initialFocus;
-    searchInput.value = nodeById.get(initialFocus).title;
+  let focusedId = nodeById.has(initialFocus) ? initialFocus : null;
+  if (focusedId) {
+    selectedId = focusedId;
+    searchInput.value = nodeById.get(focusedId).title;
   }
+  details.open = Boolean(focusedId) || window.matchMedia("(min-width: 1001px)").matches;
 
   const esc = (value) => String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -1989,7 +2003,8 @@ GRAPH_PAGE_SCRIPT = r"""
     const query = searchInput.value.trim().toLowerCase();
     const directMatches = new Set(
       data.nodes
-        .filter((node) => activeCategories.has(node.category) && matchesQuery(node, query))
+        .filter((node) => activeCategories.has(node.category)
+          && (focusedId ? node.id === focusedId : matchesQuery(node, query)))
         .map((node) => node.id)
     );
     const visibleIds = new Set(directMatches);
@@ -2008,7 +2023,7 @@ GRAPH_PAGE_SCRIPT = r"""
     const nodes = data.nodes.filter((node) => visibleIds.has(node.id)).map((node) => nodeById.get(node.id));
     const idSet = new Set(nodes.map((node) => node.id));
     const edges = allEdges.filter((edge) => idSet.has(edge.source) && idSet.has(edge.target));
-    return { nodes, edges };
+    return { nodes, edges, matches: nodes.filter((node) => directMatches.has(node.id)) };
   }
 
   function seedPositions(nodes) {
@@ -2082,9 +2097,8 @@ GRAPH_PAGE_SCRIPT = r"""
   }
 
   function edgeClass(edge) {
-    if (!selectedId && !highlightedId) return "";
-    const active = selectedId || highlightedId;
-    return edge.source === active || edge.target === active ? "is-connected" : "is-dimmed";
+    if (!selectedId) return "";
+    return edge.source === selectedId || edge.target === selectedId ? "is-connected" : "is-dimmed";
   }
 
   function applyTransform() {
@@ -2110,7 +2124,7 @@ GRAPH_PAGE_SCRIPT = r"""
     scale = Math.min(
       1.2,
       Math.max(
-        0.62,
+        0.25,
         Math.min((rect.width - padding * 2) / graphWidth, (rect.height - padding * 2) / graphHeight)
       )
     );
@@ -2123,7 +2137,7 @@ GRAPH_PAGE_SCRIPT = r"""
     const rect = svg.getBoundingClientRect();
     const px = rect.width / 2;
     const py = rect.height / 2;
-    const nextScale = Math.min(2.8, Math.max(0.42, scale * multiplier));
+    const nextScale = Math.min(2.8, Math.max(0.25, scale * multiplier));
     panX = px - (px - panX) * (nextScale / scale);
     panY = py - (py - panY) * (nextScale / scale);
     scale = nextScale;
@@ -2152,10 +2166,22 @@ GRAPH_PAGE_SCRIPT = r"""
   function renderInspector(nodeId) {
     const node = nodeId ? nodeById.get(nodeId) : null;
     if (!node) {
+      const query = searchInput.value.trim().toLowerCase();
+      if (query) {
+        const exact = (item) => item.id.toLowerCase() === query || item.title.toLowerCase() === query;
+        const hits = [...matches].sort((a, b) => Number(exact(b)) - Number(exact(a)));
+        inspector.innerHTML = `
+          <h2>搜索结果</h2>
+          ${hits.length ? `<div class="graph-link-list">
+            ${hits.slice(0, 12).map((item) => `<button type="button" data-graph-result="${esc(item.id)}">${esc(item.title)}<span>${esc(item.category_label)}</span></button>`).join("")}
+          </div>${hits.length > 12 ? '<p>显示前 12 项，可以缩小关键词范围。</p>' : ""}`
+          : '<p class="graph-empty">没有找到匹配页面。可更换关键词或重置筛选。</p>'}`;
+        return;
+      }
       const top = [...data.nodes].sort((a, b) => b.degree - a.degree).slice(0, 8);
       inspector.innerHTML = `
         <h2>图谱概览</h2>
-        <p>${esc(data.nodes.length)} 个页面，${esc(data.edges.length)} 条页面关系。搜索会保留命中页面的一跳邻居，便于理解上下文。</p>
+        <p>搜索页面查看它与其他条目的关系，也可以从常用入口开始。</p>
         <h3>高连接页面</h3>
         <div class="graph-link-list">
           ${top.map((item) => `<a href="${esc(item.href)}">${esc(item.title)}<span>${esc(item.category_label)} · ${esc(item.degree)}</span></a>`).join("")}
@@ -2168,9 +2194,10 @@ GRAPH_PAGE_SCRIPT = r"""
     const outbound = visibleEdges.filter((edge) => edge.source === node.id).map((edge) => nodeById.get(edge.target));
     const tags = (node.tags || []).slice(0, 8).map((tag) => `<span class="tag">${esc(tag)}</span>`).join("");
     inspector.innerHTML = `
+      ${searchInput.value.trim() ? '<button type="button" data-graph-back>返回搜索结果</button>' : ""}
       <div class="graph-inspector-head">
         <span class="graph-node-kind">${esc(node.category_label)}</span>
-        <a href="${esc(node.href)}">打开页面</a>
+        <a href="${esc(node.href)}" data-graph-open>打开页面</a>
       </div>
       <h2>${esc(node.title)}</h2>
       ${node.description ? `<p>${esc(node.description)}</p>` : ""}
@@ -2195,13 +2222,52 @@ GRAPH_PAGE_SCRIPT = r"""
       .join("")}</div>`;
   }
 
+  function updateSelection() {
+    const connected = new Set();
+    for (const edge of visibleEdges) {
+      if (edge.source === selectedId) connected.add(edge.target);
+      if (edge.target === selectedId) connected.add(edge.source);
+    }
+    viewport.querySelectorAll("[data-edge]").forEach((line) => {
+      const cls = edgeClass(line.dataset);
+      line.classList.toggle("is-connected", cls === "is-connected");
+      line.classList.toggle("is-dimmed", cls === "is-dimmed");
+    });
+    viewport.querySelectorAll("[data-node]").forEach((group) => {
+      const id = group.dataset.node;
+      const selected = id === selectedId;
+      group.classList.toggle("is-selected", selected);
+      group.classList.toggle("is-dimmed", Boolean(selectedId && !selected && !connected.has(id)));
+      group.setAttribute("aria-pressed", String(selected));
+    });
+    renderInspector(selectedId);
+  }
+
+  function selectNode(id) {
+    selectedId = id;
+    details.open = true;
+    updateSelection();
+  }
+
+  function clearInitialFocus() {
+    focusedId = null;
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("focus")) return;
+    url.searchParams.delete("focus");
+    history.replaceState(history.state, "", url);
+  }
+
   function render(options = {}) {
     const current = getVisibleData();
     visibleNodes = current.nodes;
     visibleEdges = current.edges;
+    matches = current.matches;
     if (selectedId && !visibleNodes.some((node) => node.id === selectedId)) selectedId = null;
     runLayout(visibleNodes, visibleEdges);
     viewport.replaceChildren();
+    const searching = Boolean(searchInput.value.trim());
+    const labelNodes = (searching ? matches : [...visibleNodes].sort((a, b) => b.degree - a.degree)).slice(0, 6);
+    const labels = new Set(labelNodes.map((node) => node.id));
 
     for (const edge of visibleEdges) {
       const source = nodeById.get(edge.source);
@@ -2212,8 +2278,6 @@ GRAPH_PAGE_SCRIPT = r"""
       line.dataset.target = edge.target;
       line.classList.add("graph-edge");
       if (edge.kind === "related") line.classList.add("is-related");
-      const cls = edgeClass(edge);
-      if (cls) line.classList.add(cls);
       line.setAttribute("x1", source.x);
       line.setAttribute("y1", source.y);
       line.setAttribute("x2", target.x);
@@ -2221,22 +2285,9 @@ GRAPH_PAGE_SCRIPT = r"""
       viewport.append(line);
     }
 
-    const connected = new Set();
-    if (selectedId || highlightedId) {
-      const active = selectedId || highlightedId;
-      for (const edge of visibleEdges) {
-        if (edge.source === active) connected.add(edge.target);
-        if (edge.target === active) connected.add(edge.source);
-      }
-    }
-
     for (const node of visibleNodes) {
       const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
       group.classList.add("graph-node");
-      if (selectedId === node.id) group.classList.add("is-selected");
-      if ((selectedId || highlightedId) && node.id !== (selectedId || highlightedId) && !connected.has(node.id)) {
-        group.classList.add("is-dimmed");
-      }
       group.dataset.node = node.id;
       group.setAttribute("transform", `translate(${node.x} ${node.y})`);
       group.setAttribute("tabindex", "0");
@@ -2248,26 +2299,22 @@ GRAPH_PAGE_SCRIPT = r"""
       circle.setAttribute("fill", colorByCategory[node.category] || "#82b4ff");
       group.append(circle);
 
-      if (node.degree >= 8 || selectedId === node.id || highlightedId === node.id) {
-        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        label.setAttribute("x", nodeRadius(node) + 7);
-        label.setAttribute("y", 4);
-        label.textContent = shortLabel(node.title);
-        group.append(label);
-      }
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", nodeRadius(node) + 7);
+      label.setAttribute("y", 4);
+      label.textContent = shortLabel(node.title);
+      if (!labels.has(node.id)) label.classList.add("graph-label-secondary");
+      group.append(label);
 
-      group.addEventListener("click", () => {
-        selectedId = node.id;
-        render();
-      });
+      group.addEventListener("click", () => selectNode(node.id));
       group.addEventListener("dblclick", () => {
         window.location.href = node.href;
       });
       group.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          selectedId = node.id;
-          render();
+          selectNode(node.id);
+          inspector.querySelector("[data-graph-open]")?.focus();
         }
       });
       group.addEventListener("pointerdown", (event) => {
@@ -2279,8 +2326,10 @@ GRAPH_PAGE_SCRIPT = r"""
     }
 
     drawPositions();
-    totals.textContent = `${visibleNodes.length} 个页面 · ${visibleEdges.length} 条关系`;
-    renderInspector(selectedId);
+    const matchCount = searching ? `命中 ${matches.length} 项 · ` : "";
+    totals.textContent = `${matchCount}${visibleNodes.length} 个页面 · ${visibleEdges.length} 条关系`;
+    empty.hidden = visibleNodes.length !== 0;
+    updateSelection();
     if (options.fit) {
       fitView();
     } else {
@@ -2302,11 +2351,36 @@ GRAPH_PAGE_SCRIPT = r"""
     });
   });
 
-  searchInput.addEventListener("input", () => render({ fit: true }));
+  searchInput.addEventListener("input", () => {
+    selectedId = null;
+    clearInitialFocus();
+    if (searchInput.value.trim()) details.open = true;
+    render({ fit: true });
+  });
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    const first = inspector.querySelector("[data-graph-result]");
+    if (!first) return;
+    event.preventDefault();
+    details.open = true;
+    first.focus();
+  });
+  inspector.addEventListener("click", (event) => {
+    if (event.target.closest("[data-graph-back]")) {
+      selectedId = null;
+      updateSelection();
+      inspector.querySelector("[data-graph-result]")?.focus();
+      return;
+    }
+    const result = event.target.closest("[data-graph-result]");
+    if (!result) return;
+    selectNode(result.dataset.graphResult);
+    inspector.querySelector("[data-graph-open]")?.focus();
+  });
   resetButton.addEventListener("click", () => {
     searchInput.value = "";
     selectedId = null;
-    highlightedId = null;
+    clearInitialFocus();
     activeCategories.clear();
     categories.forEach((cat) => activeCategories.add(cat));
     categoryButtons.forEach((button) => {
@@ -2318,12 +2392,9 @@ GRAPH_PAGE_SCRIPT = r"""
     panY = 0;
     render({ fit: true });
   });
-
-  detailsButton.addEventListener("click", () => {
-    detailsOpen = !detailsOpen;
-    workbench.classList.toggle("has-details", detailsOpen);
-    detailsButton.textContent = detailsOpen ? "隐藏详情" : "详情";
-    detailsButton.setAttribute("aria-pressed", detailsOpen ? "true" : "false");
+  empty.querySelector("button").addEventListener("click", () => {
+    resetButton.click();
+    searchInput.focus();
   });
 
   zoomInButton.addEventListener("click", () => zoomBy(1.18));
@@ -2363,16 +2434,16 @@ GRAPH_PAGE_SCRIPT = r"""
     const rect = svg.getBoundingClientRect();
     const px = event.clientX - rect.left;
     const py = event.clientY - rect.top;
-    const nextScale = Math.min(2.8, Math.max(0.42, scale * (event.deltaY > 0 ? 0.92 : 1.08)));
+    const nextScale = Math.min(2.8, Math.max(0.25, scale * (event.deltaY > 0 ? 0.92 : 1.08)));
     panX = px - (px - panX) * (nextScale / scale);
     panY = py - (py - panY) * (nextScale / scale);
     scale = nextScale;
     applyTransform();
   }, { passive: false });
 
-  detailsButton.textContent = "详情";
-  detailsButton.setAttribute("aria-pressed", "false");
+  document.querySelector(".graph-interactive").hidden = false;
   render({ fit: true });
+  window.addEventListener("resize", fitView);
 })();
 """
 
@@ -2397,44 +2468,57 @@ def build_graph_page(
   <link rel="stylesheet" href="{ASSETS_REL}" />
 {AUTO_MARKER}
 </head>
-<body>
+<body class="wiki-graph">
 
 <header class="topbar">
   <a class="brand" href="./index.html"><span class="brand-dot"></span>llm-wiki</a>
-  <span class="meta">知识图谱</span>
-  <span class="spacer"></span>
-  <span class="meta"><a href="./log.html">操作时间线 →</a></span>
-  <button id="theme-toggle" aria-label="切换主题">🌓 主题</button>
+  <nav class="site-nav" aria-label="站点导航">
+    <a href="./index.html#full-index">完整索引</a>
+    <a href="./log.html">更新日志</a>
+  </nav>
+  <button id="theme-toggle" aria-label="切换主题">主题</button>
 </header>
 
 <main class="graph-page">
-  <section class="graph-workbench">
-    <div class="graph-canvas-wrap">
-      <div class="graph-canvas-head">
-        <div class="graph-tools-primary">
-          <strong>知识图谱</strong>
-          <span id="graph-totals"></span>
-          <label class="sr-only" for="graph-search">搜索页面、标签、分类和描述</label>
+  <h1>知识图谱</h1>
+  <noscript><p>交互图谱需要 JavaScript。可以从<a href="./index.html#full-index">完整索引</a>打开所有页面。</p></noscript>
+  <div class="graph-interactive" hidden>
+    <div class="graph-toolbar">
+      <div class="graph-query" role="search" aria-label="图谱搜索">
+          <label for="graph-search">搜索图谱</label>
           <input id="graph-search" type="search" placeholder="搜索项目、概念、标签" autocomplete="off" />
-        </div>
-        <div class="graph-filters" aria-label="分类过滤">
-          {category_buttons}
-        </div>
-        <div class="graph-canvas-actions" aria-label="图谱视图控制">
-          <button id="graph-details" type="button" aria-pressed="false">详情</button>
-          <button id="graph-reset" type="button">重置</button>
-          <button id="graph-zoom-out" type="button" aria-label="缩小">−</button>
-          <button id="graph-fit" type="button">适配</button>
-          <button id="graph-zoom-in" type="button" aria-label="放大">＋</button>
-          <a href="./index.html">索引</a>
-        </div>
       </div>
-      <svg id="knowledge-graph" role="img" aria-label="llm-wiki 页面关系图">
-        <g id="graph-viewport"></g>
-      </svg>
+      <div class="graph-filters" role="group" aria-label="分类过滤">
+        {category_buttons}
+        <button id="graph-reset" type="button">重置</button>
+      </div>
     </div>
-    <aside id="graph-inspector" class="graph-inspector" aria-live="polite"></aside>
-  </section>
+    <div class="graph-workbench">
+      <details id="graph-details" class="graph-inspector">
+        <summary>页面与关系</summary>
+        <div id="graph-inspector" class="graph-inspector-content"></div>
+      </details>
+      <section class="graph-canvas-wrap" aria-label="图谱视图">
+        <div class="graph-view-bar">
+          <span id="graph-totals" role="status"></span>
+          <div class="graph-canvas-actions" role="group" aria-label="图谱视图控制">
+            <button id="graph-zoom-out" type="button" aria-label="缩小">−</button>
+            <button id="graph-fit" type="button">适配</button>
+            <button id="graph-zoom-in" type="button" aria-label="放大">＋</button>
+          </div>
+        </div>
+        <div class="graph-stage">
+          <svg id="knowledge-graph" role="group" aria-label="llm-wiki 页面关系图">
+            <g id="graph-viewport"></g>
+          </svg>
+          <div id="graph-empty" hidden>
+            <p>当前没有可显示的页面。</p>
+            <button type="button">重置搜索与筛选</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
   {render_root_navigation(resolver, order, include_return=True)}
 </main>
 
@@ -2644,7 +2728,7 @@ def build_site_index(
 
 <header class="topbar">
   <a class="brand" href="./index.html"><span class="brand-dot"></span>llm-wiki</a>
-  <nav class="home-nav" aria-label="站点导航">
+  <nav class="site-nav" aria-label="站点导航">
     <a href="#full-index">完整索引</a>
     <a href="./graph.html">知识图谱</a>
     <a href="./log.html">更新日志</a>
