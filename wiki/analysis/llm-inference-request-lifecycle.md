@@ -195,6 +195,38 @@ P/D 将计算特性不同的阶段分配给不同角色：Prefill 更偏大矩�
 
 P/D 不自动等于跨节点。它可以同进程不同角色、同节点跨 GPU，也可以跨节点经 RDMA/NIXL 等路径。网络、拓扑和 connector 版本决定 KV transfer 是否比重新 prefill 更划算。
 
+### P/D 交接时序
+
+```mermaid
+%%{init: {"sequence":{"actorMargin":20,"messageMargin":28,"diagramMarginX":8,"width":78,"mirrorActors":false}}}%%
+sequenceDiagram
+    participant C as 客户端
+    participant O as 入口 / 协调器
+    participant P as Prefill
+    participant D as Decode
+    C->>O: 提交流式请求
+    O->>P: 选点并提交 Prefill
+    P->>P: 执行 Prefill，生成 KV
+    P-->>O: 返回交接元数据
+    opt 实现支持提前发送首 token
+        O-->>C: 发出 Prefill 产生的首 token
+    end
+    O->>D: 提交 Decode 与交接参数
+    Note over P,D: Connector 协调读取或推送
+    alt KV 交接完成
+        P->>D: 传输 KV blocks
+        D->>D: KV 就绪，执行首个 Decode step
+        D-->>O: 返回 Decode 输出
+        O-->>C: 转发输出并继续流式返回
+    else 传输超时或请求取消
+        Note over O,D: 按后端契约结束请求并清理状态
+    end
+```
+
+图中的入口和协调器合并展示。`交接元数据`沿请求控制路径传递，`KV blocks`按实际数据流向画箭头。Decode 的选点可早于 Prefill，提交和传输顺序也随 backend 而变。Dynamo 的文档路径由 PrefillRouter 将元数据注入 Decode 请求，再由 worker 协调传输。llm-d 的 Decode 侧协调器可以先调用 Prefill，再把返回参数交给本地 Decode。见 [[dynamo-inference-request-flow]]、[[llm-d-inference-request-flow]]。[Dynamo 请求流](https://docs.nvidia.com/dynamo/v1.5.0/knowledge-base/concepts/architecture#request-flow) · [llm-d P/D 部署指南](https://github.com/llm-d/llm-d/blob/v0.9.0/guides/pd-disaggregation/README.md)
+
+DistServe 由 Prefill 生成首 token，Decode 继续生成后续 token。若入口在交接完成前就发出首 token，客户端的首、次 token 间隔会包含后续的交接等待。记录 Prefill 完成、KV 就绪、客户端首输出和首个生成间隔，才能定位等待落在哪一段。取消或超时后，检查两个角色池的 KV、队列和在途计数是否回收。实验步骤见 [[llm-serving-slo-research#最小 PoC 与上线门槛|最小 PoC 与上线门槛]]。[DistServe §3、§5](https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf)
+
 ## 控制面为什么不在 Token 热路径
 
 平台要持续发现 endpoint、处理故障并调整副本，但这些动作通过状态与事件影响后续请求，不应被误画成每个 decode token 都等待一次 Kubernetes reconcile。

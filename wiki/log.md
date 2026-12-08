@@ -516,3 +516,8 @@ Rohit Ghumare 出品的本地化跨 Agent 持久记忆服务。TS + iii-engine�
 - [[agent-memory-selection-matrix]] 加入 Mem0 和 ReMe，区分团队 Memory Hub 与旧插件。[[kubernetes-hpa-autoscaling-design]] 增加 CPU 和推理队列两种扩容案例。
 - [[code-semantic-search-rag-map]] 用固定提交下的 Mermaid 渲染函数对照三类代码证据，并记录可复跑的测试。
 - Pages 预检运行两组测试。首页显示各 PDF 的实际导出日期，本轮试导出 Serving。[[claude-code-plugin]] 加入索引，待建清单清理已完成项。
+
+## [2026-09-23] query | LLM Inference / Serving 深度调研
+
+- 新增 [[llm-serving-slo-research]]，汇总框架版本基线、KV 复用与 P/D 的取舍、公开实验和等 GPU 预算的 PoC。
+- 在 [[llm-inference-request-lifecycle]] 补 P/D 交接时序，区分元数据、KV 就绪、Decode 启动与客户端首输出。从 [[llm-inference-serving-project-map]] 和 Wiki 索引链接到报告。

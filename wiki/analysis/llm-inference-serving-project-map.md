@@ -12,6 +12,8 @@ related: ["[[dynamo]]", "[[vllm]]", "[[sglang]]", "[[llm-d]]", "[[llm-d-router]]
 
 请求执行的统一入口是 [[llm-inference]]，P/D 与 KV 交接见 [[disaggregated-serving]]，选点与异步信号见 [[inference-routing]]。本页只展开 Kubernetes 控制面及就绪传播，避免重复维护请求/KV 流程图。
 
+从延迟 SLO 反推引擎、路由与 P/D 选型，见 [[llm-serving-slo-research]]。请求交接的观测点见 [[llm-inference-request-lifecycle#P/D 交接时序|P/D 交接时序]]。
+
 ## 上游核验记录
 
 llm-d 与 Dynamo 于 2026-12-07 复核。vLLM、SGLang 和 AIBrix 各行保留 2026-10-03 的核验记录。发布日期采用 GitHub API 的 UTC 日期。部署使用目标 release 的镜像、tag 配置和版本化文档。frontmatter 所列 Source 页面保存原分析时点的实现和配置。

@@ -340,6 +340,7 @@ date: 2026-10-12
 - [[agent-memory-project-map]] — Agent Memory 项目地图（claude-mem / agent-recall / agentmemory / powermem / memsearch / TencentDB-Agent-Memory 横向对比与选型）
 - [[agent-runtime-sandbox-project-map]] — Agent Runtime / Sandbox 项目地图（agent-sandbox / OpenKruise Agents / AgentCube / OpenShell / NemoClaw / HiClaw / AgentScope / agentgateway 分层对比）
 - [[llm-inference-serving-project-map]] — LLM Serving 项目边界地图：用五个锚点项目对照 engine、routing、runtime、Kubernetes control plane 与 KV infrastructure，补齐 A4 控制面和 S3 就绪传播。
+- [[llm-serving-slo-research]] — LLM Serving 深度调研，按延迟 SLO 对照 KV 复用、P/D 分离与框架选型，附压测和上线判据。
 - 请求到 CUDA 阅读路径：[[llm-inference-request-lifecycle]] → [[aibrix-inference-request-flow]] / [[dynamo-inference-request-flow]] / [[llm-d-inference-request-flow]] → [[vllm-gpu-execution-path]] / [[sglang-gpu-execution-path]] → [[llm-gpu-kernel-execution-path]]。
 - vLLM 运维阅读路径：[[vllm-operational-lifecycle]] → [[vllm-production-operations-runbook]]。
 - [[vllm-operational-lifecycle]] — vLLM process/engine/worker/preload daemon 状态机，覆盖启动、Warmup、Drain、Sleep/Wake、Reload、LoRA 与 Shutdown 的资源 ownership。
