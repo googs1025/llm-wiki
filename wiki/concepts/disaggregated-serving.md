@@ -14,6 +14,8 @@ related: ['[[dynamo]]', '[[vllm]]', '[[sglang]]', '[[paged-attention]]', '[[kv-c
 
 P/D 分离同时改变 [[llm-inference-serving-project-map]] 的请求路径和 KV 生命周期：Prefill 与 Decode 独立扩缩，交接时按明确的 backend contract 传递元数据与 KV。[[inference-routing]] 负责端点选择与协调，[[llm-serving-performance]] 解释排队、TTFT、ITL 和传输代价，[[llm-serving-reliability]] 解释取消、超时和故障边界。
 
+多模态服务可把 Encode 拆成独立角色，向 Prefill 或合并的 PD worker 交付媒体特征。完全分离的 E/P/D 在这之后还需要 P → D 的 KV 交接。选型、版本矩阵和两段时序见 [[llm-serving-epd-disaggregation]]。
+
 ## 请求到 CUDA 中的位置
 
 三套平台的实际 P/D 时序分别见 [[aibrix-inference-request-flow]]、[[dynamo-inference-request-flow]] 和 [[llm-d-inference-request-flow]]。它们会在 engine handoff 处进入 [[vllm-gpu-execution-path]] 或 [[sglang-gpu-execution-path]]：control metadata、KV payload 与 token stream 是三条不同路径，不能只画成一根“KV transfer”箭头。
