@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">kubernetes</span><span class="tag">dra</span><span class="tag">gpu</span><span class="tag">device-management</span></div>
   </header>
 
-  <p>Kubernetes DRA 是新一代特殊设备资源分配模型，用 ResourceClaim、ResourceSlice 和 driver plugin 让 GPU、DPU、RDMA 等设备的配置与调度更声明式、更可扩展。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#在-m5-c-device--gpu-地图中的位置">在 M5-C Device / GPU 地图中的位置</a></li><li class=""><a href="#和传统-device-plugin-的区别">和传统 device plugin 的区别</a></li><li class=""><a href="#代表项目">代表项目</a></li><li class=""><a href="#upstream-进展">Upstream 进展</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Kubernetes DRA 是新一代特殊设备资源分配模型，用 ResourceClaim、ResourceSlice 和 driver plugin 让 GPU、DPU、RDMA 等设备的配置与调度更声明式、更可扩展。</p>
 <h2 id="在-m5-c-device--gpu-地图中的位置">在 M5-C Device / GPU 地图中的位置</h2>
 <p>基础 DRA 自 Kubernetes v1.35 stable；binding conditions、consumable capacity、partitionable devices、optional node operations 等扩展独立分阶段，见 <a class="wikilink" href="../analysis/kubernetes-dra-design-deep-dive.html">kubernetes-dra-design-deep-dive</a> 的「当前上游核验（2026-09-27）」表及其官方证据。ResourceClaim allocation 是控制面分配，NodePrepareResources 是节点准备，<a class="wikilink" href="../concepts/cdi.html">cdi</a> 是 runtime 注入交接，不能将任一步成功当作全链路已就绪。</p>
 <p><a class="wikilink" href="../analysis/k8s-gpu-device-stack.html">k8s-gpu-device-stack</a> 对比 <a class="wikilink" href="../entities/k8s-device-plugin.html">k8s-device-plugin</a> 与 <a class="wikilink" href="../entities/dra-driver-nvidia-gpu.html">dra-driver-nvidia-gpu</a> 的路径：<a class="wikilink" href="../entities/node-feature-discovery.html">node-feature-discovery</a> 的节点信号和 <a class="wikilink" href="../entities/gpu-operator.html">gpu-operator</a> 的组件管理不取代 Claim 分配，<a class="wikilink" href="../entities/hami.html">hami</a> 的 DRA 接入也不自动改变容器隔离强度。</p>

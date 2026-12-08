@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">diagnostics</span><span class="tag">gpu</span></div>
   </header>
 
-  <p>llm-d P/D Utils 是面向 Prefill/Decode 分离部署的 skills/scripts 工具集，用于 preflight、GPU topology、RDMA/NCCL/network/NIXL 等诊断。 详见 <a class="wikilink" href="../sources/src-llm-d-pd-utils-architecture.html">src-llm-d-pd-utils-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>llm-d P/D Utils 是面向 Prefill/Decode 分离部署的 skills/scripts 工具集，用于 preflight、GPU topology、RDMA/NCCL/network/NIXL 等诊断。 详见 <a class="wikilink" href="../sources/src-llm-d-pd-utils-architecture.html">src-llm-d-pd-utils-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是 serving controller，而是 P/D 部署前后的诊断工具箱。</p>
 <h2 id="什么时候用">什么时候用</h2>

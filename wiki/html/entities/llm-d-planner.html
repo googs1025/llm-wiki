@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">capacity-planning</span><span class="tag">gpu</span><span class="tag">kubernetes</span><span class="tag">llm-d</span></div>
   </header>
 
-  <p><a class="wikilink" href="../entities/llm-d-planner.html">llm-d-planner</a> 是 llm-d-incubation 中的部署规划与推荐平台，把业务需求转换成模型/GPU/SLO/成本决策和 Kubernetes YAML。它处于 serving runtime 上游，不在在线 Router 请求路径中。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#解决的问题">解决的问题</a></li><li class=""><a href="#架构图">架构图</a></li><li class=""><a href="#方法与集成">方法与集成</a></li></ul></details>
+<p><a class="wikilink" href="../entities/llm-d-planner.html">llm-d-planner</a> 是 llm-d-incubation 中的部署规划与推荐平台，把业务需求转换成模型/GPU/SLO/成本决策和 Kubernetes YAML。它处于 serving runtime 上游，不在在线 Router 请求路径中。</p>
 <h2 id="解决的问题">解决的问题</h2>
 <p>应用团队通常知道用户数、场景和预算，却不知道应该选什么模型、GPU、上下文长度、replica 数和 TTFT/ITL 目标。Planner 将这些决策从人工 trial-and-error 变成可解释、可编辑、可部署的流程。</p>
 <h2 id="架构图">架构图</h2>

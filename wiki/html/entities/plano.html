@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-gateway</span><span class="tag">proxy</span><span class="tag">rust</span><span class="tag">agentic</span></div>
   </header>
 
-  <p>Plano 是 AI-native proxy / data plane，和 <a class="wikilink" href="../entities/agentgateway.html">agentgateway</a> 同处 agentic gateway / proxy 赛道，但更偏 Rust data plane + CLI/config/skills。详见 <a class="wikilink" href="../sources/src-plano-architecture.html">src-plano-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>Plano 是 AI-native proxy / data plane，和 <a class="wikilink" href="../entities/agentgateway.html">agentgateway</a> 同处 agentic gateway / proxy 赛道，但更偏 Rust data plane + CLI/config/skills。详见 <a class="wikilink" href="../sources/src-plano-architecture.html">src-plano-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Plano 不只是 provider adapter，也不是 Kubernetes Gateway API 控制面的完整替代。它的特点是把低延迟 proxy/data plane、配置 schema、CLI 运维入口和 skills/demos 组合起来，服务 model routing、guardrails 和 agent orchestration。</p>
 <h2 id="关键设计">关键设计</h2>

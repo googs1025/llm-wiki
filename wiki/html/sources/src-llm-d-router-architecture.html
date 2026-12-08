@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">llm-serving</span><span class="tag">routing</span><span class="tag">gateway-api</span><span class="tag">kubernetes</span></div>
   </header>
 
-  <p><code>llm-d/llm-d-router</code> 是 llm-d 的智能入口。它通过 Envoy/ext-proc 或 Gateway API Inference Extension 接入流量，核心 EPP 用 filters、scorers、scrapers 和 scheduling profiles 对 InferencePool pods 做过滤/打分/选择；同时包含 disaggregation sidecar，协调 encode/prefill/decode 多阶段推理。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>llm-d/llm-d-router</code> 是 llm-d 的智能入口。它通过 Envoy/ext-proc 或 Gateway API Inference Extension 接入流量，核心 EPP 用 filters、scorers、scrapers 和 scheduling profiles 对 InferencePool pods 做过滤/打分/选择；同时包含 disaggregation sidecar，协调 encode/prefill/decode 多阶段推理。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── proxy / gateway ────────────────────────────────┐
 │ Envoy FULL_DUPLEX_STREAMED ext-proc · Gateway API · standalone mode           │

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">llm-inference</span><span class="tag">llm-serving</span><span class="tag">scheduling</span><span class="tag">kv-cache</span></div>
   </header>
 
-  <p>连续批处理（continuous batching / in-flight batching）是引擎内部的 iteration-level 调度机制：它在每轮模型执行之间重新选择工作，而不是让一组固定请求从开始运行到全部结束。它可服务在线 <a class="wikilink" href="../concepts/llm-inference.html">llm-inference</a>，让短请求完成后立即让新请求加入、长请求继续 decode，从而尽量避免 GPU 因等待同批其他请求而闲置。本页聚焦在线负载下的延迟与公平性影响。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#问题模型">问题模型</a></li><li class=""><a href="#f1--一次-engine-iteration">F1 · 一次 Engine Iteration</a></li><li class=""><a href="#prefill-与-decode-如何共享预算">Prefill 与 Decode 如何共享预算</a></li><li class=""><a href="#chunked-prefill">Chunked Prefill</a></li><li class=""><a href="#preemption-与公平性">Preemption 与公平性</a></li><li class=""><a href="#关键调参">关键调参</a></li><li class=""><a href="#不要从图中推断什么">不要从图中推断什么</a></li></ul></details>
+<p>连续批处理（continuous batching / in-flight batching）是引擎内部的 iteration-level 调度机制：它在每轮模型执行之间重新选择工作，而不是让一组固定请求从开始运行到全部结束。它可服务在线 <a class="wikilink" href="../concepts/llm-inference.html">llm-inference</a>，让短请求完成后立即让新请求加入、长请求继续 decode，从而尽量避免 GPU 因等待同批其他请求而闲置。本页聚焦在线负载下的延迟与公平性影响。</p>
 <p>连续批处理与静态 batching 的区别在于 iteration 内是否持续重选工作；这与作业是在线还是离线属于不同概念轴。<a class="wikilink" href="../concepts/batch-inference.html">batch-inference</a> 是离线/异步作业执行模式，通常把有限数据集切成作业批次；其中某个下游 serving engine 仍可使用连续批处理。因而不能把两者表述为天然优劣关系，而应按交互延迟、公平性、完成时限和资源利用目标选择。</p>
 <h2 id="问题模型">问题模型</h2>
 <p>在线请求先经历 prefill：为输入 token 计算并写入 KV；随后经历逐 token 的 decode。两者争用同一轮模型执行的 token、序列和 <a class="wikilink" href="../concepts/paged-attention.html">paged-attention</a> 或 <a class="wikilink" href="../concepts/radix-attention.html">radix-attention</a> 管理的 KV 空间。调度器必须在吞吐、TTFT、已开始请求的 token 间隔、内存安全与公平性之间取舍。</p>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">kubernetes</span><span class="tag">dashboard</span><span class="tag">ai-ops</span></div>
   </header>
 
-  <p><code>kubewall/kubewall</code> 是 single-binary K8s dashboard，仓库分为 Go backend、client、charts 和 media。它在 P1 中的价值是“AI integration 进入 K8s dashboard 管理体验”的对照样本，而不是完整 agent framework。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>kubewall/kubewall</code> 是 single-binary K8s dashboard，仓库分为 Go backend、client、charts 和 media。它在 P1 中的价值是“AI integration 进入 K8s dashboard 管理体验”的对照样本，而不是完整 agent framework。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `kubewall/kubewall` 是 single-binary K8s dashboard，仓库分为 Go backend、client… │

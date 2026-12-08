@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">kubernetes</span><span class="tag">ai-ops</span><span class="tag">agentic-ai</span><span class="tag">mcp</span></div>
   </header>
 
-  <p><code>kagent-dev/kagent</code> 是 cloud-native agentic AI 平台，面向 Kubernetes/DevOps 操作而不是通用 chat agent。仓库由 Go control plane、Python package/samples、Helm charts、UI、内置 tools/skills 组成，适合补 <a class="wikilink" href="../concepts/ai-ops.html">ai-ops</a> 中“agentic workflow + MCP + K8s runtime”的路线。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>kagent-dev/kagent</code> 是 cloud-native agentic AI 平台，面向 Kubernetes/DevOps 操作而不是通用 chat agent。仓库由 Go control plane、Python package/samples、Helm charts、UI、内置 tools/skills 组成，适合补 <a class="wikilink" href="../concepts/ai-ops.html">ai-ops</a> 中“agentic workflow + MCP + K8s runtime”的路线。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `kagent-dev/kagent` 是 cloud-native agentic AI 平台，面向 Kubernetes/DevOps 操作… │

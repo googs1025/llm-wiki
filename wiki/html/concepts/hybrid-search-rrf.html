@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">semantic-search</span><span class="tag">retrieval</span><span class="tag">design-pattern</span><span class="tag">llm-infra</span></div>
   </header>
 
-  <p>并行跑多种召回 + 用 RRF（Reciprocal Rank Fusion）公式合并排名的检索模式。<a class="wikilink" href="../entities/claude-context.html">claude-context</a> 的核心检索机制。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#为什么单一检索不够">为什么单一检索不够</a></li><li class=""><a href="#hybrid-search-在-claude-context-的实现">Hybrid Search 在 claude-context 的实现</a></li><li class=""><a href="#rrf-公式">RRF 公式</a></li><li class=""><a href="#应用到-agent-记忆--rag-的检索">应用到 Agent 记忆 / RAG 的检索</a></li><li class=""><a href="#与三层搜索协议的关系">与三层搜索协议的关系</a></li><li class=""><a href="#参考">参考</a></li></ul></details>
+<p>并行跑多种召回 + 用 RRF（Reciprocal Rank Fusion）公式合并排名的检索模式。<a class="wikilink" href="../entities/claude-context.html">claude-context</a> 的核心检索机制。</p>
 <h2 id="为什么单一检索不够">为什么单一检索不够</h2>
 <div class="table-wrap"><table>
 <thead>

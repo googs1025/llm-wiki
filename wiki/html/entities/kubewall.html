@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">dashboard</span><span class="tag">ai-ops</span></div>
   </header>
 
-  <p>kubewall 是 single-binary Kubernetes dashboard，仓库分为 Go backend、client、charts 和 media。它在当前 wiki 中的价值是“AI integration 进入 K8s dashboard 管理体验”的对照样本。详见 <a class="wikilink" href="../sources/src-kubewall-architecture.html">src-kubewall-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>kubewall 是 single-binary Kubernetes dashboard，仓库分为 Go backend、client、charts 和 media。它在当前 wiki 中的价值是“AI integration 进入 K8s dashboard 管理体验”的对照样本。详见 <a class="wikilink" href="../sources/src-kubewall-architecture.html">src-kubewall-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>kubewall 的主体仍是 dashboard 基础设施：资源浏览、事件、port-forward、Helm 安装和前端 UI。AI 是增强层，不是完整 agent framework。</p>
 <h2 id="关键设计">关键设计</h2>

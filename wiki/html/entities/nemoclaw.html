@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-agent</span><span class="tag">sandbox</span><span class="tag">nvidia</span><span class="tag">coding-agent</span></div>
   </header>
 
-  <p>NemoClaw 是 NVIDIA 为 <a class="wikilink" href="../entities/openshell.html">OpenShell</a> sandbox 内 always-on AI Agent 提供的 TypeScript CLI 控制面。它把 guided onboarding、gateway、provider inference、sandbox 生命周期、agent setup、network policy、凭证迁移和 e2e 验证收束成一个命令面。详见 <a class="wikilink" href="../sources/src-nemoclaw-architecture.html">src-nemoclaw-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>NemoClaw 是 NVIDIA 为 <a class="wikilink" href="../entities/openshell.html">OpenShell</a> sandbox 内 always-on AI Agent 提供的 TypeScript CLI 控制面。它把 guided onboarding、gateway、provider inference、sandbox 生命周期、agent setup、network policy、凭证迁移和 e2e 验证收束成一个命令面。详见 <a class="wikilink" href="../sources/src-nemoclaw-architecture.html">src-nemoclaw-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>NemoClaw 不是新的推理引擎，也不是新的多 Agent framework。它更像 <a class="wikilink" href="../entities/openshell.html">OpenShell</a> 的 host-side 编排层：在宿主机上规划 gateway、provider、sandbox、OpenClaw/Hermes runtime、policy preset 和 messaging channel，然后把结果应用到 sandbox。</p>
 <h2 id="关键设计">关键设计</h2>

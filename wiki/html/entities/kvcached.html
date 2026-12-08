@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-infra</span><span class="tag">llm-inference</span><span class="tag">kv-cache</span><span class="tag">gpu-virtual-memory</span><span class="tag">gpu-sharing</span><span class="tag">oss</span></div>
   </header>
 
-  <blockquote>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#它在系统中的边界">它在系统中的边界</a></li><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#与-vllm-的关系">与 vLLM 的关系</a></li><li class=""><a href="#与-sglang-的关系">与 SGLang 的关系</a></li><li class=""><a href="#何时使用">何时使用</a></li><li class=""><a href="#何时不使用">何时不使用</a></li><li class=""><a href="#同类与相邻方案">同类与相邻方案</a></li><li class=""><a href="#入口">入口</a></li></ul></details>
+<blockquote>
 <p>本地源码分析：<a class="wikilink" href="../sources/src-kvcached-architecture.html">src-kvcached-architecture</a>，HEAD <code>884108704f44</code>；三项目关系知识地图：<a class="wikilink" href="../analysis/kvcached-sglang-vllm-knowledge-system.html">kvcached-sglang-vllm-knowledge-system</a>；逐函数调用链：<a class="wikilink" href="../analysis/kvcached-source-code-deep-dive.html">kvcached-source-code-deep-dive</a>。</p>
 </blockquote>
 <h2 id="一句话定位">一句话定位</h2>

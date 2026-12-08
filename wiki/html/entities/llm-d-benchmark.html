@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">benchmark</span><span class="tag">llm-d</span></div>
   </header>
 
-  <p>llm-d Benchmark 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 生态的 Kubernetes 实验编排和评测工具，用 <code>llmdbenchmark</code> CLI 把 standup、smoketest、run、result collection、analysis、teardown 串成可复现流程。详见 <a class="wikilink" href="../sources/src-llm-d-benchmark-architecture.html">src-llm-d-benchmark-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#同类对比">同类对比</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>llm-d Benchmark 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 生态的 Kubernetes 实验编排和评测工具，用 <code>llmdbenchmark</code> CLI 把 standup、smoketest、run、result collection、analysis、teardown 串成可复现流程。详见 <a class="wikilink" href="../sources/src-llm-d-benchmark-architecture.html">src-llm-d-benchmark-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是单一压测 engine。真正的负载生成可以来自 inference-perf、GuideLLM、vLLM benchmark 等 harness；llm-d Benchmark 负责渲染 scenario/specification、部署 stack、发现 endpoint、运行 harness、收集结果和保留 workspace。</p>
 <h2 id="什么时候用">什么时候用</h2>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">cluster-lifecycle</span><span class="tag">ansible</span></div>
   </header>
 
-  <p>Kubespray 用 Ansible inventory/roles 部署生产可用 Kubernetes 集群，覆盖 kubeadm、network plugin、etcd、HA 和云/裸金属差异。 详见 <a class="wikilink" href="../sources/src-kubespray-architecture.html">src-kubespray-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Kubespray 用 Ansible inventory/roles 部署生产可用 Kubernetes 集群，覆盖 kubeadm、network plugin、etcd、HA 和云/裸金属差异。 详见 <a class="wikilink" href="../sources/src-kubespray-architecture.html">src-kubespray-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Cluster API 是 K8s-native 声明式生命周期；Kubespray 是 Ansible-based 集群安装/升级自动化。</p>
 <h2 id="什么时候用">什么时候用</h2>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">plugin</span><span class="tag">coding-agent</span><span class="tag">claude-code</span><span class="tag">openai</span></div>
   </header>
 
-  <p>Claude Code 插件形态的 Codex 接入层，把 <code>/codex:*</code> slash command、Codex app-server broker、后台 job 状态和 session hook 组合起来。详见 <a class="wikilink" href="../sources/src-codex-plugin-cc-architecture.html">src-codex-plugin-cc-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#选型判断">选型判断</a></li><li class=""><a href="#相关概念">相关概念</a></li></ul></details>
+<p>Claude Code 插件形态的 Codex 接入层，把 <code>/codex:*</code> slash command、Codex app-server broker、后台 job 状态和 session hook 组合起来。详见 <a class="wikilink" href="../sources/src-codex-plugin-cc-architecture.html">src-codex-plugin-cc-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是新的 coding agent，而是 <a class="wikilink" href="../entities/claude-code.html">claude-code</a> 与 <a class="wikilink" href="../entities/codex.html">codex</a> 之间的 delegation bridge。核心价值在于跨 agent 审查、rescue task、review gate 和 job 状态管理。</p>
 <h2 id="选型判断">选型判断</h2>

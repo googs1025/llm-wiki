@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">design-pattern</span><span class="tag">incremental-sync</span><span class="tag">content-addressing</span><span class="tag">llm-infra</span></div>
   </header>
 
-  <p>用内容哈希构建的 DAG 做"我之前处理过这个吗"的判定。<a class="wikilink" href="../entities/claude-context.html">claude-context</a> 用它做大型代码库的<strong>增量同步</strong>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#朴素方案的问题">朴素方案的问题</a></li><li class=""><a href="#merkle-dag-怎么解决">Merkle DAG 怎么解决</a></li><li class=""><a href="#增量同步流程">增量同步流程</a></li><li class=""><a href="#可迁移到的场景">可迁移到的场景</a></li><li class=""><a href="#与-claude-mem-内容哈希去重的关系">与 claude-mem 内容哈希去重的关系</a></li><li class=""><a href="#参考">参考</a></li></ul></details>
+<p>用内容哈希构建的 DAG 做"我之前处理过这个吗"的判定。<a class="wikilink" href="../entities/claude-context.html">claude-context</a> 用它做大型代码库的<strong>增量同步</strong>。</p>
 <h2 id="朴素方案的问题">朴素方案的问题</h2>
 <div class="table-wrap"><table>
 <thead>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">coding-agent</span><span class="tag">observability</span><span class="tag">token-usage</span><span class="tag">rust</span></div>
   </header>
 
-  <p>Rust 实现的本地 AI token usage analytics，从 Claude Code、Codex、OpenCode、Pi、Cursor、Gemini 等 session 文件/数据库解析 usage，做扫描、归一化、定价和 TUI/JSON 报表。详见 <a class="wikilink" href="../sources/src-tokscale-architecture.html">src-tokscale-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>Rust 实现的本地 AI token usage analytics，从 Claude Code、Codex、OpenCode、Pi、Cursor、Gemini 等 session 文件/数据库解析 usage，做扫描、归一化、定价和 TUI/JSON 报表。详见 <a class="wikilink" href="../sources/src-tokscale-architecture.html">src-tokscale-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Tokscale 是成本/用量观测层，不是请求 trace viewer，也不是 agent 执行器。它通过本地 session 文件/数据库还原 usage；<a class="wikilink" href="../entities/claude-tap.html">claude-tap</a> 则通过代理捕获真实请求。</p>
 <h2 id="选型判断">选型判断</h2>

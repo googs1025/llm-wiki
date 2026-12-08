@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">openkruise</span><span class="tag">workload</span><span class="tag">game-server</span></div>
   </header>
 
-  <p>Kruise Game 是 OpenKruise 面向 game server management 的 specialized workload operator。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它是 OpenKruise P0 项目，适合研究长连接、有状态、生命周期敏感的游戏服务器如何用 Kubernetes workload API 表达和运维。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候看它">什么时候看它</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Kruise Game 是 OpenKruise 面向 game server management 的 specialized workload operator。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它是 OpenKruise P0 项目，适合研究长连接、有状态、生命周期敏感的游戏服务器如何用 Kubernetes workload API 表达和运维。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是通用 Deployment 替代品，而是把游戏服务器的实例状态、运维操作、网络和生命周期管理做成专用控制器。它和 <a class="wikilink" href="../entities/openkruise-kruise.html">openkruise-kruise</a> 的区别在于：Kruise 强调通用 workload enhancement；Kruise Game 强调游戏服务器这个垂直 workload。</p>
 <h2 id="什么时候看它">什么时候看它</h2>

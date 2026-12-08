@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">kubernetes</span><span class="tag">k3s</span><span class="tag">gitops</span><span class="tag">on-prem</span></div>
   </header>
 
-  <h2 id="摘要">摘要</h2>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#摘要">摘要</a></li><li class=""><a href="#架构">架构</a></li><li class=""><a href="#关键设计">关键设计</a></li></ul></details>
+<h2 id="摘要">摘要</h2>
 <p>使用 K3s + k0rdent 声明式模板 + Proxmox 虚拟化，将 on-prem K8s 部署变为完全声明式、GitOps 兼容的流程。</p>
 <h2 id="架构">架构</h2>
 <p>k0rdent 管理层 → Proxmox BYOT 基础设施 → Control Plane Provider → K3s Bootstrap → 运行集群</p>

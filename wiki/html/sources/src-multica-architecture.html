@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">managed-agent</span><span class="tag">coding-agent</span><span class="tag">teammate</span><span class="tag">go</span></div>
   </header>
 
-  <p><code>multica-ai/multica</code> 不是新的 coding agent loop，而是 managed agents platform。它把 Claude Code、Codex、Copilot CLI、OpenClaw、OpenCode、Hermes、Gemini、Pi 等本地/云 runtime 抽成“Agent teammate”：有 workspace、agent profile、issue board、task queue、runtime daemon、autopilot、squad、skills、activity timeline 和 WebSocket progress。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>multica-ai/multica</code> 不是新的 coding agent loop，而是 managed agents platform。它把 Claude Code、Codex、Copilot CLI、OpenClaw、OpenCode、Hermes、Gemini、Pi 等本地/云 runtime 抽成“Agent teammate”：有 workspace、agent profile、issue board、task queue、runtime daemon、autopilot、squad、skills、activity timeline 和 WebSocket progress。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── human team / board / CLI ────────────────────────┐
 │ issue · assignment · comments · autopilot · squad routing                     │

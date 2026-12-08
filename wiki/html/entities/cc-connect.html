@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">coding-agent</span><span class="tag">chatops</span><span class="tag">im-bridge</span><span class="tag">go</span></div>
   </header>
 
-  <p>把本地 AI coding agent 连接到飞书、钉钉、Slack、Telegram、Discord、企业微信等消息平台的 Go bridge。详见 <a class="wikilink" href="../sources/src-cc-connect-architecture.html">src-cc-connect-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>把本地 AI coding agent 连接到飞书、钉钉、Slack、Telegram、Discord、企业微信等消息平台的 Go bridge。详见 <a class="wikilink" href="../sources/src-cc-connect-architecture.html">src-cc-connect-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它是远程入口层：把聊天平台消息转给本地 agent session，再把 streaming event、usage、attachment 转回平台。它不是 trace viewer，也不是桌面 Agent OS。</p>
 <h2 id="选型判断">选型判断</h2>

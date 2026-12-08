@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">inference-routing</span><span class="tag">llm-routing</span><span class="tag">evaluation</span><span class="tag">python</span><span class="tag">model-selection</span></div>
   </header>
 
-  <p>RouteLLM 是用于 serving 和 evaluating LLM routers 的 Python 框架。它围绕 strong/weak model 路由，通过 threshold 在质量与成本之间做决策，并提供 OpenAI client 替换、OpenAI-compatible server 和 benchmark/evaluation。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#解决的问题">解决的问题</a></li><li class=""><a href="#核心抽象">核心抽象</a></li><li class=""><a href="#边界与选型">边界与选型</a></li></ul></details>
+<p>RouteLLM 是用于 serving 和 evaluating LLM routers 的 Python 框架。它围绕 strong/weak model 路由，通过 threshold 在质量与成本之间做决策，并提供 OpenAI client 替换、OpenAI-compatible server 和 benchmark/evaluation。</p>
 <h2 id="解决的问题">解决的问题</h2>
 <p>不是每个请求都需要最强、最贵模型。RouteLLM 用训练好的或可扩展的 router 估计请求是否值得升级，把简单请求发送到 weak/cheap model，把复杂请求发送到 strong model。</p>
 <h2 id="核心抽象">核心抽象</h2>

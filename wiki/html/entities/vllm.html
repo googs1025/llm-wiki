@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-infra</span><span class="tag">llm-inference</span><span class="tag">llm-serving</span><span class="tag">kv-cache</span><span class="tag">oss</span></div>
   </header>
 
-  <p>vLLM 是 LLM 推理与 serving 引擎，拥有请求调度、模型执行和本地 KV 管理；<a class="wikilink" href="../concepts/paged-attention.html">paged-attention</a> 是理解其 KV 分块寻址的重要入口。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#当前核验2026-10-12">当前核验（2026-10-12）</a></li><li class=""><a href="#架构与状态边界">架构与状态边界</a></li><li class=""><a href="#请求到-gpu-的当前入口">请求到 GPU 的当前入口</a></li><li class=""><a href="#运维生命周期入口">运维生命周期入口</a></li><li class=""><a href="#分布式集成与选型">分布式集成与选型</a></li><li class=""><a href="#与-kvcached-的集成关系">与 KVCacheD 的集成关系</a></li><li class=""><a href="#在-m4-模块地图中的位置">在 M4 模块地图中的位置</a></li></ul></details>
+<p>vLLM 是 LLM 推理与 serving 引擎，拥有请求调度、模型执行和本地 KV 管理；<a class="wikilink" href="../concepts/paged-attention.html">paged-attention</a> 是理解其 KV 分块寻址的重要入口。</p>
 <h2 id="当前核验2026-10-12">当前核验（2026-10-12）</h2>
 <p>核验 release 为 <a href="https://github.com/vllm-project/vllm/releases/tag/v0.31.0">v0.31.0</a>，发布于 2026-10-05（GitHub UTC 日期）。当前 <a href="https://docs.vllm.ai/en/latest/design/arch_overview/#v1-process-architecture">latest V1 架构文档</a>将 API Server、Engine Core 与 GPU workers 分开；DP Coordinator 按部署方式启用，不能继续用“单进程主导”概括 V1。</p>
 <p><a class="wikilink" href="../sources/src-vllm-architecture.html">src-vllm-architecture</a> 是 2026-09-14 本地 HEAD <code>dc36fcce90</code> 的架构快照；下述当前核验与旧 Source 的类清单、默认值和性能数字分开解读。</p>

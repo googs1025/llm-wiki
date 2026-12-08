@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">managed-agent</span><span class="tag">coding-agent</span><span class="tag">teammate</span><span class="tag">go</span></div>
   </header>
 
-  <p>Multica 是 managed agents platform，把 Claude Code、Codex、Copilot CLI、OpenClaw、OpenCode、Hermes、Gemini、Pi 等本地或云 runtime 抽成可分配任务的 agent teammate。详见 <a class="wikilink" href="../sources/src-multica-architecture.html">src-multica-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>Multica 是 managed agents platform，把 Claude Code、Codex、Copilot CLI、OpenClaw、OpenCode、Hermes、Gemini、Pi 等本地或云 runtime 抽成可分配任务的 agent teammate。详见 <a class="wikilink" href="../sources/src-multica-architecture.html">src-multica-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Multica 不重写 coding agent loop。它的核心是 workspace、agent profile、issue board、task queue、runtime daemon、autopilot、squad、skills、activity timeline 和 WebSocket progress，把现有 CLI agent 管成团队工作台。</p>
 <h2 id="关键设计">关键设计</h2>

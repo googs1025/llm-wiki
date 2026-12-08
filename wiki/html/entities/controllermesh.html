@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">openkruise</span><span class="tag">controller</span><span class="tag">high-availability</span></div>
   </header>
 
-  <p>ControllerMesh 是 OpenKruise 生态里的 controller/operator isolation and management 项目。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它属于 P1：活跃度不如 Kruise / Rollouts / Kruise Game，但适合作为 <a class="wikilink" href="../concepts/kubernetes-workload-automation.html">kubernetes-workload-automation</a> 中控制器运行边界、故障半径和多 operator 管理的设计参考。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候看它">什么时候看它</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>ControllerMesh 是 OpenKruise 生态里的 controller/operator isolation and management 项目。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它属于 P1：活跃度不如 Kruise / Rollouts / Kruise Game，但适合作为 <a class="wikilink" href="../concepts/kubernetes-workload-automation.html">kubernetes-workload-automation</a> 中控制器运行边界、故障半径和多 operator 管理的设计参考。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不解决单个业务 workload 的生命周期，而是关注控制器本身如何隔离、分片、管理和降低 blast radius。这个问题和 <a class="wikilink" href="../entities/controller-runtime.html">controller-runtime</a> 常见的单 manager 多 controller 模式不同：后者解决工程骨架，ControllerMesh 更偏控制器运行形态和隔离策略。</p>
 <h2 id="什么时候看它">什么时候看它</h2>

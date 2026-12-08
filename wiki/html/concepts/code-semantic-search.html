@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">code-rag</span><span class="tag">semantic-search</span><span class="tag">llm-infra</span><span class="tag">design-pattern</span></div>
   </header>
 
-  <p>让 AI Agent <strong>不必多轮 grep/read</strong> 就能在大型代码库中直达相关片段的工程方法。由 <a class="wikilink" href="../entities/claude-context.html">claude-context</a> 验证。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#与传统方案对比">与传统方案对比</a></li><li class=""><a href="#标准管道">标准管道</a></li><li class=""><a href="#三大关键技术点">三大关键技术点</a></li><li class="level-3"><a href="#1-分块策略">1. 分块策略</a></li><li class="level-3"><a href="#2-检索策略">2. 检索策略</a></li><li class="level-3"><a href="#3-增量同步">3. 增量同步</a></li><li class=""><a href="#关键超参数">关键超参数</a></li><li class=""><a href="#与-agent-记忆检索的关系">与 Agent 记忆检索的关系</a></li><li class=""><a href="#适用场景">适用场景</a></li><li class=""><a href="#参考">参考</a></li></ul></details>
+<p>让 AI Agent <strong>不必多轮 grep/read</strong> 就能在大型代码库中直达相关片段的工程方法。由 <a class="wikilink" href="../entities/claude-context.html">claude-context</a> 验证。</p>
 <h2 id="与传统方案对比">与传统方案对比</h2>
 <div class="table-wrap"><table>
 <thead>

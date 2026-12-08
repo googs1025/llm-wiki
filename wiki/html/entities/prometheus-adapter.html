@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">observability</span><span class="tag">autoscaling</span></div>
   </header>
 
-  <p>Prometheus 到 Kubernetes custom/external metrics API 的适配层，让 HPA 能基于 QPS、队列长度、业务指标或推理指标扩缩。 详见 <a class="wikilink" href="../sources/src-prometheus-adapter-architecture.html">src-prometheus-adapter-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Prometheus 到 Kubernetes custom/external metrics API 的适配层，让 HPA 能基于 QPS、队列长度、业务指标或推理指标扩缩。 详见 <a class="wikilink" href="../sources/src-prometheus-adapter-architecture.html">src-prometheus-adapter-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>metrics-server 给 CPU/memory resource metrics；prometheus-adapter 给自定义/外部指标，是高级 autoscaling 的关键桥。</p>
 <h2 id="什么时候用">什么时候用</h2>

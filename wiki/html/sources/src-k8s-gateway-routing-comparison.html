@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">ai-gateway</span><span class="tag">inference-routing</span><span class="tag">gateway-api</span><span class="tag">llm-serving</span><span class="tag">kubernetes</span></div>
   </header>
 
-  <h2 id="先分清四类决策">先分清四类决策</h2>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#先分清四类决策">先分清四类决策</a></li><li class=""><a href="#统一架构图">统一架构图</a></li><li class=""><a href="#项目定位">项目定位</a></li><li class=""><a href="#五条请求流程图">五条请求流程图</a></li><li class="level-3"><a href="#llm-d-router">llm-d-router</a></li><li class="level-3"><a href="#semantic-router">Semantic Router</a></li><li class="level-3"><a href="#routellm">RouteLLM</a></li><li class="level-3"><a href="#gateway-api-inference-extension">Gateway API Inference Extension</a></li><li class="level-3"><a href="#envoy-ai-gateway">Envoy AI Gateway</a></li><li class=""><a href="#选型结论">选型结论</a></li></ul></details>
+<h2 id="先分清四类决策">先分清四类决策</h2>
 <pre><code>Client request
       │
       ▼

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">ai-ops</span><span class="tag">cli</span><span class="tag">mcp</span></div>
   </header>
 
-  <p>kubectl-ai 是 GoogleCloudPlatform 出品的 kubectl 入口 Kubernetes assistant。它以 Go CLI / agent loop 为核心，内置 bash、kubectl、journal、sessions、sandbox，并支持 MCP server mode。详见 <a class="wikilink" href="../sources/src-kubectl-ai-architecture.html">src-kubectl-ai-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>kubectl-ai 是 GoogleCloudPlatform 出品的 kubectl 入口 Kubernetes assistant。它以 Go CLI / agent loop 为核心，内置 bash、kubectl、journal、sessions、sandbox，并支持 MCP server mode。详见 <a class="wikilink" href="../sources/src-kubectl-ai-architecture.html">src-kubectl-ai-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>kubectl-ai 是 CLI-first 的 <a class="wikilink" href="../concepts/ai-ops.html">ai-ops</a> 工具，不是 dashboard，也不是完整 agent workflow 平台。它把自然语言问题转成 kubectl/bash 查询和解释，并能作为 MCP server 被其他 agent 调用。</p>
 <h2 id="关键设计">关键设计</h2>

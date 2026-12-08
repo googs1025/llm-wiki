@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">agent-memory</span><span class="tag">agentscope</span><span class="tag">retrieval</span><span class="tag">context-management</span></div>
   </header>
 
-  <p>ReMe 是 <a class="wikilink" href="../entities/agentscope.html">agentscope</a> 生态的 memory management toolkit。<code>v0.4.2.3</code> 以 Markdown workspace 保存记忆，提供 BM25、可选向量检索和 wikilink 展开。接入方式包括宿主集成、CLI、HTTP 和 MCP。见 <a class="wikilink" href="../analysis/agent-memory-selection-matrix.html">agent-memory-selection-matrix</a>。<a href="https://github.com/agentscope-ai/ReMe/blob/v0.4.2.3/README.md">v0.4.2.3 README</a></p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>ReMe 是 <a class="wikilink" href="../entities/agentscope.html">agentscope</a> 生态的 memory management toolkit。<code>v0.4.2.3</code> 以 Markdown workspace 保存记忆，提供 BM25、可选向量检索和 wikilink 展开。接入方式包括宿主集成、CLI、HTTP 和 MCP。见 <a class="wikilink" href="../analysis/agent-memory-selection-matrix.html">agent-memory-selection-matrix</a>。<a href="https://github.com/agentscope-ai/ReMe/blob/v0.4.2.3/README.md">v0.4.2.3 README</a></p>
 <h2 id="架构边界">架构边界</h2>
 <p>ReMe 适合需要可编辑记忆的 AgentScope 应用和本地 Agent 工作区。早期实现包含文件优先的 ReMeLight 和 vector/service pipeline。下列设计来自 <a class="wikilink" href="../sources/src-reme-architecture.html">src-reme-architecture</a> 所记录的早期快照。</p>
 <h2 id="关键设计">关键设计</h2>

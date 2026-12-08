@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">scheduler</span><span class="tag">optimization</span></div>
   </header>
 
-  <p>Descheduler 根据策略驱逐已经运行的 Pods，让 kube-scheduler 有机会重新放置，修复节点漂移、拓扑不均、约束变化等问题。 详见 <a class="wikilink" href="../sources/src-descheduler-architecture.html">src-descheduler-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Descheduler 根据策略驱逐已经运行的 Pods，让 kube-scheduler 有机会重新放置，修复节点漂移、拓扑不均、约束变化等问题。 详见 <a class="wikilink" href="../sources/src-descheduler-architecture.html">src-descheduler-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>scheduler 决定新 Pod 放哪；descheduler 处理运行一段时间后的布局退化。</p>
 <h2 id="什么时候用">什么时候用</h2>

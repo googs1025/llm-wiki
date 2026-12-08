@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">ai-agent</span><span class="tag">code-interpreter</span><span class="tag">kubernetes</span><span class="tag">volcano</span><span class="tag">agent-sandbox</span><span class="tag">serverless</span></div>
   </header>
 
-  <blockquote>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class="level-3"><a href="#无-session-的首次调用">无 session 的首次调用</a></li><li class="level-3"><a href="#codeinterpreter-warmpool-路径">CodeInterpreter WarmPool 路径</a></li><li class=""><a href="#设计决策与哲学">设计决策与哲学</a></li><li class=""><a href="#与-agent-sandbox-的结合方式">与 agent-sandbox 的结合方式</a></li><li class=""><a href="#关键组件深入解读">关键组件深入解读</a></li><li class="level-3"><a href="#workloadmanager从-agentcube-crd-到-agent-sandbox-crd">WorkloadManager：从 AgentCube CRD 到 agent-sandbox CRD</a></li><li class=""><a href="#风险与演进信号">风险与演进信号</a></li></ul></details>
+<blockquote>
 <p>原文：<code>raw/agentcube-architecture-analysis.md</code> · 仓库：https://github.com/volcano-sh/agentcube · 分析版本 HEAD <code>208da32</code>（2026-06-01）</p>
 </blockquote>
 <h2 id="一句话定位">一句话定位</h2>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">agent-runtime</span><span class="tag">agent-as-a-service</span><span class="tag">sandbox</span><span class="tag">ai-agent</span></div>
   </header>
 
-  <p>AgentScope 生态的生产化 Agent-as-a-Service runtime，把 AgentApp、Runner、protocol adapters、sandbox manager 和 K8s/serverless deployers 组合起来。详见 <a class="wikilink" href="../sources/src-agentscope-runtime-architecture.html">src-agentscope-runtime-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#agentapp-执行流程">AgentApp 执行流程</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>AgentScope 生态的生产化 Agent-as-a-Service runtime，把 AgentApp、Runner、protocol adapters、sandbox manager 和 K8s/serverless deployers 组合起来。详见 <a class="wikilink" href="../sources/src-agentscope-runtime-architecture.html">src-agentscope-runtime-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它处在 framework app 与生产 runtime 之间：比 <a class="wikilink" href="../entities/agent-sandbox.html">agent-sandbox</a> 更上层，比完整 managed teammate 产品更底层。仓库 README 已提示能力并入 AgentScope 2.0，所以更适合作为架构迁移参考。</p>
 <h2 id="agentapp-执行流程">AgentApp 执行流程</h2>

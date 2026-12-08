@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">latency</span><span class="tag">inference-routing</span></div>
   </header>
 
-  <p>llm-d Latency Predictor 是给 llm-d inference scheduler 的 ML-based latency scoring service，用预测延迟信号增强 endpoint picking。 详见 <a class="wikilink" href="../sources/src-llm-d-latency-predictor-architecture.html">src-llm-d-latency-predictor-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>llm-d Latency Predictor 是给 llm-d inference scheduler 的 ML-based latency scoring service，用预测延迟信号增强 endpoint picking。 详见 <a class="wikilink" href="../sources/src-llm-d-latency-predictor-architecture.html">src-llm-d-latency-predictor-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是 router 本体，而是 router/scorer 的外部预测信号。</p>
 <h2 id="什么时候用">什么时候用</h2>

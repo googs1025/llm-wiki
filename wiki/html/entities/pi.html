@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">coding-agent</span><span class="tag">agent-harness</span><span class="tag">typescript</span><span class="tag">tui</span></div>
   </header>
 
-  <p>Pi 是 TypeScript agent harness monorepo，而不是单一 coding CLI。核心包包括 <code>pi-ai</code> 多 provider LLM API、<code>pi-agent-core</code> tool calling/state 管理、<code>pi-coding-agent</code> 交互式 coding CLI 和 <code>pi-tui</code> terminal UI。详见 <a class="wikilink" href="../sources/src-pi-architecture.html">src-pi-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>Pi 是 TypeScript agent harness monorepo，而不是单一 coding CLI。核心包包括 <code>pi-ai</code> 多 provider LLM API、<code>pi-agent-core</code> tool calling/state 管理、<code>pi-coding-agent</code> 交互式 coding CLI 和 <code>pi-tui</code> terminal UI。详见 <a class="wikilink" href="../sources/src-pi-architecture.html">src-pi-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Pi 的抽象顺序是先把多 provider LLM API 做稳，再在其上构建 agent core 和 coding agent。它默认不限制文件、进程、网络或凭据权限，因此团队或生产使用需要外部 sandbox，例如 <a class="wikilink" href="../entities/openshell.html">openshell</a>、Docker 或 micro-VM。</p>
 <h2 id="关键设计">关键设计</h2>

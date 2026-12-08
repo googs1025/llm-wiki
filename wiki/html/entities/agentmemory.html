@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">agent-memory</span><span class="tag">ai-agent</span><span class="tag">llm-infra</span><span class="tag">open-source</span><span class="tag">mcp</span></div>
   </header>
 
-  <p>Rohit Ghumare 出品的本地化跨 Agent <strong>持久记忆服务</strong>（仓库 rohitg00/agentmemory，v0.9.21，Apache-2.0）。一个 worker 同时给 <a class="wikilink" href="../entities/claude-code.html">claude-code</a> / Codex / Cursor / Gemini CLI / Hermes / OpenClaw / pi / OpenCode 及任何 <a class="wikilink" href="../entities/mcp.html">mcp</a> 客户端供应记忆。建立在 iii-engine 的 Worker/Function/Trigger 三原语之上。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#解决的问题">解决的问题</a></li><li class=""><a href="#核心特征">核心特征</a></li><li class=""><a href="#架构骨架">架构骨架</a></li><li class=""><a href="#与-claude-mem--powermem-的关系">与 claude-mem / powermem 的关系</a></li><li class=""><a href="#关键依赖">关键依赖</a></li><li class=""><a href="#已知限制">已知限制</a></li></ul></details>
+<p>Rohit Ghumare 出品的本地化跨 Agent <strong>持久记忆服务</strong>（仓库 rohitg00/agentmemory，v0.9.21，Apache-2.0）。一个 worker 同时给 <a class="wikilink" href="../entities/claude-code.html">claude-code</a> / Codex / Cursor / Gemini CLI / Hermes / OpenClaw / pi / OpenCode 及任何 <a class="wikilink" href="../entities/mcp.html">mcp</a> 客户端供应记忆。建立在 iii-engine 的 Worker/Function/Trigger 三原语之上。</p>
 <h2 id="解决的问题">解决的问题</h2>
 <p>AI 编码 Agent 跨会话是白板——每个新对话都得重新解释代码库、决策、踩过的坑。<a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 解决了单一 Agent（Claude Code）的版本；agentmemory 把这件事做到<strong>跨 Agent</strong>：所有 IDE / CLI Agent 共用同一个 <code>:3111</code> worker、同一份 SQLite，记忆在工具之间流通。</p>
 <h2 id="核心特征">核心特征</h2>

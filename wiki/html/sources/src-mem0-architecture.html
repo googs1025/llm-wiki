@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">agent-memory</span><span class="tag">memory-layer</span><span class="tag">llm-infra</span><span class="tag">retrieval</span></div>
   </header>
 
-  <p><code>mem0ai/mem0</code> 是通用应用/agent 记忆层，而不是单一 coding-agent 插件。仓库同时包含 Python SDK、TypeScript SDK、自托管 server、OpenMemory dashboard/API、CLI、MCP server 和多 agent/editor 集成。2026 年 README 强调新算法从 UPDATE/DELETE 记忆维护转向 ADD-only fact accumulation，并通过 entity linking、BM25、semantic 和时间信号融合检索。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>mem0ai/mem0</code> 是通用应用/agent 记忆层，而不是单一 coding-agent 插件。仓库同时包含 Python SDK、TypeScript SDK、自托管 server、OpenMemory dashboard/API、CLI、MCP server 和多 agent/editor 集成。2026 年 README 强调新算法从 UPDATE/DELETE 记忆维护转向 ADD-only fact accumulation，并通过 entity linking、BM25、semantic 和时间信号融合检索。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────── app / agent / CLI / MCP client ──────────────────────────┐
 │ add/search/get/update/delete · user_id/agent_id/run_id scoped filters         │

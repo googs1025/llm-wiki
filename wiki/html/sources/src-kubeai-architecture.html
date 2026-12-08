@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">model-serving</span><span class="tag">kubernetes</span><span class="tag">operator</span><span class="tag">llm-serving</span></div>
   </header>
 
-  <p><code>kubeai-project/kubeai</code> 是 K8s AI inference operator，定位比 KServe 更轻：Model CRD、OpenAI-compatible server、model proxy、autoscaler、model loader、vLLM client、Helm charts 和内置模型 manifests。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>kubeai-project/kubeai</code> 是 K8s AI inference operator，定位比 KServe 更轻：Model CRD、OpenAI-compatible server、model proxy、autoscaler、model loader、vLLM client、Helm charts 和内置模型 manifests。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `kubeai-project/kubeai` 是 K8s AI inference operator，定位比 KServe 更轻：Model … │

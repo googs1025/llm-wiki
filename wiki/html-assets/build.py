@@ -830,7 +830,7 @@ SHELL = """<!doctype html>
     {tags_html}
   </header>
 
-  {body_html}
+  {mobile_toc_html}{body_html}
 
   {navigation_html}
 
@@ -874,7 +874,7 @@ SHELL = """<!doctype html>
 """
 
 
-def render_toc(toc: list[tuple[int, str, str]]) -> str:
+def render_toc(toc: list[tuple[int, str, str]], *, mobile: bool = False) -> str:
     if not toc:
         return ""
     items = []
@@ -883,6 +883,12 @@ def render_toc(toc: list[tuple[int, str, str]]) -> str:
         label = WIKILINK_RE.sub(r"\1", text)
         cls = "level-3" if level == 3 else ""
         items.append(f'<li class="{cls}"><a href="#{slug}">{htmllib.escape(label)}</a></li>')
+    if mobile:
+        return (
+            '<details class="mobile-toc"><summary>本页目录</summary><ul>'
+            + "".join(items)
+            + "</ul></details>\n"
+        )
     return (
         '<aside class="toc"><h4>本页目录</h4><ul>'
         + "".join(items)
@@ -1151,6 +1157,7 @@ def build_page(
         meta_right=htmllib.escape(meta_right),
         subtitle_html=render_subtitle(page.fm),
         tags_html=render_tags(page.fm.tags),
+        mobile_toc_html=render_toc(toc, mobile=True) if not is_root else "",
         body_html=body_html,
         navigation_html=navigation_html,
         category_label=category_label,
@@ -1765,12 +1772,22 @@ def render_stat_strip(stats: list[tuple[str, int]]) -> str:
 
 
 def render_topic_grid(topic_groups: list[dict[str, object]]) -> str:
-    cards = []
+    if not topic_groups:
+        return ""
+    links = []
+    details = []
     for group in topic_groups:
-        links = group["links"]
-        link_html = "".join(
-            f'<a href="{esc(p.href)}">{esc(p.title)}</a>'
-            for p in links
+        slug = esc(group["slug"])
+        title = esc(group["title"])
+        count = esc(group["count"])
+        links.append(
+            f'<a class="topic-tab" id="tab-{slug}" href="#topic-{slug}">'
+            f'<strong>{title}</strong><span>{count} 篇</span></a>'
+        )
+        page_items = "".join(
+            f'<li><a href="{esc(page.href)}">{esc(page.title)}</a>'
+            f'<span>{esc(page.category_label)}</span></li>'
+            for page in group["links"]
         )
         pdf_name = f'{group["slug"]}.pdf'
         exported_on = topic_pdf_export_date(PDF_OUT / pdf_name)
@@ -1781,15 +1798,18 @@ def render_topic_grid(topic_groups: list[dict[str, object]]) -> str:
             f'<a class="topic-pdf-link" href="pdf/{esc(pdf_name)}" aria-label="{esc(pdf_label)}">'
             f'{esc(pdf_text)}</a>'
         )
-        cards.append(
-            '<section class="topic-card">'
-            f'<div class="topic-card-head"><h2>{esc(group["title"])}</h2>'
-            f'<span>{esc(group["count"])} pages</span></div>'
+        details.append(
+            f'<section class="topic-detail" id="topic-{slug}">'
+            f'<h3>{title}</h3>'
             f'<p>{esc(group["description"])}</p>'
-            f'<div class="topic-links">{link_html}{pdf_link}</div>'
+            f'<ul class="topic-links">{page_items}</ul>{pdf_link}'
             '</section>'
         )
-    return '<div class="topic-grid">' + "".join(cards) + "</div>"
+    return (
+        '<div class="topic-map">'
+        '<div class="topic-tabs">' + "".join(links) + "</div>"
+        '<div class="topic-details">' + "".join(details) + "</div></div>"
+    )
 
 
 def render_recent_updates(updates: list[dict[str, str]]) -> str:
@@ -1833,7 +1853,7 @@ def render_reading_paths(pages: list[PageMeta]) -> str:
         )
     return (
         '<section class="panel reading-paths">'
-        '<div class="panel-title-row"><h2>推荐阅读路径</h2><span>按理解路径组织</span></div>'
+        '<h2>推荐阅读路径</h2>'
         '<ol>' + "".join(items) + "</ol></section>"
     )
 
@@ -1893,7 +1913,7 @@ def render_full_index(body_html: str) -> str:
         '<section class="full-index" id="full-index">'
         '<div class="full-index-head">'
         '<div><h2>完整索引</h2><p>按原始 wiki 索引折叠展示，用于查漏和快速跳转。</p></div>'
-        '<div class="full-index-actions">'
+        '<div class="full-index-actions" hidden>'
         '<button type="button" data-index-expand>全部展开</button>'
         '<button type="button" data-index-collapse>全部收起</button>'
         '</div>'
@@ -2436,6 +2456,149 @@ def build_graph_page(
 """
 
 
+HOME_SCRIPT = """<script>
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("theme-toggle");
+  try {
+    const saved = localStorage.getItem("wiki-theme");
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  } catch {
+    // The control still works when storage is blocked.
+  }
+  themeToggle.hidden = false;
+  themeToggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("wiki-theme", next); } catch {}
+  });
+
+  const map = document.querySelector(".topic-map");
+  if (map) {
+    const tabList = map.querySelector(".topic-tabs");
+    const tabs = Array.from(tabList.querySelectorAll(".topic-tab"));
+    const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+    const defaultTab = tabs.findIndex(tab => tab.hash === "#topic-llm-inference-serving");
+
+    function selectTopic(index, updateHash = false) {
+      tabs.forEach((tab, position) => {
+        const active = position === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[position].hidden = !active;
+      });
+      if (updateHash) history.replaceState(null, "", tabs[index].hash);
+    }
+
+    tabList.setAttribute("role", "tablist");
+    tabList.setAttribute("aria-labelledby", "topics-title");
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectTopic(index, true);
+      });
+      tab.addEventListener("keydown", event => {
+        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 }[event.key];
+        let next = index;
+        if (step) next = (index + step + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else if (event.key !== " ") return;
+        event.preventDefault();
+        selectTopic(next, true);
+        tabs[next].focus();
+      });
+    });
+
+    function selectHashTopic() {
+      const index = tabs.findIndex(tab => tab.hash === location.hash);
+      if (index >= 0) selectTopic(index);
+    }
+    selectTopic(Math.max(0, defaultTab));
+    selectHashTopic();
+    window.addEventListener("hashchange", selectHashTopic);
+    map.dataset.enhanced = "";
+  }
+
+  const searchIndex = JSON.parse(document.getElementById("search-index").textContent);
+  const form = document.querySelector(".home-search");
+  const input = document.getElementById("search-input");
+  const out = document.getElementById("search-results");
+  const status = document.getElementById("search-status");
+  const clear = document.getElementById("clear-search");
+
+  function search() {
+    const query = input.value.trim().toLowerCase();
+    clear.hidden = !input.value;
+    if (!query) {
+      out.replaceChildren();
+      status.textContent = "";
+      return;
+    }
+    const terms = query.split(/\\s+/);
+    const hits = searchIndex.filter(entry => {
+      const text = [entry.title, entry.category, entry.categoryLabel, ...entry.tags, entry.description]
+        .join(" ").toLowerCase();
+      return terms.every(term => text.includes(term));
+    });
+    hits.sort((left, right) =>
+      (right.title.toLowerCase() === query) - (left.title.toLowerCase() === query)
+    );
+    status.textContent = hits.length
+      ? `找到 ${hits.length} 项${hits.length > 30 ? "，显示前 30 项" : ""}。`
+      : "没有找到匹配条目。试试更短的项目名，或浏览下方主题。";
+
+    out.replaceChildren(...hits.slice(0, 30).map(entry => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "wikilink";
+      link.href = entry.href;
+      link.textContent = entry.title;
+      const meta = document.createElement("small");
+      meta.textContent = [entry.categoryLabel, ...entry.tags.slice(0, 4)].join(" · ");
+      row.append(link, meta);
+      if (entry.description) {
+        const description = document.createElement("p");
+        description.textContent = entry.description;
+        row.append(description);
+      }
+      return row;
+    }));
+  }
+
+  form.hidden = false;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    out.querySelector("a")?.focus();
+  });
+  input.addEventListener("input", search);
+  clear.addEventListener("click", () => {
+    input.value = "";
+    search();
+    input.focus();
+  });
+  search();
+  window.addEventListener("pageshow", search);
+
+  const fullIndex = document.getElementById("full-index");
+  if (fullIndex) {
+    const actions = fullIndex.querySelector(".full-index-actions");
+    actions.hidden = false;
+    for (const [action, open] of [["expand", true], ["collapse", false]]) {
+      actions.querySelector(`[data-index-${action}]`).addEventListener("click", () => {
+        fullIndex.querySelectorAll("details").forEach(detail => detail.open = open);
+      });
+    }
+  }
+</script>"""
+
+
 def build_site_index(
     resolver: Resolver,
     body_html: str | None = None,
@@ -2468,84 +2631,6 @@ def build_site_index(
     ]
     search_json = escape_script_json(json.dumps(search_index, ensure_ascii=False))
 
-    extra_head = ""
-
-    extra_body = f"""
-<section class="home-hero">
-  <div>
-    <h1>llm-wiki</h1>
-    <p class="subtitle">个人 LLM / AI Agent / 云原生 / 推理基础设施知识库。</p>
-    <div class="home-actions">
-      <a class="button-link" href="./graph.html">打开知识图谱</a>
-      <a class="button-link button-link-secondary" href="./log.html">查看操作时间线</a>
-    </div>
-  </div>
-  {render_stat_strip(site_stats)}
-</section>
-
-<section class="home-search">
-  <label class="sr-only" for="search-input">搜索全站标题、标签、分类和描述</label>
-  <input id="search-input" type="search" placeholder="搜索标题、标签、主题、项目" autocomplete="off" />
-  <ul id="search-results"></ul>
-</section>
-
-<section class="home-section">
-  <h2>主题入口</h2>
-  {render_topic_grid(topic_groups)}
-</section>
-
-<div class="home-panels">
-  {render_reading_paths(pages)}
-  {render_recent_updates(recent_updates)}
-</div>
-
-<script>
-  const SEARCH_INDEX = {search_json};
-  const input = document.getElementById("search-input");
-  const out = document.getElementById("search-results");
-  function search(q) {{
-    q = q.trim().toLowerCase();
-    if (!q) {{ out.replaceChildren(); return; }}
-    const hits = SEARCH_INDEX.filter(e => {{
-      const tags = (e.tags || []).join(" ");
-      return [e.title, e.category, e.categoryLabel, tags, e.description]
-        .join(" ")
-        .toLowerCase()
-        .includes(q);
-    }}).slice(0, 30);
-    const nodes = [];
-    for (const e of hits) {{
-      const li = document.createElement("li");
-      const link = document.createElement("a");
-      link.className = "wikilink";
-      link.setAttribute("href", e.href);
-      link.textContent = e.title;
-      const meta = document.createElement("small");
-      const tags = (e.tags || []).slice(0, 4).join(", ");
-      meta.textContent = `${{e.categoryLabel}} · ${{tags}}`;
-      li.append(link, meta);
-      if (e.description) {{
-        const description = document.createElement("p");
-        description.textContent = e.description;
-        li.append(description);
-      }}
-      nodes.push(li);
-    }}
-    out.replaceChildren(...nodes);
-  }}
-  input.addEventListener("input", e => search(e.target.value));
-  const fullIndex = document.getElementById("full-index");
-  fullIndex?.querySelector("[data-index-expand]")?.addEventListener("click", () => {{
-    fullIndex.querySelectorAll("details").forEach(detail => detail.open = true);
-  }});
-  fullIndex?.querySelector("[data-index-collapse]")?.addEventListener("click", () => {{
-    fullIndex.querySelectorAll("details").forEach(detail => detail.open = false);
-  }});
-</script>
-
-{render_full_index(body_html)}
-"""
-
     page_html = f"""<!doctype html>
 <html lang="zh-CN" data-theme="dark">
 <head>
@@ -2553,43 +2638,56 @@ def build_site_index(
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>llm-wiki · 知识库索引</title>
   <link rel="stylesheet" href="{ASSETS_REL}" />
-{extra_head}
 {AUTO_MARKER}
 </head>
-<body>
+<body class="wiki-home">
 
 <header class="topbar">
   <a class="brand" href="./index.html"><span class="brand-dot"></span>llm-wiki</a>
-  <span class="meta">全站首页</span>
-  <span class="spacer"></span>
-  <span class="meta"><a href="./graph.html">知识图谱 →</a></span>
-  <span class="meta"><a href="./log.html">操作时间线 →</a></span>
-  <button id="theme-toggle" aria-label="切换主题">🌓 主题</button>
+  <nav class="home-nav" aria-label="站点导航">
+    <a href="#full-index">完整索引</a>
+    <a href="./graph.html">知识图谱</a>
+    <a href="./log.html">更新日志</a>
+  </nav>
+  <button id="theme-toggle" aria-label="切换主题" hidden>主题</button>
 </header>
 
-<div class="layout">
-  <main class="content">
+<main class="content home-content">
+  <header class="home-header">
+    <div>
+      <h1>AI 基础设施知识地图</h1>
+      <p class="subtitle">浏览 Agent、推理服务和 Kubernetes 的项目、架构与选型资料。</p>
+    </div>
+    <form class="home-search" role="search" aria-label="站内搜索" hidden>
+      <label for="search-input">站内搜索</label>
+      <div class="home-search-controls">
+        <input id="search-input" type="search" placeholder="搜索项目、概念或标签" autocomplete="off" />
+        <button id="clear-search" type="button" hidden>清除</button>
+      </div>
+    </form>
+  </header>
 
-  {extra_body}
+  <p id="search-status" role="status"></p>
+  <ul id="search-results"></ul>
 
-  {render_root_navigation(resolver, order, include_return=False)}
+  <section class="home-topics" aria-labelledby="topics-title">
+    <h2 id="topics-title">按主题探索</h2>
+    {render_topic_grid(topic_groups)}
+  </section>
 
-  <div class="footer">
-    🦊 llm-wiki · 由 <code>wiki/html-assets/build.py</code> 自动生成
+  <div class="home-panels">
+    {render_reading_paths(pages)}
+    {render_recent_updates(recent_updates)}
   </div>
-  </main>
-</div>
 
-<script>
-  const root = document.documentElement;
-  const saved = localStorage.getItem("wiki-theme");
-  if (saved) root.setAttribute("data-theme", saved);
-  document.getElementById("theme-toggle").addEventListener("click", () => {{
-    const cur = root.getAttribute("data-theme") || "dark";
-    root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-    localStorage.setItem("wiki-theme", root.getAttribute("data-theme"));
-  }});
-</script>
+  {render_stat_strip(site_stats)}
+  {render_full_index(body_html)}
+  {render_root_navigation(resolver, order, include_return=False)}
+  <footer class="footer">llm-wiki · 由 <code>wiki/html-assets/build.py</code> 自动生成</footer>
+</main>
+
+<script type="application/json" id="search-index">{search_json}</script>
+{HOME_SCRIPT}
 
 </body>
 </html>

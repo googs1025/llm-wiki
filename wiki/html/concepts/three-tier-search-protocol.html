@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">agent-memory</span><span class="tag">design-pattern</span><span class="tag">token-economy</span></div>
   </header>
 
-  <p>让 Agent 在记忆库中检索时<strong>避免上下文爆炸</strong>的设计模式。由 <a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 的 <code>mem-search</code> Skill 实现。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#协议三层">协议三层</a></li><li class=""><a href="#核心思想">核心思想</a></li><li class=""><a href="#为什么-agent-能自主调用">为什么 Agent 能自主调用</a></li><li class=""><a href="#可迁移性">可迁移性</a></li><li class=""><a href="#与朴素-rag-的对比">与朴素 RAG 的对比</a></li><li class=""><a href="#参考">参考</a></li></ul></details>
+<p>让 Agent 在记忆库中检索时<strong>避免上下文爆炸</strong>的设计模式。由 <a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 的 <code>mem-search</code> Skill 实现。</p>
 <h2 id="协议三层">协议三层</h2>
 <pre><code>search(query)          → 返回 ID 列表 + 一句话摘要      (~50-100 tokens/result)
    ↓

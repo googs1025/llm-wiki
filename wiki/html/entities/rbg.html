@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">llm-serving</span><span class="tag">distributed-inference</span><span class="tag">workload-api</span></div>
   </header>
 
-  <p>RBG 是 sgl-project 的 Kubernetes workload API，用于编排多角色、有状态、分布式 AI inference workload。它把 gateway → router → prefill → decode 这类服务表达成 RoleBasedGroup，而不是把多个 Deployment/StatefulSet 当成互不相关的对象。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心抽象">核心抽象</a></li><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#适用与限制">适用与限制</a></li></ul></details>
+<p>RBG 是 sgl-project 的 Kubernetes workload API，用于编排多角色、有状态、分布式 AI inference workload。它把 gateway → router → prefill → decode 这类服务表达成 RoleBasedGroup，而不是把多个 Deployment/StatefulSet 当成互不相关的对象。</p>
 <h2 id="核心抽象">核心抽象</h2>
 <ul>
 <li><strong>Role</strong>：每个角色拥有自己的 spec、生命周期和策略，例如 prefill/decode。</li>

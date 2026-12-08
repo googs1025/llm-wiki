@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">inference-routing</span><span class="tag">gateway-api</span><span class="tag">endpoint-picking</span></div>
   </header>
 
-  <p>llm-d Router 是面向 LLM serving 的 intelligent entry point，由 Envoy/ext-proc 或 Gateway API 接入，并通过 Endpoint Picker 对 InferencePool endpoint 执行 filter → score → pick。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#解决的问题">解决的问题</a></li><li class=""><a href="#核心抽象">核心抽象</a></li><li class=""><a href="#边界与选型">边界与选型</a></li></ul></details>
+<p>llm-d Router 是面向 LLM serving 的 intelligent entry point，由 Envoy/ext-proc 或 Gateway API 接入，并通过 Endpoint Picker 对 InferencePool endpoint 执行 filter → score → pick。</p>
 <h2 id="解决的问题">解决的问题</h2>
 <p>普通负载均衡只知道连接和健康状态，不知道 KV locality、推理负载、请求优先级、模型重写和 P/D 目标。llm-d Router 把这些 runtime signal 注入 Gateway 数据面，减少错误 endpoint 选择和 KV 重算。</p>
 <h2 id="核心抽象">核心抽象</h2>

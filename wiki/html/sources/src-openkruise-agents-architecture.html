@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">ai-agent</span><span class="tag">agent-runtime</span><span class="tag">sandbox</span><span class="tag">kubernetes</span><span class="tag">openkruise</span><span class="tag">e2b</span></div>
   </header>
 
-  <blockquote>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键对象">关键对象</a></li><li class="level-3"><a href="#sandbox">Sandbox</a></li><li class="level-3"><a href="#sandboxset">SandboxSet</a></li><li class="level-3"><a href="#sandboxclaim">SandboxClaim</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class="level-3"><a href="#e2b-api-创建-sandbox">E2B API 创建 sandbox</a></li><li class="level-3"><a href="#请求路由到-sandbox">请求路由到 sandbox</a></li><li class="level-3"><a href="#warm-pool--claim-生命周期">Warm pool / claim 生命周期</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#与同类项目的区别">与同类项目的区别</a></li><li class=""><a href="#采用建议">采用建议</a></li><li class=""><a href="#风险与待验证点">风险与待验证点</a></li></ul></details>
+<blockquote>
 <p>原文：<code>raw/openkruise-agents-architecture-analysis.md</code> · 仓库：https://github.com/openkruise/agents · 分析版本 HEAD <code>0e58df8</code>（2026-06-12）</p>
 </blockquote>
 <h2 id="一句话定位">一句话定位</h2>

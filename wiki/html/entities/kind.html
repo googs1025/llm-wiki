@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">testing</span><span class="tag">runtime</span></div>
   </header>
 
-  <p>kind 是 Kubernetes IN Docker，用 Docker/Podman 容器模拟节点并用 kubeadm 拉起本地测试集群。 详见 <a class="wikilink" href="../sources/src-kind-architecture.html">src-kind-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>kind 是 Kubernetes IN Docker，用 Docker/Podman 容器模拟节点并用 kubeadm 拉起本地测试集群。 详见 <a class="wikilink" href="../sources/src-kind-architecture.html">src-kind-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>kind 适合 controller/operator CI 和本地测试；kubespray 适合真实机器的生产/准生产集群部署。</p>
 <h2 id="什么时候用">什么时候用</h2>

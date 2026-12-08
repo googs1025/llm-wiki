@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-agent</span><span class="tag">multi-agent</span><span class="tag">mcp</span><span class="tag">agent-framework</span></div>
   </header>
 
-  <p>AgentScope 2.0 是面向生产化多 Agent 应用的 Python 框架。它把 Agent 推理循环、模型 provider、工具 / <a class="wikilink" href="../entities/mcp.html">mcp</a> / skill、workspace、权限、人类确认、长任务 offload 和 FastAPI 服务层拆成可组合的异步组件。详见 <a class="wikilink" href="../sources/src-agentscope-architecture.html">src-agentscope-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>AgentScope 2.0 是面向生产化多 Agent 应用的 Python 框架。它把 Agent 推理循环、模型 provider、工具 / <a class="wikilink" href="../entities/mcp.html">mcp</a> / skill、workspace、权限、人类确认、长任务 offload 和 FastAPI 服务层拆成可组合的异步组件。详见 <a class="wikilink" href="../sources/src-agentscope-architecture.html">src-agentscope-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>AgentScope 的核心协议是 <code>Agent.reply_stream()</code> 事件流，而不是只返回最终文本。模型输出、thinking、tool call、tool result、确认请求和外部执行结果都会进入 <code>AgentEvent</code> / <code>Msg</code>，这让 SDK、SSE、存储和前端可以共享同一套执行语义。</p>
 <h2 id="关键设计">关键设计</h2>

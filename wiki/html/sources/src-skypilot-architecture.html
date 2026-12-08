@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">ai-infra</span><span class="tag">gpu</span><span class="tag">kubernetes</span><span class="tag">serving</span></div>
   </header>
 
-  <blockquote>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class="level-3"><a href="#sky-launch-主链路">`sky launch` 主链路</a></li><li class="level-3"><a href="#managed-jobs--serve-控制器路径">Managed Jobs / Serve 控制器路径</a></li><li class=""><a href="#设计决策与哲学">设计决策与哲学</a></li><li class=""><a href="#关键组件深入解读">关键组件深入解读</a></li><li class="level-3"><a href="#sky-launch-执行编排">`sky launch` 执行编排</a></li><li class="level-3"><a href="#cloudvmraybackend-与-failover">CloudVmRayBackend 与 failover</a></li><li class=""><a href="#与-dynamo--vllm--sglang-的关系">与 dynamo / vllm / sglang 的关系</a></li></ul></details>
+<blockquote>
 <p>原文：<code>raw/skypilot-architecture-analysis.md</code> · 仓库：<a href="https://github.com/googs1025/skypilot">googs1025/skypilot</a> · 分析版本 master HEAD <code>55b9185</code>（2026-06-01）</p>
 </blockquote>
 <h2 id="一句话定位">一句话定位</h2>

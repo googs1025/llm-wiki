@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">ai-agent</span><span class="tag">agent-runtime</span><span class="tag">sandbox</span><span class="tag">kubernetes</span><span class="tag">openkruise</span><span class="tag">e2b</span></div>
   </header>
 
-  <p>OpenKruise Agents 是 OpenKruise 面向 AI Agent sandbox lifecycle management 的 Kubernetes 原生平台。它把 <code>Sandbox</code> / <code>SandboxSet</code> / <code>SandboxClaim</code> / <code>SandboxTemplate</code> CRD、E2B-compatible API、Envoy 路由扩展、agent-runtime sidecar、identity token 和动态 CSI mount 组合成一套“在 K8s 上运营 Agent sandbox”的控制面。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#关键事实">关键事实</a></li><li class=""><a href="#架构定位">架构定位</a></li><li class=""><a href="#e2b-请求到-sandbox-的流程">E2B 请求到 Sandbox 的流程</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#关键判断">关键判断</a></li><li class=""><a href="#什么时候优先看它">什么时候优先看它</a></li><li class=""><a href="#什么时候不适合">什么时候不适合</a></li></ul></details>
+<p>OpenKruise Agents 是 OpenKruise 面向 AI Agent sandbox lifecycle management 的 Kubernetes 原生平台。它把 <code>Sandbox</code> / <code>SandboxSet</code> / <code>SandboxClaim</code> / <code>SandboxTemplate</code> CRD、E2B-compatible API、Envoy 路由扩展、agent-runtime sidecar、identity token 和动态 CSI mount 组合成一套“在 K8s 上运营 Agent sandbox”的控制面。</p>
 <p>详细架构见 <a class="wikilink" href="../sources/src-openkruise-agents-architecture.html">src-openkruise-agents-architecture</a>。</p>
 <h2 id="关键事实">关键事实</h2>
 <ul>

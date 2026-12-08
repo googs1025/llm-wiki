@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">gpu</span><span class="tag">musa</span><span class="tag">cuda</span><span class="tag">ai-infra</span><span class="tag">learning</span></div>
   </header>
 
-  <p>MUSA Learning Notes 是 <code>googs1025/musa-learning-notes</code> 的 GPU 编程学习日志，用 6 周路线和 38 个 MUSA 示例串起 MUSA SDK、CUDA→MUSA 迁移、Stream/Graph、访存、GEMM、调试、多卡和 torch_musa。详见 <a class="wikilink" href="../sources/src-musa-learning-notes-architecture.html">src-musa-learning-notes-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#适合--不适合">适合 / 不适合</a></li><li class=""><a href="#同类位置">同类位置</a></li></ul></details>
+<p>MUSA Learning Notes 是 <code>googs1025/musa-learning-notes</code> 的 GPU 编程学习日志，用 6 周路线和 38 个 MUSA 示例串起 MUSA SDK、CUDA→MUSA 迁移、Stream/Graph、访存、GEMM、调试、多卡和 torch_musa。详见 <a class="wikilink" href="../sources/src-musa-learning-notes-architecture.html">src-musa-learning-notes-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是生产 SDK、推理引擎或 benchmark 平台，而是 <a class="wikilink" href="../concepts/gpu-programming-learning.html">gpu-programming-learning</a> 系列中的实践入口。仓库把学习路线放在 <code>docs/roadmap.md</code>，把概念和迁移规则放在 <code>docs/concepts.md</code> / <code>docs/cuda-vs-musa.md</code>，把可运行实验放在 <code>code/week1</code> 到 <code>code/week6</code>，再用 notes 记录 MUSA SDK 实测差异。</p>
 <h2 id="适合--不适合">适合 / 不适合</h2>

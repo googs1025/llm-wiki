@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">agent-runtime</span><span class="tag">sandbox</span><span class="tag">kubernetes</span><span class="tag">ai-infra</span></div>
   </header>
 
-  <p>Agent Substrate 是运行在 <a class="wikilink" href="../entities/kubernetes.html">kubernetes</a> 之上的高密度 agent-like workload substrate。它把 Kubernetes 当作低频容量和模板控制面，把 Actor 的高频 resume/suspend、worker 分配、状态锁和路由唤醒放到 Redis/ValKey、ateapi、atelet、ateom-gVisor 和 atenet router 里完成。详见 <a class="wikilink" href="../sources/src-substrate-architecture.html">src-substrate-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键抽象">关键抽象</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>Agent Substrate 是运行在 <a class="wikilink" href="../entities/kubernetes.html">kubernetes</a> 之上的高密度 agent-like workload substrate。它把 Kubernetes 当作低频容量和模板控制面，把 Actor 的高频 resume/suspend、worker 分配、状态锁和路由唤醒放到 Redis/ValKey、ateapi、atelet、ateom-gVisor 和 atenet router 里完成。详见 <a class="wikilink" href="../sources/src-substrate-architecture.html">src-substrate-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Substrate 不是普通的 Agent framework，也不是只创建一个 Pod 的 sandbox CRD。它的核心目标是让大量 idle actor multiplex 到较少 warm worker 上，通过 golden snapshot、runtime checkpoint/restore、actor DNS 和 Envoy ext_proc 唤醒降低激活延迟。</p>
 <p>它和 <a class="wikilink" href="../entities/agent-sandbox.html">agent-sandbox</a> / <a class="wikilink" href="../entities/agentcube.html">agentcube</a> 的区别在层级：<a class="wikilink" href="../entities/agent-sandbox.html">agent-sandbox</a> 提供有状态 Sandbox 原语，<a class="wikilink" href="../entities/agentcube.html">agentcube</a> 做会话路由和 warm pool，Substrate 更底层，直接把 worker pool、actor template、snapshot 和路由恢复做成 substrate。</p>

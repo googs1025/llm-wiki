@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">coding-agent</span><span class="tag">agent-harness</span><span class="tag">typescript</span><span class="tag">tui</span></div>
   </header>
 
-  <p><code>earendil-works/pi</code> 是 agent harness monorepo，而不是单个 CLI。核心包分成 <code>pi-ai</code>（统一多 provider LLM API）、<code>pi-agent-core</code>（tool calling/state 管理）、<code>pi-coding-agent</code>（交互式 coding CLI）和 <code>pi-tui</code>（terminal UI）。README 明确说明 Pi 默认不限制文件/进程/网络/凭据权限，需要用 OpenShell、Gondolin micro-VM 或 Docker 做外部隔离。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>earendil-works/pi</code> 是 agent harness monorepo，而不是单个 CLI。核心包分成 <code>pi-ai</code>（统一多 provider LLM API）、<code>pi-agent-core</code>（tool calling/state 管理）、<code>pi-coding-agent</code>（交互式 coding CLI）和 <code>pi-tui</code>（terminal UI）。README 明确说明 Pi 默认不限制文件/进程/网络/凭据权限，需要用 OpenShell、Gondolin micro-VM 或 Docker 做外部隔离。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── pi-coding-agent CLI ─────────────────────────────┐
 │ terminal UX · session transcript · tool selection · prompts                    │

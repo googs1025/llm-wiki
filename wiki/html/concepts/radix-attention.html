@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">ai-infra</span><span class="tag">kv-cache</span><span class="tag">llm-inference</span><span class="tag">prefix-sharing</span></div>
   </header>
 
-  <p>RadixAttention 是 <a class="wikilink" href="../entities/sglang.html">sglang</a> 提出的前缀 KV 复用机制：把 token 序列的共享前缀组织成 radix 树，树节点关联已经计算好的 KV 位置；新请求先匹配前缀，再只计算未命中的部分。树组织的是缓存身份与复用关系，底层 KV pool 负责实际内容和寻址。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#请求到-cuda-中的位置">请求到 CUDA 中的位置</a></li><li class=""><a href="#核心数据与操作">核心数据与操作</a></li><li class=""><a href="#当前粒度约束2026-10-03">当前粒度约束（2026-10-03）</a></li><li class=""><a href="#和连续批处理的关系">和连续批处理的关系</a></li><li class=""><a href="#本地缓存与外部路由">本地缓存与外部路由</a></li><li class=""><a href="#出处与评估">出处与评估</a></li></ul></details>
+<p>RadixAttention 是 <a class="wikilink" href="../entities/sglang.html">sglang</a> 提出的前缀 KV 复用机制：把 token 序列的共享前缀组织成 radix 树，树节点关联已经计算好的 KV 位置；新请求先匹配前缀，再只计算未命中的部分。树组织的是缓存身份与复用关系，底层 KV pool 负责实际内容和寻址。</p>
 <p>这与 <a class="wikilink" href="../concepts/paged-attention.html">paged-attention</a> 的逻辑 block → 物理 KV block 映射侧重点不同。两者都需要分配、引用、回收和 attention addressing，不能把 RadixCache node 当成 vLLM block，也不能把 radix 树描述为对分页机制的全面替代。</p>
 <h2 id="请求到-cuda-中的位置">请求到 CUDA 中的位置</h2>
 <p><a class="wikilink" href="../analysis/sglang-gpu-execution-path.html">sglang-gpu-execution-path</a> 展示 <code>RadixCache.match_prefix</code>、request-to-token pool 和 paged token-to-KV allocator 的当前调用链；<a class="wikilink" href="../analysis/llm-gpu-kernel-execution-path.html">llm-gpu-kernel-execution-path</a> 再解释树中保存的 KV indices 如何成为 attention backend 的地址计算、gather、tile 与 GPU memory access。Radix tree 管复用/所有权，不直接执行 attention。</p>

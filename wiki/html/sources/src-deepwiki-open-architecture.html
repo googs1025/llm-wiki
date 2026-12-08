@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">repo-wiki</span><span class="tag">code-rag</span><span class="tag">llm</span><span class="tag">knowledge-base</span></div>
   </header>
 
-  <p><code>AsyncFuncAI/deepwiki-open</code> 是开源 DeepWiki 风格 repo wiki generator。仓库小而清晰：Next.js UI、Python API、tools、docker-compose、LiteLLM config；最近加入 LiteLLM client，说明多 provider model routing 是当前重点。它对 llm-wiki 自身有镜像价值。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>AsyncFuncAI/deepwiki-open</code> 是开源 DeepWiki 风格 repo wiki generator。仓库小而清晰：Next.js UI、Python API、tools、docker-compose、LiteLLM config；最近加入 LiteLLM client，说明多 provider model routing 是当前重点。它对 llm-wiki 自身有镜像价值。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `AsyncFuncAI/deepwiki-open` 是开源 DeepWiki 风格 repo wiki generator。仓库小而清晰：N… │

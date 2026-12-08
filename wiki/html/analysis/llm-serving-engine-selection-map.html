@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">llm-inference</span><span class="tag">llm-serving</span><span class="tag">kv-cache</span><span class="tag">selection</span><span class="tag">ai-infra</span></div>
   </header>
 
-  <p>选型从 workload 和 SLO 开始：先确定在线/批处理、输入输出分布、缓存重复与失败预算，再确认模型/硬件适配、engine、部署形态、routing/control plane 和运维约束。不存在统一最优栈；每层都应以真实负载的收益和运行成本决定是否加入。职责与控制面时序见 <a class="wikilink" href="../analysis/llm-inference-serving-project-map.html">llm-inference-serving-project-map</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#上游核验记录">上游核验记录</a></li><li class=""><a href="#f4--workload--slo-first-选型决策树">F4 · Workload / SLO-first 选型决策树</a></li><li class=""><a href="#决策输入与通过条件">决策输入与通过条件</a></li><li class=""><a href="#选项目时比较同一层">选项目时比较同一层</a></li><li class=""><a href="#组合方案">组合方案</a></li><li class=""><a href="#采用前的最小证据包">采用前的最小证据包</a></li></ul></details>
+<p>选型从 workload 和 SLO 开始：先确定在线/批处理、输入输出分布、缓存重复与失败预算，再确认模型/硬件适配、engine、部署形态、routing/control plane 和运维约束。不存在统一最优栈；每层都应以真实负载的收益和运行成本决定是否加入。职责与控制面时序见 <a class="wikilink" href="../analysis/llm-inference-serving-project-map.html">llm-inference-serving-project-map</a>。</p>
 <h2 id="上游核验记录">上游核验记录</h2>
 <p>llm-d 与 Dynamo 于 2026-12-07 复核。vLLM、SGLang 与 AIBrix 各行保留 2026-10-03 的核验记录。发布日为 GitHub API UTC 日期。选型时以目标 release 的兼容矩阵、版本化文档和部署配置为准。</p>
 <div class="table-wrap"><table>

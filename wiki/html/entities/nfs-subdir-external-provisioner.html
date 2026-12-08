@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">storage</span><span class="tag">nfs</span></div>
   </header>
 
-  <p>NFS Subdir External Provisioner 在远端 NFS server 上为 PVC 动态创建子目录，是轻量实验/中小集群常见 storage class。 详见 <a class="wikilink" href="../sources/src-nfs-subdir-external-provisioner-architecture.html">src-nfs-subdir-external-provisioner-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>NFS Subdir External Provisioner 在远端 NFS server 上为 PVC 动态创建子目录，是轻量实验/中小集群常见 storage class。 详见 <a class="wikilink" href="../sources/src-nfs-subdir-external-provisioner-architecture.html">src-nfs-subdir-external-provisioner-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它简单易用但隔离和性能弱于云盘/CSI，适合实验或非关键共享文件场景。</p>
 <h2 id="什么时候用">什么时候用</h2>

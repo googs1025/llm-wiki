@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">storage</span><span class="tag">provisioner</span></div>
   </header>
 
-  <p>sig-storage-lib-external-provisioner 是 Kubernetes dynamic volume provisioner 的库，抽象 PVC watch、PV 创建、reclaim 和 controller lifecycle。 详见 <a class="wikilink" href="../sources/src-sig-storage-lib-external-provisioner-architecture.html">src-sig-storage-lib-external-provisioner-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>sig-storage-lib-external-provisioner 是 Kubernetes dynamic volume provisioner 的库，抽象 PVC watch、PV 创建、reclaim 和 controller lifecycle。 详见 <a class="wikilink" href="../sources/src-sig-storage-lib-external-provisioner-architecture.html">src-sig-storage-lib-external-provisioner-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>具体 provisioner 如 NFS provisioner 处理后端细节；这个库处理 Kubernetes 控制器通用模式。</p>
 <h2 id="什么时候用">什么时候用</h2>

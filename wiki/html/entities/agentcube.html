@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">ai-agent</span><span class="tag">code-interpreter</span><span class="tag">kubernetes</span><span class="tag">volcano</span><span class="tag">agent-sandbox</span><span class="tag">serverless</span></div>
   </header>
 
-  <p>AgentCube 是 Volcano 社区面向 AI Agent / Code Interpreter 的 Kubernetes 原生会话编排层。它不是替代 <a class="wikilink" href="../entities/agent-sandbox.html">agent-sandbox</a>，而是在 agent-sandbox 的 <code>Sandbox</code> / <code>SandboxClaim</code> / <code>SandboxTemplate</code> / <code>SandboxWarmPool</code> 之上，补上应用级会话、HTTP 入口、代码执行 API、SDK 入口和生命周期回收。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#关键事实">关键事实</a></li><li class=""><a href="#架构定位">架构定位</a></li><li class=""><a href="#与-agent-sandbox-的结合">与 agent-sandbox 的结合</a></li><li class=""><a href="#agent-sandbox-api-兼容性">agent-sandbox API 兼容性</a></li><li class=""><a href="#codeinterpreter-warm-pool-请求时序">CodeInterpreter warm pool 请求时序</a></li></ul></details>
+<p>AgentCube 是 Volcano 社区面向 AI Agent / Code Interpreter 的 Kubernetes 原生会话编排层。它不是替代 <a class="wikilink" href="../entities/agent-sandbox.html">agent-sandbox</a>，而是在 agent-sandbox 的 <code>Sandbox</code> / <code>SandboxClaim</code> / <code>SandboxTemplate</code> / <code>SandboxWarmPool</code> 之上，补上应用级会话、HTTP 入口、代码执行 API、SDK 入口和生命周期回收。</p>
 <p>详细架构见 <a class="wikilink" href="../sources/src-agentcube-architecture.html">src-agentcube-architecture</a>。</p>
 <h2 id="关键事实">关键事实</h2>
 <ul>

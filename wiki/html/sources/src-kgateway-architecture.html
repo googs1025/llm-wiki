@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">api-gateway</span><span class="tag">ai-gateway</span><span class="tag">kubernetes</span><span class="tag">envoy</span></div>
   </header>
 
-  <p><code>kgateway-dev/kgateway</code> 是通用 cloud-native API Gateway，并带 AI Gateway 能力。仓库核心是 Gateway API 资源、controller/deployer、Envoy xDS、plugins、policies、SDS、安全和 conformance/e2e；最近 reference grant mode 也说明跨 namespace 引用治理是主路径。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>kgateway-dev/kgateway</code> 是通用 cloud-native API Gateway，并带 AI Gateway 能力。仓库核心是 Gateway API 资源、controller/deployer、Envoy xDS、plugins、policies、SDS、安全和 conformance/e2e；最近 reference grant mode 也说明跨 namespace 引用治理是主路径。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `kgateway-dev/kgateway` 是通用 cloud-native API Gateway，并带 AI Gateway 能力。仓库… │

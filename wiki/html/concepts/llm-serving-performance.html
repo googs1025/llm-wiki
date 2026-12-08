@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">llm-inference</span><span class="tag">llm-serving</span><span class="tag">performance</span><span class="tag">benchmarking</span></div>
   </header>
 
-  <p>LLM serving 的性能不是单个吞吐数字，而是给定工作负载、硬件和 SLO 下的容量边界。<a class="wikilink" href="../concepts/continuous-batching.html">continuous-batching</a>、KV 复用和 <a class="wikilink" href="../concepts/disaggregated-serving.html">disaggregated-serving</a> 都会改变排队与资源分配；比较前必须先固定工作负载封套。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#workload-envelope">Workload Envelope</a></li><li class=""><a href="#latency-metrics">Latency Metrics</a></li><li class=""><a href="#throughput-and-goodput">Throughput and Goodput</a></li><li class=""><a href="#capacity-envelope">Capacity Envelope</a></li><li class=""><a href="#benchmark-matrix">Benchmark Matrix</a></li><li class=""><a href="#reading-results-safely">Reading Results Safely</a></li></ul></details>
+<p>LLM serving 的性能不是单个吞吐数字，而是给定工作负载、硬件和 SLO 下的容量边界。<a class="wikilink" href="../concepts/continuous-batching.html">continuous-batching</a>、KV 复用和 <a class="wikilink" href="../concepts/disaggregated-serving.html">disaggregated-serving</a> 都会改变排队与资源分配；比较前必须先固定工作负载封套。</p>
 <h2 id="workload-envelope">Workload Envelope</h2>
 <p>一个可复现实验至少说明：模型及 revision、硬件与 GPU 数量、量化方式、TP/PP/DP/EP 并行配置、输入/输出长度分布、并发或到达过程、streaming 模式、cache-hit ratio，以及报告的百分位。缺少任一项时，结果最多是局部观察，不能用于横向排名。</p>
 <p>长度应记录分布而非只写“平均 1K token”：长 prompt 放大 prefill 和 KV 占用，长输出放大 decode 时间；cache-hit ratio 又会改变实际 prefill 工作量。<a class="wikilink" href="../concepts/inference-routing.html">inference-routing</a> 若按前缀或会话粘性选端点，也会改变该命中率，因此路由策略属于实验条件，而非背景信息。</p>

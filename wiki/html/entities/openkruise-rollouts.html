@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">openkruise</span><span class="tag">release-governance</span><span class="tag">rollout</span></div>
   </header>
 
-  <p>OpenKruise Rollouts 是 OpenKruise 的 enhanced rollout 控制面，面向渐进式发布、分批发布、流量治理和应用自动化。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它是 OpenKruise P0 候选，适合和 Argo Rollouts、原生 Deployment rollout、Gateway/Ingress 流量切分一起对比；在概念层归入 <a class="wikilink" href="../concepts/kubernetes-workload-automation.html">kubernetes-workload-automation</a> 的 release governance 子问题。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候看它">什么时候看它</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>OpenKruise Rollouts 是 OpenKruise 的 enhanced rollout 控制面，面向渐进式发布、分批发布、流量治理和应用自动化。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它是 OpenKruise P0 候选，适合和 Argo Rollouts、原生 Deployment rollout、Gateway/Ingress 流量切分一起对比；在概念层归入 <a class="wikilink" href="../concepts/kubernetes-workload-automation.html">kubernetes-workload-automation</a> 的 release governance 子问题。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它关注“新版本怎样逐步上线并受控回滚”，不是完整 GitOps 系统。GitOps 工具负责期望状态来源；Rollouts 控制实际发布节奏、批次、暂停、推进和流量策略。</p>
 <h2 id="什么时候看它">什么时候看它</h2>

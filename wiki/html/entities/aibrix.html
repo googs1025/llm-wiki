@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">kubernetes</span><span class="tag">vllm</span><span class="tag">ai-infra</span><span class="tag">kv-cache</span></div>
   </header>
 
-  <p>AIBrix 是可组合的多引擎推理基础设施，提供 Kubernetes 控制能力、Gateway/routing、KV 集成、P/D 和异步 batch；engine 仍拥有模型执行与本地 KV。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#当前核验2026-10-03">当前核验（2026-10-03）</a></li><li class=""><a href="#架构与状态边界">架构与状态边界</a></li><li class=""><a href="#适用与采用成本">适用与采用成本</a></li><li class=""><a href="#在-m4-模块地图中的位置">在 M4 模块地图中的位置</a></li></ul></details>
+<p>AIBrix 是可组合的多引擎推理基础设施，提供 Kubernetes 控制能力、Gateway/routing、KV 集成、P/D 和异步 batch；engine 仍拥有模型执行与本地 KV。</p>
 <h2 id="当前核验2026-10-03">当前核验（2026-10-03）</h2>
 <p>核验 release 为 <a href="https://github.com/vllm-project/aibrix/releases/tag/v0.7.0">v0.7.0</a>，发布于 2026-06-18（GitHub UTC 日期）。该版本明确支持 vLLM、SGLang、TensorRT-LLM 的多引擎接入，覆盖 KV-cache-centric P/D、Batch API 与 highly-available gateway；不能再将它限定为仅 vLLM fleet 的外围工具。</p>
 <p>同一 release 的 maturity note 将 <strong>Console、Batch API、Resource Manager / Cloud GPU execution 标为 preview</strong>，API 和行为仍可能变化。“production”措辞不代表这些组件都已提供稳定兼容承诺。<a href="https://github.com/vllm-project/aibrix/releases/tag/v0.7.0">v0.7.0 release</a></p>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">ai-agent</span><span class="tag">claude</span><span class="tag">sdk</span><span class="tag">llm-infra</span></div>
   </header>
 
-  <p><code>@anthropic-ai/claude-agent-sdk</code> —— Anthropic 提供的 Agent 编程 SDK，核心是 <code>query()</code> 方法，可在脚本/服务内驱动 Claude 完成多步工具调用任务。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#在-claude-mem-中的角色">在 claude-mem 中的角色</a></li><li class=""><a href="#multi-provider-抽象">Multi-Provider 抽象</a></li><li class=""><a href="#关键文件">关键文件</a></li><li class=""><a href="#参考">参考</a></li></ul></details>
+<p><code>@anthropic-ai/claude-agent-sdk</code> —— Anthropic 提供的 Agent 编程 SDK，核心是 <code>query()</code> 方法，可在脚本/服务内驱动 Claude 完成多步工具调用任务。</p>
 <h2 id="在-claude-mem-中的角色">在 claude-mem 中的角色</h2>
 <p><a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 用它来做<strong>后台异步压缩</strong>——把噪声大的工具调用日志压成结构化 XML 观察，体现 <a class="wikilink" href="../concepts/ai-as-compressor.html">ai-as-compressor</a> 设计哲学。</p>
 <p>调用链：</p>

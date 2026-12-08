@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">agent-memory</span><span class="tag">architecture</span><span class="tag">design-pattern</span><span class="tag">llm-infra</span></div>
   </header>
 
-  <p>给 AI Agent 加长期记忆的核心架构模式：<strong>「事件采集 → AI 压缩 → 双索引存储 → 反向注入」</strong> 的闭环。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#五步闭环">五步闭环</a></li><li class="level-3"><a href="#step-1捕获边缘层">Step 1：捕获（边缘层）</a></li><li class="level-3"><a href="#step-2入队持久化层">Step 2：入队（持久化层）</a></li><li class="level-3"><a href="#step-3ai-压缩后台层">Step 3：AI 压缩（后台层）</a></li><li class="level-3"><a href="#step-4解析存储双索引层">Step 4：解析存储（双索引层）</a></li><li class="level-3"><a href="#step-5注入回流消费层">Step 5：注入回流（消费层）</a></li><li class=""><a href="#关键设计原则">关键设计原则</a></li><li class=""><a href="#可迁移到的-runtime">可迁移到的 Runtime</a></li><li class=""><a href="#参考">参考</a></li></ul></details>
+<p>给 AI Agent 加长期记忆的核心架构模式：<strong>「事件采集 → AI 压缩 → 双索引存储 → 反向注入」</strong> 的闭环。</p>
 <p>由 <a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 实践验证，可移植到任何有生命周期 hook 的 Agent runtime。</p>
 <h2 id="五步闭环">五步闭环</h2>
 <pre><code>Hook 事件

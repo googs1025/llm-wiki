@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">code-intelligence</span><span class="tag">graph-rag</span><span class="tag">browser</span><span class="tag">static-analysis</span></div>
   </header>
 
-  <p><code>abhigyanpatwari/GitNexus</code> 是 repo knowledge graph/Graph RAG 项目，强调浏览器端/交互式代码理解。仓库体量较大，核心包括 <code>gitnexus/src</code>、web app、shared package、Claude/Cursor plugins、PR swarm review 和 eval；最近 commit 加 intra-procedural taint analysis，说明静态分析能力在增强。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>abhigyanpatwari/GitNexus</code> 是 repo knowledge graph/Graph RAG 项目，强调浏览器端/交互式代码理解。仓库体量较大，核心包括 <code>gitnexus/src</code>、web app、shared package、Claude/Cursor plugins、PR swarm review 和 eval；最近 commit 加 intra-procedural taint analysis，说明静态分析能力在增强。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `abhigyanpatwari/GitNexus` 是 repo knowledge graph/Graph RAG 项目，强调浏览器端/交互… │

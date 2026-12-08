@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">config</span><span class="tag">gitops</span></div>
   </header>
 
-  <p>Kustomize 用 overlay/patch/transformer 管理 Kubernetes YAML 差异，是 kubectl 原生支持的配置定制工具链。 详见 <a class="wikilink" href="../sources/src-kustomize-architecture.html">src-kustomize-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Kustomize 用 overlay/patch/transformer 管理 Kubernetes YAML 差异，是 kubectl 原生支持的配置定制工具链。 详见 <a class="wikilink" href="../sources/src-kustomize-architecture.html">src-kustomize-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Helm 是模板和 package；Kustomize 是 YAML transformer，适合 GitOps 中的环境 overlay。</p>
 <h2 id="什么时候用">什么时候用</h2>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">operator</span><span class="tag">crd</span></div>
   </header>
 
-  <p>Kubebuilder 是构建 Kubernetes APIs using CRDs 的 SDK，把 API type、marker、controller-runtime manager、webhook、RBAC 和 manifests 生成流程标准化。 详见 <a class="wikilink" href="../sources/src-kubebuilder-architecture.html">src-kubebuilder-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#在-m5-a-controller-地图中的位置">在 M5-A Controller 地图中的位置</a></li><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Kubebuilder 是构建 Kubernetes APIs using CRDs 的 SDK，把 API type、marker、controller-runtime manager、webhook、RBAC 和 manifests 生成流程标准化。 详见 <a class="wikilink" href="../sources/src-kubebuilder-architecture.html">src-kubebuilder-architecture</a>。</p>
 <p>证据说明：本次官方默认分支快照为 <a href="https://github.com/kubernetes-sigs/kubebuilder/commit/5f31d1f3c075507fb99c432babeb1469a07f0cb6"><code>5f31d1f3c075</code></a>，该 commit 不代表 release。<a class="wikilink" href="../sources/src-kubebuilder-architecture.html">src-kubebuilder-architecture</a> 保留 2026-06-14 的 raw-backed Source 快照；当前跨项目证据与职责图见 <a class="wikilink" href="../analysis/k8s-core-controller-map.html">k8s-core-controller-map</a>。</p>
 <h2 id="在-m5-a-controller-地图中的位置">在 M5-A Controller 地图中的位置</h2>
 <p>Kubebuilder 负责作者工作流、脚手架与项目布局，通过生成的工程组织 <a class="wikilink" href="../entities/controller-runtime.html">controller-runtime</a> 组件，并调用 <a class="wikilink" href="../entities/controller-tools.html">controller-tools</a> 生成 CRD、RBAC 等资产。运行时 reconcile 语义由 controller-runtime 与项目自己的业务逻辑承担；Kubebuilder 不负责执行控制循环。三者的构建期与运行期边界见 <a class="wikilink" href="../analysis/k8s-core-controller-map.html">k8s-core-controller-map</a>。</p>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">cri</span><span class="tag">runtime</span></div>
   </header>
 
-  <p>CRI Tools 提供 crictl 和 critest，用于操作与验证 kubelet Container Runtime Interface。 详见 <a class="wikilink" href="../sources/src-cri-tools-architecture.html">src-cri-tools-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>CRI Tools 提供 crictl 和 critest，用于操作与验证 kubelet Container Runtime Interface。 详见 <a class="wikilink" href="../sources/src-cri-tools-architecture.html">src-cri-tools-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>kubectl 面向 Kubernetes API；crictl 直接面向 CRI runtime，是节点级诊断工具。</p>
 <h2 id="什么时候用">什么时候用</h2>

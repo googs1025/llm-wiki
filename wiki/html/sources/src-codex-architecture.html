@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">coding-agent</span><span class="tag">rust</span><span class="tag">cli</span><span class="tag">openai</span></div>
   </header>
 
-  <p><code>openai/codex</code> 是 OpenAI 官方本地 coding agent。当前仓库主实现是 <code>codex-rs</code> Rust workspace，包含 CLI/TUI、app server/daemon、MCP server、core agent、config、context fragments、apply-patch、shell command safety、analytics、hooks、cloud tasks 等 crates；顶层 npm 包更多是安装/分发入口。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>openai/codex</code> 是 OpenAI 官方本地 coding agent。当前仓库主实现是 <code>codex-rs</code> Rust workspace，包含 CLI/TUI、app server/daemon、MCP server、core agent、config、context fragments、apply-patch、shell command safety、analytics、hooks、cloud tasks 等 crates；顶层 npm 包更多是安装/分发入口。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user surface ────────────────────────────────────┐
 │ `codex` CLI/TUI · `codex app` · IDE/app server · MCP server                   │

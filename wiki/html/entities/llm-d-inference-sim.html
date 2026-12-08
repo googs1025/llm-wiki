@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">simulator</span><span class="tag">benchmark</span><span class="tag">llm-d</span></div>
   </header>
 
-  <p>llm-d Inference Sim 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 生态的轻量 vLLM 行为模拟器，用 OpenAI-compatible HTTP、vLLM-like gRPC/API、KV cache events、LoRA lifecycle、延迟模型和 metrics 模拟推理服务。详见 <a class="wikilink" href="../sources/src-llm-d-inference-sim-architecture.html">src-llm-d-inference-sim-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#同类对比">同类对比</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>llm-d Inference Sim 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 生态的轻量 vLLM 行为模拟器，用 OpenAI-compatible HTTP、vLLM-like gRPC/API、KV cache events、LoRA lifecycle、延迟模型和 metrics 模拟推理服务。详见 <a class="wikilink" href="../sources/src-llm-d-inference-sim-architecture.html">src-llm-d-inference-sim-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不做真实模型推理，也不代表真实 GPU 性能。它的定位是控制面和系统策略验证：让 <a class="wikilink" href="../concepts/inference-routing.html">inference-routing</a>、<a class="wikilink" href="../entities/llm-d-benchmark.html">llm-d-benchmark</a>、autoscaling、P/D、KV-aware routing 和 failure injection 可以在无 GPU 或低成本环境中先跑通。</p>
 <h2 id="什么时候用">什么时候用</h2>

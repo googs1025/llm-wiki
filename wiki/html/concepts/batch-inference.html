@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">llm-serving</span><span class="tag">batch-inference</span><span class="tag">ai-infra</span></div>
   </header>
 
-  <p>Batch inference 指把大量推理请求作为离线或异步任务提交，系统负责排队、持久化、执行、重试、取消、进度追踪和结果归档。它和在线 serving 共用模型服务能力，但关注点不同：在线请求优化 tail latency，batch inference 优化吞吐、可靠性、成本和可审计输出。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#和在线-serving-的区别">和在线 serving 的区别</a></li><li class=""><a href="#典型架构">典型架构</a></li><li class=""><a href="#选型提示">选型提示</a></li><li class=""><a href="#完成语义与验证">完成语义与验证</a></li></ul></details>
+<p>Batch inference 指把大量推理请求作为离线或异步任务提交，系统负责排队、持久化、执行、重试、取消、进度追踪和结果归档。它和在线 serving 共用模型服务能力，但关注点不同：在线请求优化 tail latency，batch inference 优化吞吐、可靠性、成本和可审计输出。</p>
 <p>它属于 job/file/queue/output 控制面。<a class="wikilink" href="../concepts/continuous-batching.html">continuous-batching</a> 则是 engine 每轮模型执行时重新组织请求的调度机制；batch 系统调用的下游 engine 完全可以使用连续批处理。异步作业与在线请求是一种交付模式差异，连续批与静态批是另一种执行调度差异，两者不是对立方案。</p>
 <h2 id="和在线-serving-的区别">和在线 serving 的区别</h2>
 <div class="table-wrap"><table>

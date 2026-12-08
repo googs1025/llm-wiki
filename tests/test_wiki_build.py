@@ -62,6 +62,38 @@ class TopicGroupTests(unittest.TestCase):
         )
 
 
+class TopicMapHomepageTests(unittest.TestCase):
+    def test_homepage_links_every_topic_to_static_detail_before_statistics(self):
+        homepage = BUILD.build_site_index(BUILD.Resolver())
+
+        self.assertTrue('id="topic-ai-agent-memory"' in homepage, "missing topic detail anchors")
+        for group in BUILD.TOPIC_GROUPS:
+            with self.subTest(topic=group["slug"]):
+                slug = group["slug"]
+                self.assertIn(f'href="#topic-{slug}"', homepage)
+                self.assertIn(f'<section class="topic-detail" id="topic-{slug}"', homepage)
+                self.assertIn(f'href="pdf/{slug}.pdf"', homepage)
+        self.assertLess(homepage.index('id="topic-ai-agent-memory"'), homepage.index('class="stats-strip"'))
+
+    def test_full_index_hides_script_only_actions_in_static_html(self):
+        homepage = BUILD.build_site_index(BUILD.Resolver())
+
+        self.assertTrue('<div class="full-index-actions" hidden>' in homepage)
+        self.assertTrue('<details class="index-major"' in homepage)
+
+    def test_mobile_toc_precedes_article_and_links_to_rendered_heading(self):
+        resolver = BUILD.Resolver()
+        page = BUILD.load_page(BUILD.WIKI / "analysis" / "agent-memory-project-map.md", "analysis")
+        article = BUILD.build_page(page, resolver)
+
+        toc = re.search(r'<details class="mobile-toc">(.*?)</details>', article, re.DOTALL)
+        self.assertIsNotNone(toc)
+        links = re.findall(r'href="#([^"]+)"', toc[1])
+        self.assertTrue(links)
+        for slug in links:
+            self.assertRegex(article[toc.end():], rf'<h[23] id="{re.escape(slug)}"')
+
+
 class TopicDownloadLinkTests(unittest.TestCase):
     def test_every_topic_card_links_to_existing_pdf_with_topic_context(self):
         self.assertEqual(BUILD.PDF_OUT, BUILD.OUT / "pdf")

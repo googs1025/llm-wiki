@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">ai-agent</span><span class="tag">plugin</span><span class="tag">coding-agent</span><span class="tag">delegation</span></div>
   </header>
 
-  <p>Agent delegation 是让一个 Agent/工作流把审查、修复、取证或后台任务委托给另一个 Agent 的模式。它不同于普通工具调用：被委托方通常有自己的 session、状态、模型和输出格式。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#典型实现">典型实现</a></li><li class=""><a href="#设计要点">设计要点</a></li><li class=""><a href="#和插件技能的关系">和插件/技能的关系</a></li></ul></details>
+<p>Agent delegation 是让一个 Agent/工作流把审查、修复、取证或后台任务委托给另一个 Agent 的模式。它不同于普通工具调用：被委托方通常有自己的 session、状态、模型和输出格式。</p>
 <h2 id="典型实现">典型实现</h2>
 <p><a class="wikilink" href="../entities/codex-plugin-cc.html">codex-plugin-cc</a> 是当前 wiki 里的代表：Claude Code slash command 通过 companion/broker/job state 调用 <a class="wikilink" href="../entities/codex.html">codex</a> 做 review、adversarial review 或 rescue task。</p>
 <h2 id="设计要点">设计要点</h2>

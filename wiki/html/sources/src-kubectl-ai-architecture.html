@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">kubernetes</span><span class="tag">ai-ops</span><span class="tag">cli</span><span class="tag">mcp</span></div>
   </header>
 
-  <p><code>GoogleCloudPlatform/kubectl-ai</code> 是 kubectl 入口的 K8s assistant。核心是 Go CLI/agent loop，内置 bash、kubectl、journal、sessions、sandbox 和 MCP server mode；最近 commit 特别修复 MCP server mode 下 built-in tools 注册，说明它既是交互 CLI，也是可被其他 agent 调用的 K8s tool server。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>GoogleCloudPlatform/kubectl-ai</code> 是 kubectl 入口的 K8s assistant。核心是 Go CLI/agent loop，内置 bash、kubectl、journal、sessions、sandbox 和 MCP server mode；最近 commit 特别修复 MCP server mode 下 built-in tools 注册，说明它既是交互 CLI，也是可被其他 agent 调用的 K8s tool server。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `GoogleCloudPlatform/kubectl-ai` 是 kubectl 入口的 K8s assistant。核心是 Go CLI/… │

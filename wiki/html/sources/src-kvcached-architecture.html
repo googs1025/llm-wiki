@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">llm-serving</span><span class="tag">kv-cache</span><span class="tag">gpu-virtual-memory</span><span class="tag">gpu-sharing</span></div>
   </header>
 
-  <blockquote>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class="level-3"><a href="#启动与自动注入">启动与自动注入</a></li><li class="level-3"><a href="#逻辑-block-映射为物理-vram">逻辑 block 映射为物理 VRAM</a></li><li class="level-3"><a href="#sglang-集成流">SGLang 集成流</a></li><li class="level-3"><a href="#vllm-集成流">vLLM 集成流</a></li><li class="level-3"><a href="#tppp-事务性-unmap">TP/PP 事务性 unmap</a></li><li class="level-3"><a href="#可选多模型控制器">可选多模型控制器</a></li><li class=""><a href="#设计决策与哲学">设计决策与哲学</a></li><li class=""><a href="#核心组件深入">核心组件深入</a></li><li class="level-3"><a href="#ftensor-与-kvcachemanager">FTensor 与 KVCacheManager</a></li><li class="level-3"><a href="#两套引擎为什么不能共用同一适配器">两套引擎为什么不能共用同一适配器</a></li><li class=""><a href="#项目关系与边界">项目关系与边界</a></li><li class=""><a href="#集成与验证重点">集成与验证重点</a></li><li class=""><a href="#知识体系结论">知识体系结论</a></li></ul></details>
+<blockquote>
 <p>原文：<code>raw/kvcached-architecture-analysis.md</code> · 主仓库：<code>/Users/zhenyu.jiang/kvcached</code> · 对照仓库：<code>/Users/zhenyu.jiang/sglang</code>、<code>/Users/zhenyu.jiang/vllm</code> · 分析版本 KVCacheD <code>884108704f44</code> / SGLang <code>44ef8fecfe69</code> / vLLM <code>dc36fcce902a</code></p>
 </blockquote>
 <h2 id="一句话定位">一句话定位</h2>

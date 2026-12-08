@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">coding-agent</span><span class="tag">tool-harness</span><span class="tag">lsp</span><span class="tag">rust</span></div>
   </header>
 
-  <p><code>can1357/oh-my-pi</code> 是 Pi fork，但定位已经从“harness monorepo”升级成强工具 coding-agent 产品。README 直接强调 IDE wired in、32 tools、13 LSP ops、27 DAP ops、hashline edit、persistent eval、subagents、browser/web_search、memory、ACP/editor drive、conflict resolution 等能力；仓库也有 Rust <code>crates/pi-*</code> 原生层支撑搜索、AST、shell、isolated copy。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>can1357/oh-my-pi</code> 是 Pi fork，但定位已经从“harness monorepo”升级成强工具 coding-agent 产品。README 直接强调 IDE wired in、32 tools、13 LSP ops、27 DAP ops、hashline edit、persistent eval、subagents、browser/web_search、memory、ACP/editor drive、conflict resolution 等能力；仓库也有 Rust <code>crates/pi-*</code> 原生层支撑搜索、AST、shell、isolated copy。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── omp CLI / TUI / editor ACP ──────────────────────┐
 │ prompts · skills · rules · session tree · review/commit/conflict workflows    │

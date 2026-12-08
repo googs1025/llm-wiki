@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">agent-memory</span><span class="tag">memory-decay</span><span class="tag">cognitive-science</span></div>
   </header>
 
-  <p>德国心理学家 <strong>Hermann Ebbinghaus</strong>（1885）通过自身实验得出的记忆衰减经验曲线。在 LLM agent 记忆框架里被改造为 <strong>三层记忆 + 数学衰减 + 强化反馈</strong> 的算法基座，<a class="wikilink" href="../entities/powermem.html">powermem</a> 是当前最完整的工程实现。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#数学模型">数学模型</a></li><li class=""><a href="#工程映射三层记忆--三阈值">工程映射：三层记忆 + 三阈值</a></li><li class=""><a href="#完整生命周期powermem-实现">完整生命周期（PowerMem 实现）</a></li><li class=""><a href="#为什么这套机制重要">为什么这套机制重要</a></li><li class=""><a href="#同类实现对照">同类实现对照</a></li></ul></details>
+<p>德国心理学家 <strong>Hermann Ebbinghaus</strong>（1885）通过自身实验得出的记忆衰减经验曲线。在 LLM agent 记忆框架里被改造为 <strong>三层记忆 + 数学衰减 + 强化反馈</strong> 的算法基座，<a class="wikilink" href="../entities/powermem.html">powermem</a> 是当前最完整的工程实现。</p>
 <h2 id="数学模型">数学模型</h2>
 <pre><code>R = e^(-t/S)
 </code></pre>

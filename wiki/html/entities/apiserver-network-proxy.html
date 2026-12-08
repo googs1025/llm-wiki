@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">networking</span><span class="tag">control-plane</span></div>
   </header>
 
-  <p>apiserver-network-proxy 通过 konnectivity server/agent 建立 apiserver 到节点网络的反向隧道，适合托管集群或私有节点网络。 详见 <a class="wikilink" href="../sources/src-apiserver-network-proxy-architecture.html">src-apiserver-network-proxy-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>apiserver-network-proxy 通过 konnectivity server/agent 建立 apiserver 到节点网络的反向隧道，适合托管集群或私有节点网络。 详见 <a class="wikilink" href="../sources/src-apiserver-network-proxy-architecture.html">src-apiserver-network-proxy-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它解决 control plane 到 node 网络连通，不是普通 Service mesh 或 Ingress。</p>
 <h2 id="什么时候用">什么时候用</h2>

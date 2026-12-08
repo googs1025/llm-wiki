@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">semantic-routing</span><span class="tag">llm-serving</span><span class="tag">vllm</span><span class="tag">ai-infra</span></div>
   </header>
 
-  <p><code>vllm-project/semantic-router</code> 是 vLLM 生态的 system-level intelligent router，目标不是 KV cache locality，而是按请求语义/规则/模型能力做 mixture-of-models 路由。仓库超过 200MB，本次按 ingest-codebase 缩小到 <code>src/semantic-router</code>、Go/Rust bindings、config、deploy/operator、dashboard/README 等核心。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>vllm-project/semantic-router</code> 是 vLLM 生态的 system-level intelligent router，目标不是 KV cache locality，而是按请求语义/规则/模型能力做 mixture-of-models 路由。仓库超过 200MB，本次按 ingest-codebase 缩小到 <code>src/semantic-router</code>、Go/Rust bindings、config、deploy/operator、dashboard/README 等核心。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `vllm-project/semantic-router` 是 vLLM 生态的 system-level intelligent route… │

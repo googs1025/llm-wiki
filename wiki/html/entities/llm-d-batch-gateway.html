@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">batch-inference</span><span class="tag">llm-d</span></div>
   </header>
 
-  <p>llm-d Batch Gateway 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 生态里的 OpenAI Batch API 实现，把 <code>/v1/files</code>、<code>/v1/batches</code>、JSONL 输入输出、任务状态、取消、重试和归档做成一套离线推理控制面。详见 <a class="wikilink" href="../sources/src-llm-d-batch-gateway-architecture.html">src-llm-d-batch-gateway-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#同类对比">同类对比</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>llm-d Batch Gateway 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 生态里的 OpenAI Batch API 实现，把 <code>/v1/files</code>、<code>/v1/batches</code>、JSONL 输入输出、任务状态、取消、重试和归档做成一套离线推理控制面。详见 <a class="wikilink" href="../sources/src-llm-d-batch-gateway-architecture.html">src-llm-d-batch-gateway-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是推理引擎，也不是在线 <a class="wikilink" href="../concepts/inference-routing.html">inference-routing</a> 组件。它位于用户 batch API 与下游 llm-d Router/model endpoint 之间，负责 <a class="wikilink" href="../concepts/batch-inference.html">batch-inference</a> 的 job lifecycle、对象存储、PostgreSQL 元数据、Redis/Valkey queue、processor 执行和 GC。</p>
 <h2 id="什么时候用">什么时候用</h2>

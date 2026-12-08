@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">coding-agent</span><span class="tag">observability</span><span class="tag">telemetry</span><span class="tag">alibaba</span></div>
   </header>
 
-  <p>LoongSuite Pilot 是 Alibaba 开源的多 Agent AI coding telemetry collector，面向 <a class="wikilink" href="../entities/claude-code.html">claude-code</a>、<a class="wikilink" href="../entities/codex.html">codex</a>、Cursor、Qoder、QoderWork 等本地 coding agent 部署 hooks / plugin probes，并把 hook JSONL、SQLite、session、trace、CLI log 等输入统一成可上报的 AgentActivityEntry。详见 <a class="wikilink" href="../sources/src-loongsuite-pilot-architecture.html">src-loongsuite-pilot-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#什么时候不用">什么时候不用</a></li><li class=""><a href="#同类对比">同类对比</a></li></ul></details>
+<p>LoongSuite Pilot 是 Alibaba 开源的多 Agent AI coding telemetry collector，面向 <a class="wikilink" href="../entities/claude-code.html">claude-code</a>、<a class="wikilink" href="../entities/codex.html">codex</a>、Cursor、Qoder、QoderWork 等本地 coding agent 部署 hooks / plugin probes，并把 hook JSONL、SQLite、session、trace、CLI log 等输入统一成可上报的 AgentActivityEntry。详见 <a class="wikilink" href="../sources/src-loongsuite-pilot-architecture.html">src-loongsuite-pilot-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是 coding agent 执行器，也不是记忆系统或推理网关；它是本地常驻采集与观测层。核心边界是：</p>
 <ul>

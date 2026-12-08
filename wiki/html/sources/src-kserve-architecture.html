@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">model-serving</span><span class="tag">kubernetes</span><span class="tag">operator</span><span class="tag">inference</span></div>
   </header>
 
-  <p><code>kserve/kserve</code> 是 Kubernetes 标准化 model serving 平台。仓库超过 200MB，本次缩小到 <code>cmd/manager/llmisvc/router/localmodel</code>、<code>pkg/apis/controller/webhook</code>、charts/config/docs。新近 commit 修复 LLMISvc HTTPRoute parent status 过滤，说明 Gateway API/LLM service 路线正在快速演进。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>kserve/kserve</code> 是 Kubernetes 标准化 model serving 平台。仓库超过 200MB，本次缩小到 <code>cmd/manager/llmisvc/router/localmodel</code>、<code>pkg/apis/controller/webhook</code>、charts/config/docs。新近 commit 修复 LLMISvc HTTPRoute parent status 过滤，说明 Gateway API/LLM service 路线正在快速演进。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `kserve/kserve` 是 Kubernetes 标准化 model serving 平台。仓库超过 200MB，本次缩小到 `cmd/… │

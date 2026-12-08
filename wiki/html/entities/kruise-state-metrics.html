@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">openkruise</span><span class="tag">observability</span><span class="tag">metrics</span></div>
   </header>
 
-  <p>Kruise State Metrics 是 OpenKruise CRD metrics addon。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它属于 OpenKruise P1，价值在于把 CloneSet、Advanced StatefulSet、SidecarSet 等 OpenKruise workload 状态转成可观测指标。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候看它">什么时候看它</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Kruise State Metrics 是 OpenKruise CRD metrics addon。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它属于 OpenKruise P1，价值在于把 CloneSet、Advanced StatefulSet、SidecarSet 等 OpenKruise workload 状态转成可观测指标。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是资源指标源，和 <a class="wikilink" href="../entities/metrics-server.html">metrics-server</a> 不同；它更接近 kube-state-metrics 的模式，把 Kubernetes API 对象状态转成 Prometheus 可采集指标。和 <a class="wikilink" href="../entities/prometheus-adapter.html">prometheus-adapter</a> 的关系是：前者产出状态指标，后者可以把 Prometheus 指标暴露给 custom/external metrics API。</p>
 <h2 id="什么时候看它">什么时候看它</h2>

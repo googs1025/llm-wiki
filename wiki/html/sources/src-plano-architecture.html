@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">ai-gateway</span><span class="tag">proxy</span><span class="tag">rust</span><span class="tag">agentic</span></div>
   </header>
 
-  <p><code>katanemo/plano</code> 是 AI-native proxy/data plane，和 agentgateway 同层但更偏 Rust data plane + CLI/config/skills。仓库含 <code>crates/llm_gateway</code>、<code>prompt_gateway</code>、<code>hermesllm</code>、CLI、配置 schema、demos 和 skills，适合补 MCP/AI Gateway tooling map。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>katanemo/plano</code> 是 AI-native proxy/data plane，和 agentgateway 同层但更偏 Rust data plane + CLI/config/skills。仓库含 <code>crates/llm_gateway</code>、<code>prompt_gateway</code>、<code>hermesllm</code>、CLI、配置 schema、demos 和 skills，适合补 MCP/AI Gateway tooling map。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `katanemo/plano` 是 AI-native proxy/data plane，和 agentgateway 同层但更偏 Rust … │

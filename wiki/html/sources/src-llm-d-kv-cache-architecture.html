@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">kv-cache</span><span class="tag">llm-serving</span><span class="tag">vllm</span><span class="tag">ai-infra</span></div>
   </header>
 
-  <p><code>llm-d/llm-d-kv-cache</code> 是 llm-d 的 KV cache 智能路由/索引库。它不直接跑模型，而是从 vLLM/SGLang KV events 获取 block locality，把 prompt/token block 映射到 pod/tier 命中情况，给 router/scorer 返回 cache-hit 分数；同时包含 tokenizer gRPC、KV index service examples、Valkey/Redis/in-memory backend、PVC/FS connectors。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>llm-d/llm-d-kv-cache</code> 是 llm-d 的 KV cache 智能路由/索引库。它不直接跑模型，而是从 vLLM/SGLang KV events 获取 block locality，把 prompt/token block 映射到 pod/tier 命中情况，给 router/scorer 返回 cache-hit 分数；同时包含 tokenizer gRPC、KV index service examples、Valkey/Redis/in-memory backend、PVC/FS connectors。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── scheduler / router ──────────────────────────────┐
 │ Score(prompt or tokens, candidate pods)                                       │

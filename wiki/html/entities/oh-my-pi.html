@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">coding-agent</span><span class="tag">tool-harness</span><span class="tag">lsp</span><span class="tag">rust</span></div>
   </header>
 
-  <p>oh-my-pi 是 Pi fork，但定位已经从 harness monorepo 变成强工具 coding-agent 产品。它强调 IDE wired in、32 tools、LSP/DAP、hashline edit、persistent eval、subagents、browser/web_search、memory、ACP/editor drive 和 conflict resolution。详见 <a class="wikilink" href="../sources/src-oh-my-pi-architecture.html">src-oh-my-pi-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>oh-my-pi 是 Pi fork，但定位已经从 harness monorepo 变成强工具 coding-agent 产品。它强调 IDE wired in、32 tools、LSP/DAP、hashline edit、persistent eval、subagents、browser/web_search、memory、ACP/editor drive 和 conflict resolution。详见 <a class="wikilink" href="../sources/src-oh-my-pi-architecture.html">src-oh-my-pi-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>oh-my-pi 不是单独 Code RAG，也不是只接模型的轻量 CLI。它把 search/read/edit/bash/eval/LSP/debug/browser/task/memory/web_search 等能力一起放进执行面，并用 Rust crate 支撑 AST、shell、isolated copy 和结构化编辑。</p>
 <h2 id="关键设计">关键设计</h2>

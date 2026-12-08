@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">inference-routing</span><span class="tag">ai-gateway</span><span class="tag">llm-serving</span><span class="tag">vllm</span><span class="tag">mixture-of-models</span></div>
   </header>
 
-  <p>Semantic Router 是 vLLM 生态的 programmable Mixture-of-Models routing and control layer。应用通过稳定的 OpenAI/Anthropic-compatible endpoint 访问它，Router 根据请求特征选择或组合能力路径。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#解决的问题">解决的问题</a></li><li class=""><a href="#核心抽象">核心抽象</a></li><li class=""><a href="#边界与选型">边界与选型</a></li></ul></details>
+<p>Semantic Router 是 vLLM 生态的 programmable Mixture-of-Models routing and control layer。应用通过稳定的 OpenAI/Anthropic-compatible endpoint 访问它，Router 根据请求特征选择或组合能力路径。</p>
 <h2 id="解决的问题">解决的问题</h2>
 <p>应用不应把“简单问题走便宜模型、复杂问题升级、敏感内容走安全路径、需要工具/检索/验证时组合能力”硬编码在业务代码中。Semantic Router 将 intent、difficulty、context、modality、identity、risk 和 system state 统一放在请求路径。</p>
 <h2 id="核心抽象">核心抽象</h2>

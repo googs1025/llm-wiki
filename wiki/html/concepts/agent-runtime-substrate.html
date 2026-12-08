@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">agent-runtime</span><span class="tag">substrate</span><span class="tag">sandbox</span><span class="tag">cloud-native</span></div>
   </header>
 
-  <p>Agent runtime substrate 指承载大量 agent-like workload 的底层运行基座：worker/actor 生命周期、状态保存、唤醒路由、沙箱隔离、快照恢复、并发密度和调度策略。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#为什么单独成概念">为什么单独成概念</a></li><li class=""><a href="#从应用到执行环境">从应用到执行环境</a></li><li class=""><a href="#项目对比">项目对比</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>Agent runtime substrate 指承载大量 agent-like workload 的底层运行基座：worker/actor 生命周期、状态保存、唤醒路由、沙箱隔离、快照恢复、并发密度和调度策略。</p>
 <h2 id="为什么单独成概念">为什么单独成概念</h2>
 <p>传统 <a class="wikilink" href="../entities/agent-sandbox.html">agent-sandbox</a> 解决“一个 Agent 会话如何安全运行”，而 substrate 解决“一批 Agent 会话如何高密度、可恢复、可路由地运行”。<a class="wikilink" href="../entities/openkruise-agents.html">openkruise-agents</a> 则把这条线推向 K8s 平台化：用 SandboxSet/Claim 管 warm pool 和领取协议，用 E2B API 暴露产品入口，用 Envoy route registry 把请求导向具体 sandbox。<a class="wikilink" href="../sources/src-substrate-architecture.html">src-substrate-architecture</a> 把这个方向推进到 WorkerPool/ActorTemplate、Redis/ValKey actor state、Envoy 唤醒路由、gVisor snapshot；<a class="wikilink" href="../entities/agentscope-runtime.html">agentscope-runtime</a> 则代表 framework app 到 Agent-as-a-Service 的服务化路线。</p>
 <h2 id="从应用到执行环境">从应用到执行环境</h2>

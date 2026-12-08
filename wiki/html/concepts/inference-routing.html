@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">inference-routing</span><span class="tag">llm-serving</span><span class="tag">ai-gateway</span><span class="tag">gateway-api</span></div>
   </header>
 
-  <p>Inference routing 指 LLM/模型服务请求进入 serving fleet 后，如何选择 provider、模型、endpoint、pod、prefill/decode worker 或 KV cache 命中路径。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#在-m4-中的位置">在 M4 中的位置</a></li><li class=""><a href="#请求到-cuda-中的位置">请求到 CUDA 中的位置</a></li><li class=""><a href="#路由决策层次">路由决策层次</a></li><li class=""><a href="#选型提示">选型提示</a></li><li class=""><a href="#f3--endpoint-选点与反馈闭环">F3 · Endpoint 选点与反馈闭环</a></li><li class=""><a href="#四类信号与决策顺序">四类信号与决策顺序</a></li><li class=""><a href="#网关层与-endpoint-router-的组合">网关层与 Endpoint Router 的组合</a></li><li class=""><a href="#反馈新鲜度会话归属与失败边界">反馈新鲜度、会话归属与失败边界</a></li></ul></details>
+<p>Inference routing 指 LLM/模型服务请求进入 serving fleet 后，如何选择 provider、模型、endpoint、pod、prefill/decode worker 或 KV cache 命中路径。</p>
 <h2 id="在-m4-中的位置">在 M4 中的位置</h2>
 <p>Routing 位于流量入口与 engine 执行之间。<a class="wikilink" href="../analysis/llm-inference-serving-project-map.html">llm-inference-serving-project-map</a> 展示职责边界与请求路径，区分 Gateway、Proxy/EPP/Router 和 Model Server。路由负责选择请求去向，engine 负责执行推理；<a class="wikilink" href="../concepts/llm-serving-performance.html">llm-serving-performance</a> 说明选择效果的衡量方式，<a class="wikilink" href="../concepts/llm-serving-reliability.html">llm-serving-reliability</a> 说明故障与会话状态的边界。</p>
 <h2 id="请求到-cuda-中的位置">请求到 CUDA 中的位置</h2>

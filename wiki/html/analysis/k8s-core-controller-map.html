@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">kubernetes</span><span class="tag">controller</span><span class="tag">operator</span><span class="tag">crd</span><span class="tag">project-map</span></div>
   </header>
 
-  <h2 id="当前上游核验2026-09-22">当前上游核验（2026-09-22）</h2>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#当前上游核验2026-09-22">当前上游核验（2026-09-22）</a></li><li class=""><a href="#d1--controller-工具链职责图">D1 · Controller 工具链职责图</a></li><li class=""><a href="#d3--reconcile-控制循环">D3 · Reconcile 控制循环</a></li><li class=""><a href="#d4--状态与一致性">D4 · 状态与一致性</a></li><li class=""><a href="#d5--失败边界">D5 · 失败边界</a></li><li class=""><a href="#学习路径">学习路径</a></li><li class=""><a href="#核心工具链边界">核心工具链边界</a></li><li class="level-3"><a href="#client-go">client-go</a></li><li class="level-3"><a href="#controller-runtime">controller-runtime</a></li><li class="level-3"><a href="#kubebuilder">kubebuilder</a></li><li class="level-3"><a href="#controller-tools">controller-tools</a></li><li class=""><a href="#和当前-ai-infra-页面的关系">和当前 AI Infra 页面的关系</a></li><li class=""><a href="#kubernetes-sigs-维度拆分">Kubernetes SIGs 维度拆分</a></li><li class=""><a href="#openkruise-补充视角">OpenKruise 补充视角</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<h2 id="当前上游核验2026-09-22">当前上游核验（2026-09-22）</h2>
 <p>本节是对官方仓库默认分支的当前观察；<a class="wikilink" href="../sources/src-controller-runtime-architecture.html">src-controller-runtime-architecture</a>、<a class="wikilink" href="../sources/src-kubebuilder-architecture.html">src-kubebuilder-architecture</a> 与 <a class="wikilink" href="../sources/src-controller-tools-architecture.html">src-controller-tools-architecture</a> 则是 2026-06-14 摄入的 raw-backed Source 快照，保留当时的代码结构与设计语境。</p>
 <div class="table-wrap"><table>
 <thead>

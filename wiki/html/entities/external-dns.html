@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">networking</span><span class="tag">dns</span></div>
   </header>
 
-  <p>ExternalDNS 从 Service、Ingress、Gateway 等 Kubernetes 对象动态维护外部 DNS records，是声明式网络控制器代表。 详见 <a class="wikilink" href="../sources/src-external-dns-architecture.html">src-external-dns-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>ExternalDNS 从 Service、Ingress、Gateway 等 Kubernetes 对象动态维护外部 DNS records，是声明式网络控制器代表。 详见 <a class="wikilink" href="../sources/src-external-dns-architecture.html">src-external-dns-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Gateway/Ingress 决定流量入口；ExternalDNS 负责把入口地址发布到 DNS。</p>
 <h2 id="什么时候用">什么时候用</h2>

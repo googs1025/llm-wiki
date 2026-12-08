@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">llm-inference</span><span class="tag">llm-serving</span><span class="tag">reliability</span><span class="tag">fault-tolerance</span></div>
   </header>
 
-  <p>在线 <a class="wikilink" href="../concepts/llm-inference.html">llm-inference</a> 的可靠性合同定义：在可观测的故障、过载和控制面滞后下，系统如何保护已接受请求的语义、拒绝超出容量的请求，并留下可追溯证据。它补充 <a class="wikilink" href="../concepts/llm-serving-performance.html">llm-serving-performance</a>：性能讨论容量与延迟，可靠性讨论容量边界被触及时的正确行为。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#可靠性不是透明重试">可靠性不是透明重试</a></li><li class=""><a href="#vllm-生命周期实例化">vLLM 生命周期实例化</a></li><li class=""><a href="#s4--在线请求故障与降级时序">S4 · 在线请求故障与降级时序</a></li><li class=""><a href="#overload-and-backpressure">Overload and Backpressure</a></li><li class=""><a href="#timeout-and-cancellation">Timeout and Cancellation</a></li><li class=""><a href="#worker-and-router-failure">Worker and Router Failure</a></li><li class=""><a href="#stale-kv--routing-state">Stale KV / Routing State</a></li><li class=""><a href="#failure-injection-matrix">Failure Injection Matrix</a></li></ul></details>
+<p>在线 <a class="wikilink" href="../concepts/llm-inference.html">llm-inference</a> 的可靠性合同定义：在可观测的故障、过载和控制面滞后下，系统如何保护已接受请求的语义、拒绝超出容量的请求，并留下可追溯证据。它补充 <a class="wikilink" href="../concepts/llm-serving-performance.html">llm-serving-performance</a>：性能讨论容量与延迟，可靠性讨论容量边界被触及时的正确行为。</p>
 <h2 id="可靠性不是透明重试">可靠性不是透明重试</h2>
 <p>文本生成是有状态的流式请求。重试是否安全取决于调用方幂等键、采样参数与随机状态、模型/revision、已产生 token，以及服务端是否仍能辨识同一执行尝试。首 token 前的失败可在合同允许的次数、deadline 和预算内重试；一旦已向客户端发送 token，透明重放可能重复内容、改变采样轨迹或掩盖部分结果，通常应终止该流并明确报告中断。不得据此推断所有系统实现这些策略，或中途流重放是透明的。</p>
 <p><a class="wikilink" href="../concepts/continuous-batching.html">continuous-batching</a> 是 engine 内的调度；入口准入、排队和拒绝是请求路径上的合同。<a class="wikilink" href="../concepts/model-serving-operator.html">model-serving-operator</a>、自动扩缩和模型装载则多是异步控制路径：它们最终改变可用容量，却不能替代当前请求的 admission 决策。</p>

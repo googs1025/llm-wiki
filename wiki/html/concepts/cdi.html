@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">cdi</span><span class="tag">kubernetes</span><span class="tag">device-plugin</span><span class="tag">gpu</span></div>
   </header>
 
-  <p>CDI（Container Device Interface）用标准化 spec 描述容器需要的设备节点、mount、env、hooks 等 edits，由兼容的 container runtime 按选定的 CDI device ID 应用配置。它是设备注入接口，不负责 scheduler 选节点或 allocator 选设备。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#在-m5-c-device--gpu-地图中的位置">在 M5-C Device / GPU 地图中的位置</a></li><li class=""><a href="#在-gpu-栈中的位置">在 GPU 栈中的位置</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>CDI（Container Device Interface）用标准化 spec 描述容器需要的设备节点、mount、env、hooks 等 edits，由兼容的 container runtime 按选定的 CDI device ID 应用配置。它是设备注入接口，不负责 scheduler 选节点或 allocator 选设备。</p>
 <h2 id="在-m5-c-device--gpu-地图中的位置">在 M5-C Device / GPU 地图中的位置</h2>
 <p>设备工具链或 driver 生成/维护 CDI spec；<a class="wikilink" href="../entities/k8s-device-plugin.html">k8s-device-plugin</a> 可通过配置的 CDI strategy 返回设备标识，<a class="wikilink" href="../entities/dra-driver-nvidia-gpu.html">dra-driver-nvidia-gpu</a> 可在 Prepare 后返回 CDI devices，kubelet 再把相应配置交给 runtime 消费。<a class="wikilink" href="../entities/gpu-operator.html">gpu-operator</a> 管理受管 driver/toolkit 等组件的部署，<a class="wikilink" href="../entities/hami.html">hami</a> 可在支持的分配路径交接设备与隔离配置，两者都不能把 CDI 当作独立分配决策器。</p>
 <p>两条注入路径见 <a class="wikilink" href="../analysis/k8s-gpu-device-stack.html">k8s-gpu-device-stack</a>，Prepare/CDI/checkpoint 与共享 Claim 回收边界见 <a class="wikilink" href="../analysis/kubernetes-dra-design-deep-dive.html">kubernetes-dra-design-deep-dive</a>。CDI 注入成功也不证明设备健康或共享隔离策略已满足。</p>

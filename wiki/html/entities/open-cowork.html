@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">coding-agent</span><span class="tag">desktop-agent</span><span class="tag">sandbox</span><span class="tag">electron</span></div>
   </header>
 
-  <p>Open Cowork 是 Electron desktop agent host，用 Claude/OpenAI-compatible chat、Skills、MCP、WSL2/Lima sandbox、GUI automation 和 Feishu/Slack remote control，把本地 coding agent 能力包装成桌面协作入口。详见 <a class="wikilink" href="../sources/src-open-cowork-architecture.html">src-open-cowork-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>Open Cowork 是 Electron desktop agent host，用 Claude/OpenAI-compatible chat、Skills、MCP、WSL2/Lima sandbox、GUI automation 和 Feishu/Slack remote control，把本地 coding agent 能力包装成桌面协作入口。详见 <a class="wikilink" href="../sources/src-open-cowork-architecture.html">src-open-cowork-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它是桌面端 agent host，不是 trace viewer、token analytics 或独立 LLM serving 平台。与 <a class="wikilink" href="../entities/cc-connect.html">cc-connect</a> 相比，Open Cowork 更偏本机桌面/sandbox/GUI 操作；cc-connect 更偏把已有本地 agent session 接到 IM。</p>
 <h2 id="选型判断">选型判断</h2>

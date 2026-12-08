@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">coding-agent</span><span class="tag">observability</span><span class="tag">proxy</span><span class="tag">trace</span></div>
   </header>
 
-  <p>本地代理和 trace viewer，用 reverse proxy / forward proxy 截获 Claude Code、Codex CLI、Gemini CLI、Cursor CLI 等 coding agent 的真实 API 请求，落 SQLite trace 并提供 live viewer/export。详见 <a class="wikilink" href="../sources/src-claude-tap-architecture.html">src-claude-tap-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>本地代理和 trace viewer，用 reverse proxy / forward proxy 截获 Claude Code、Codex CLI、Gemini CLI、Cursor CLI 等 coding agent 的真实 API 请求，落 SQLite trace 并提供 live viewer/export。详见 <a class="wikilink" href="../sources/src-claude-tap-architecture.html">src-claude-tap-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>claude-tap 是观察与取证工具，不执行任务。它回答“Agent 到底把什么上下文和工具 schema 发给了模型”，而 <a class="wikilink" href="../entities/tokscale.html">tokscale</a> 回答“用了多少 token/成本”，<a class="wikilink" href="../entities/cc-connect.html">cc-connect</a> 回答“如何从聊天平台远程驱动 agent”。</p>
 <h2 id="选型判断">选型判断</h2>

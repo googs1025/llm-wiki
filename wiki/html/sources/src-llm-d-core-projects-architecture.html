@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">llm-serving</span><span class="tag">kubernetes</span><span class="tag">inference-routing</span><span class="tag">kv-cache</span><span class="tag">autoscaling</span><span class="tag">batch-inference</span></div>
   </header>
 
-  <blockquote>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#一句话定位">一句话定位</a></li><li class=""><a href="#总体架构图">总体架构图</a></li><li class=""><a href="#核心项目职责">核心项目职责</a></li><li class=""><a href="#router--epp-请求路径">Router / EPP 请求路径</a></li><li class=""><a href="#kv-cache-路径">KV Cache 路径</a></li><li class="level-3"><a href="#router-架构图">Router 架构图</a></li><li class=""><a href="#autoscalingbatch-与实验闭环">Autoscaling、Batch 与实验闭环</a></li><li class="level-3"><a href="#autoscaling">Autoscaling</a></li><li class="level-3"><a href="#batch">Batch</a></li><li class="level-3"><a href="#benchmark-与-simulator">Benchmark 与 Simulator</a></li><li class=""><a href="#planner-的上游入口">Planner 的上游入口</a></li><li class=""><a href="#设计判断与边界">设计判断与边界</a></li><li class=""><a href="#各项目架构图补充">各项目架构图补充</a></li><li class="level-3"><a href="#核心请求数据流">核心请求数据流</a></li><li class="level-3"><a href="#wva">WVA</a></li><li class="level-3"><a href="#batch-gateway">Batch Gateway</a></li><li class="level-3"><a href="#benchmark">Benchmark</a></li><li class="level-3"><a href="#inference-sim">Inference Sim</a></li><li class="level-3"><a href="#planner">Planner</a></li></ul></details>
+<blockquote>
 <p>原文：<code>raw/llm-d-core-projects-research-2026-09-13.md</code> · 调研日期：2026-09-13</p>
 </blockquote>
 <h2 id="一句话定位">一句话定位</h2>

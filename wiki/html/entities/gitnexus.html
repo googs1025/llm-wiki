@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">code-intelligence</span><span class="tag">graph-rag</span><span class="tag">browser</span><span class="tag">static-analysis</span></div>
   </header>
 
-  <p>GitNexus 是 repo knowledge graph / Graph RAG 项目，强调浏览器端和交互式代码理解。它覆盖 <code>gitnexus/src</code> 核心图谱、web app、shared package、Claude/Cursor plugins、PR swarm review、eval 和 intra-procedural taint analysis。详见 <a class="wikilink" href="../sources/src-gitnexus-architecture.html">src-gitnexus-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>GitNexus 是 repo knowledge graph / Graph RAG 项目，强调浏览器端和交互式代码理解。它覆盖 <code>gitnexus/src</code> 核心图谱、web app、shared package、Claude/Cursor plugins、PR swarm review、eval 和 intra-procedural taint analysis。详见 <a class="wikilink" href="../sources/src-gitnexus-architecture.html">src-gitnexus-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>GitNexus 不只是文档生成器，也不只是向量检索。它把静态分析、代码知识图谱、Graph RAG、浏览器 UI 和 agent/editor 插件放在同一条链路上，适合做交互式项目理解和 review 辅助。</p>
 <h2 id="关键设计">关键设计</h2>

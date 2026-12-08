@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">code-graph</span><span class="tag">code-intelligence</span><span class="tag">mcp</span><span class="tag">local-first</span></div>
   </header>
 
-  <p>local-first code intelligence graph，面向 MCP/CLI/VSCode/skills 提供代码结构、变更理解和 review 相关上下文。详见 <a class="wikilink" href="../sources/src-code-review-graph-architecture.html">src-code-review-graph-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>local-first code intelligence graph，面向 MCP/CLI/VSCode/skills 提供代码结构、变更理解和 review 相关上下文。详见 <a class="wikilink" href="../sources/src-code-review-graph-architecture.html">src-code-review-graph-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它代表 Code RAG 从“语义搜索”进入“代码图谱”的路线。与 <a class="wikilink" href="../entities/claude-context.html">claude-context</a> / <a class="wikilink" href="../entities/memsearch.html">memsearch</a> 不同，code-review-graph 更强调图结构、调用关系、review evidence 和本地工具集成。</p>
 <h2 id="选型判断">选型判断</h2>

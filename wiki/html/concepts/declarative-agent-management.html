@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">k8s-operator</span><span class="tag">multi-agent</span><span class="tag">agent-platform</span><span class="tag">design-pattern</span></div>
   </header>
 
-  <p>把 <span class="wikilink wikilink-missing" title="未建页：k8s-operator">Kubernetes Operator 模式</span>套到 AI Agent 运维上的设计哲学：<strong>Agent 是资源（CR），不是对象（class）</strong>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#kubernetes-resource-model-对应">Kubernetes Resource Model 对应</a></li><li class=""><a href="#代表项目">代表项目</a></li><li class=""><a href="#什么时候适合">什么时候适合</a></li><li class=""><a href="#什么时候是反模式">什么时候是反模式</a></li><li class=""><a href="#与插件设计原则的关系">与插件设计原则的关系</a></li></ul></details>
+<p>把 <span class="wikilink wikilink-missing" title="未建页：k8s-operator">Kubernetes Operator 模式</span>套到 AI Agent 运维上的设计哲学：<strong>Agent 是资源（CR），不是对象（class）</strong>。</p>
 <p>由 <a class="wikilink" href="../entities/HiClaw.html">HiClaw</a> 在 2026 年开源时首次清晰展现：</p>
 <ul>
 <li>Agent 用 CRD 声明（YAML），不是用 Python class 编排</li>

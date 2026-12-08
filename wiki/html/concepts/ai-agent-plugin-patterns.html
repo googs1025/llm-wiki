@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">design-pattern</span><span class="tag">ai-agent</span><span class="tag">llm-infra</span><span class="tag">architecture</span></div>
   </header>
 
-  <p>构建"AI Agent 外挂"工具（MCP 插件、Hook 插件、记忆系统、RAG 系统）的通用工程经验。从 <a class="wikilink" href="../entities/claude-context.html">claude-context</a> 与 <a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 两个开源项目抽象而来。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#适用对象">适用对象</a></li><li class=""><a href="#9-条原则">9 条原则</a></li><li class="level-3"><a href="#1-三段式接口分层抽象--协议--引擎">1. 三段式接口分层（抽象 / 协议 / 引擎）</a></li><li class="level-3"><a href="#2-所有外部依赖都做成-strategy-pattern">2. 所有外部依赖都做成 Strategy Pattern</a></li><li class="level-3"><a href="#3-降级链graceful-degradation">3. 降级链（Graceful Degradation）</a></li><li class="level-3"><a href="#4-merkle-dag-做状态指纹">4. Merkle DAG 做状态指纹</a></li><li class="level-3"><a href="#5-协议通道纪律stdout-只跑协议">5. 协议通道纪律：stdout 只跑协议</a></li><li class="level-3"><a href="#6-协作式取消abortsignal穿透整个调用栈">6. 协作式取消（AbortSignal）穿透整个调用栈</a></li><li class="level-3"><a href="#7-流式批处理streaming-batches">7. 流式批处理（Streaming Batches）</a></li><li class="level-3"><a href="#8-快照自愈-vs-信任快照">8. 快照自愈 vs. 信任快照</a></li><li class="level-3"><a href="#9-混合检索而非单一检索">9. 混合检索而非单一检索</a></li><li class=""><a href="#迁移检查表">迁移检查表</a></li><li class=""><a href="#与其他设计概念的联动">与其他设计概念的联动</a></li><li class=""><a href="#参考">参考</a></li></ul></details>
+<p>构建"AI Agent 外挂"工具（MCP 插件、Hook 插件、记忆系统、RAG 系统）的通用工程经验。从 <a class="wikilink" href="../entities/claude-context.html">claude-context</a> 与 <a class="wikilink" href="../entities/claude-mem.html">claude-mem</a> 两个开源项目抽象而来。</p>
 <h2 id="适用对象">适用对象</h2>
 <p>任何<strong>给 Agent 加外部能力</strong>的工具：</p>
 <ul>

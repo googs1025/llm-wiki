@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">ai-infra</span><span class="tag">llm-inference</span><span class="tag">llm-serving</span></div>
   </header>
 
-  <h2 id="本页回答什么">本页回答什么</h2>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#本页回答什么">本页回答什么</a></li><li class=""><a href="#先定义-workload">先定义 Workload</a></li><li class=""><a href="#先定义-slo">先定义 SLO</a></li><li class=""><a href="#端到端阅读路径">端到端阅读路径</a></li><li class=""><a href="#a1--端到端-serving-分层架构">A1 · 端到端 Serving 分层架构</a></li><li class=""><a href="#a2--engine-v1-进程与执行边界">A2 · Engine V1 进程与执行边界</a></li><li class=""><a href="#s1--聚合式在线请求时序">S1 · 聚合式在线请求时序</a></li><li class=""><a href="#f2--kv-block-生命周期">F2 · KV Block 生命周期</a></li><li class=""><a href="#按责任下钻">按责任下钻</a></li><li class="level-3"><a href="#执行谁获得下一轮-gpu-时间">执行：谁获得下一轮 GPU 时间</a></li><li class="level-3"><a href="#状态谁拥有-kv何时可以释放">状态：谁拥有 KV，何时可以释放</a></li><li class="level-3"><a href="#分布式并行计算请求分配与阶段交接">分布式：并行计算、请求分配与阶段交接</a></li><li class="level-3"><a href="#平台谁接纳流量谁改变容量">平台：谁接纳流量，谁改变容量</a></li><li class="level-3"><a href="#运维如何证明容量与恢复合同">运维：如何证明容量与恢复合同</a></li><li class=""><a href="#稳定概念与版本化实现">稳定概念与版本化实现</a></li></ul></details>
+<h2 id="本页回答什么">本页回答什么</h2>
 <p>本页面向 AI Infra / Serving 工程师：沿一个生成请求，定位 API 合同、路由准入、引擎执行、KV 状态、跨 GPU 协作和运维的责任归属，再决定需要哪些项目组合。LLM inference 是模型执行，serving 还包括把执行能力交付为可接入、可度量、可恢复的在线服务或异步作业。</p>
 <p>先读下面的 workload 与 SLO，再沿七步路径下钻。项目全景由 <a class="wikilink" href="../analysis/llm-inference-serving-project-map.html">llm-inference-serving-project-map</a> 维护，组合与取舍由 <a class="wikilink" href="../analysis/llm-serving-engine-selection-map.html">llm-serving-engine-selection-map</a> 维护；本页负责把它们接回一条请求生命周期。</p>
 <h2 id="先定义-workload">先定义 Workload</h2>

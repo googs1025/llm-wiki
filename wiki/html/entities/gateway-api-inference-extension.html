@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">inference-routing</span><span class="tag">gateway-api</span><span class="tag">llm-serving</span><span class="tag">endpoint-picking</span></div>
   </header>
 
-  <p>Gateway API Inference Extension 是 Kubernetes Gateway API 的推理扩展，定义 InferencePool、Endpoint Picker interaction 和 inference endpoint picking 的协议/控制面边界。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#解决的问题">解决的问题</a></li><li class=""><a href="#核心边界">核心边界</a></li><li class=""><a href="#适用场景">适用场景</a></li></ul></details>
+<p>Gateway API Inference Extension 是 Kubernetes Gateway API 的推理扩展，定义 InferencePool、Endpoint Picker interaction 和 inference endpoint picking 的协议/控制面边界。</p>
 <h2 id="解决的问题">解决的问题</h2>
 <p>通用 Service/负载均衡不理解模型身份、推理协议和 endpoint 级运行状态。Inference Extension 让 Gateway 在转发请求前询问模型感知的 Endpoint Picker，从而为 LLM serving 提供标准化选择接口。</p>
 <h2 id="核心边界">核心边界</h2>

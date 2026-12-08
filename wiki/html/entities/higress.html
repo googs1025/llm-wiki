@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-gateway</span><span class="tag">api-gateway</span><span class="tag">wasm</span><span class="tag">kubernetes</span></div>
   </header>
 
-  <p>Higress 是阿里系 AI Native API Gateway，基于 Envoy/Istio 控制面和多语言 WASM plugins。它在当前 wiki 中主要用于理解 AI gateway、模型路由、MCP/HTTP 策略和凭据治理，尤其是 <a class="wikilink" href="../entities/HiClaw.html">HiClaw</a> 背景中的网关能力。详见 <a class="wikilink" href="../sources/src-higress-architecture.html">src-higress-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>Higress 是阿里系 AI Native API Gateway，基于 Envoy/Istio 控制面和多语言 WASM plugins。它在当前 wiki 中主要用于理解 AI gateway、模型路由、MCP/HTTP 策略和凭据治理，尤其是 <a class="wikilink" href="../entities/HiClaw.html">HiClaw</a> 背景中的网关能力。详见 <a class="wikilink" href="../sources/src-higress-architecture.html">src-higress-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>Higress 是通用 API Gateway 产品向 AI Gateway 扩展，不是只服务 LLM 的窄代理。它的优势来自成熟 API gateway 能力、服务发现、插件生态和 WASM 扩展。</p>
 <h2 id="关键设计">关键设计</h2>

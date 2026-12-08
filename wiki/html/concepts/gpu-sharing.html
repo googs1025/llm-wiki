@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">gpu</span><span class="tag">kubernetes</span><span class="tag">sharing</span><span class="tag">scheduling</span></div>
   </header>
 
-  <p>GPU sharing 指多个 workload 共享同一物理 GPU 或 MIG/MPS/time-slicing/vGPU 资源的调度与隔离方法。目标是在吞吐、隔离、成本和利用率之间取平衡。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#在-m5-c-device--gpu-地图中的位置">在 M5-C Device / GPU 地图中的位置</a></li><li class=""><a href="#主要路线">主要路线</a></li><li class=""><a href="#kvcached-在-gpu-sharing-中的位置">KVCacheD 在 GPU sharing 中的位置</a></li><li class=""><a href="#和-gpu-operator-的关系">和 GPU Operator 的关系</a></li></ul></details>
+<p>GPU sharing 指多个 workload 共享同一物理 GPU 或 MIG/MPS/time-slicing/vGPU 资源的调度与隔离方法。目标是在吞吐、隔离、成本和利用率之间取平衡。</p>
 <h2 id="在-m5-c-device--gpu-地图中的位置">在 M5-C Device / GPU 地图中的位置</h2>
 <p>共享方案要分别回答四件事：scheduler 如何选择设备并记账，allocator 如何交接设备，硬件是否分区，runtime 如何限制实际使用。<a class="wikilink" href="../entities/node-feature-discovery.html">node-feature-discovery</a> 提供能力信号；<a class="wikilink" href="../entities/k8s-device-plugin.html">k8s-device-plugin</a>、<a class="wikilink" href="../entities/dra-driver-nvidia-gpu.html">dra-driver-nvidia-gpu</a> 与 <a class="wikilink" href="../entities/hami.html">hami</a> 采用的资源模型和隔离机制不同。<a class="wikilink" href="../concepts/cdi.html">cdi</a> 只承载注入配置，不把记账额度自动变成隔离保证。完整分层见 <a class="wikilink" href="../analysis/k8s-gpu-device-stack.html">k8s-gpu-device-stack</a>，Claim 与节点准备的区别见 <a class="wikilink" href="../analysis/kubernetes-dra-design-deep-dive.html">kubernetes-dra-design-deep-dive</a>。</p>
 <p>部署时须为同一物理设备和资源名明确分配所有权，尤其不能让 HAMi 与 NVIDIA 官方 plugin 在同一节点争用 <code>nvidia.com/gpu</code>。<a class="wikilink" href="../entities/gpu-operator.html">gpu-operator</a> 可以管理软件组件，但需关闭冲突的 allocation operand；HAMi-DRA 改变分配路径，不等于改变 HAMi-core 的软件隔离边界。</p>

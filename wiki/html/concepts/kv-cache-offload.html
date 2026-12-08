@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">concept</span><span class="tag">ai-infra</span><span class="tag">kv-cache</span><span class="tag">llm-inference</span><span class="tag">memory-hierarchy</span></div>
   </header>
 
-  <p>KV cache offload 将实际 KV 数据复制到 GPU 之外的存储层，在需要时恢复到 engine 可使用的位置。CPU 内存、SSD 或远端存储可以保存副本；层级数量、持久性和自动升降级策略取决于具体实现。保存历史前缀可减少重复 prefill，但不会自动增加模型支持的上下文长度，也不保证比重新计算更快。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#先区分四种状态">先区分四种状态</a></li><li class=""><a href="#请求到-cuda-中的位置">请求到 CUDA 中的位置</a></li><li class=""><a href="#写入与恢复的边界">写入与恢复的边界</a></li><li class=""><a href="#当前核验dynamo-kvbm-已废弃">当前核验：Dynamo KVBM 已废弃</a></li><li class=""><a href="#与直接-pd-transfer-的区别">与直接 P/D transfer 的区别</a></li><li class=""><a href="#llm-d-索引的历史与当前位置">llm-d 索引的历史与当前位置</a></li></ul></details>
+<p>KV cache offload 将实际 KV 数据复制到 GPU 之外的存储层，在需要时恢复到 engine 可使用的位置。CPU 内存、SSD 或远端存储可以保存副本；层级数量、持久性和自动升降级策略取决于具体实现。保存历史前缀可减少重复 prefill，但不会自动增加模型支持的上下文长度，也不保证比重新计算更快。</p>
 <h2 id="先区分四种状态">先区分四种状态</h2>
 <div class="table-wrap"><table>
 <thead>

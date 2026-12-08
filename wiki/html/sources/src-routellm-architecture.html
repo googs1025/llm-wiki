@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">llm-routing</span><span class="tag">evaluation</span><span class="tag">cost-quality</span></div>
   </header>
 
-  <p><code>lm-sys/RouteLLM</code> 是较早的 LLM router serving/evaluation framework，偏成本/质量路由算法基线。仓库小，核心在 <code>routellm/routers</code>、<code>routellm/evals</code> 和 benchmarks；最近 HEAD 停在 2024-08，不应按当前活跃 infra 项同等看待。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>lm-sys/RouteLLM</code> 是较早的 LLM router serving/evaluation framework，偏成本/质量路由算法基线。仓库小，核心在 <code>routellm/routers</code>、<code>routellm/evals</code> 和 benchmarks；最近 HEAD 停在 2024-08，不应按当前活跃 infra 项同等看待。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `lm-sys/RouteLLM` 是较早的 LLM router serving/evaluation framework，偏成本/质量路由算… │

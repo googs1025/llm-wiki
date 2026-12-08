@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-infra</span><span class="tag">llm-inference</span><span class="tag">llm-serving</span><span class="tag">kv-cache</span><span class="tag">oss</span></div>
   </header>
 
-  <p>SGLang 是以 Scheduler、ModelRunner 和前缀 KV 复用为核心的 LLM 推理与 serving 引擎；<a class="wikilink" href="../concepts/radix-attention.html">radix-attention</a> 描述其前缀组织思路。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#当前核验2026-10-03">当前核验（2026-10-03）</a></li><li class=""><a href="#架构与状态边界">架构与状态边界</a></li><li class=""><a href="#请求到-gpu-的当前入口">请求到 GPU 的当前入口</a></li><li class=""><a href="#pd-与缓存集成的版本范围">P/D 与缓存集成的版本范围</a></li><li class=""><a href="#适用与采用成本">适用与采用成本</a></li><li class=""><a href="#与-kvcached-的集成关系">与 KVCacheD 的集成关系</a></li><li class=""><a href="#在-m4-模块地图中的位置">在 M4 模块地图中的位置</a></li></ul></details>
+<p>SGLang 是以 Scheduler、ModelRunner 和前缀 KV 复用为核心的 LLM 推理与 serving 引擎；<a class="wikilink" href="../concepts/radix-attention.html">radix-attention</a> 描述其前缀组织思路。</p>
 <h2 id="当前核验2026-10-03">当前核验（2026-10-03）</h2>
 <p>核验 release 为 <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.21">v0.5.21</a>，发布于 2026-10-02（GitHub UTC 日期）。固定 tag 中可直接核验 <a href="https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/managers/scheduler.py">Scheduler</a>、<a href="https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/model_executor/model_runner.py">ModelRunner</a> 和 <a href="https://github.com/sgl-project/sglang/blob/v0.5.21/python/sglang/srt/mem_cache/radix_cache.py">RadixCache</a>。</p>
 <p><a class="wikilink" href="../sources/src-sglang-architecture.html">src-sglang-architecture</a> 保留 2026-09-14 本地 HEAD <code>2fd835b9c1</code> 的架构分析。其算法数量、进程数量、默认 backend 和性能数字只反映该快照，不作为当前所有部署的共同特性。</p>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">database</span><span class="tag">vector-search</span><span class="tag">memory</span></div>
   </header>
 
-  <p>OceanBase 是分布式数据库，在当前知识库中主要作为 <a class="wikilink" href="../entities/powermem.html">powermem</a> 的优先存储后端出现：PowerMem 用它承载向量、全文、稀疏和图检索相关能力，并通过适配层保留替换为其他存储的可能。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>OceanBase 是分布式数据库，在当前知识库中主要作为 <a class="wikilink" href="../entities/powermem.html">powermem</a> 的优先存储后端出现：PowerMem 用它承载向量、全文、稀疏和图检索相关能力，并通过适配层保留替换为其他存储的可能。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>在 PowerMem 场景里，OceanBase 是 memory storage / retrieval backend，不是 Agent runtime。记忆系统的工作流、艾宾浩斯衰减、provider 适配和 MCP/CLI/API 入口仍由 <a class="wikilink" href="../entities/powermem.html">powermem</a> 自身负责。</p>
 <h2 id="选型判断">选型判断</h2>

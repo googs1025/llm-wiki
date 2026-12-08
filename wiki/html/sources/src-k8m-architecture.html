@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">kubernetes</span><span class="tag">ai-ops</span><span class="tag">dashboard</span><span class="tag">mcp</span></div>
   </header>
 
-  <p><code>weibaohui/k8m</code> 是轻量 K8s AI dashboard。目录显示 Go backend (<code>internal</code>, <code>pkg/controller/service/plugins</code>) + 前端 UI + deploy manifests + MCP/自托管 AI 文档，定位是把集群浏览、操作权限、异常检测和 AI/MCP 能力压进一个小型控制台。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>weibaohui/k8m</code> 是轻量 K8s AI dashboard。目录显示 Go backend (<code>internal</code>, <code>pkg/controller/service/plugins</code>) + 前端 UI + deploy manifests + MCP/自托管 AI 文档，定位是把集群浏览、操作权限、异常检测和 AI/MCP 能力压进一个小型控制台。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── user / API surface ──────────────────────────────┐
 │ `weibaohui/k8m` 是轻量 K8s AI dashboard。目录显示 Go backend (`internal`, `pkg/c… │

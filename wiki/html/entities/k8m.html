@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">ai-ops</span><span class="tag">dashboard</span><span class="tag">mcp</span></div>
   </header>
 
-  <p>k8m 是轻量 Kubernetes AI dashboard，把集群浏览、操作权限、异常检测和 AI/MCP 能力放进一个小型控制台。详见 <a class="wikilink" href="../sources/src-k8m-architecture.html">src-k8m-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>k8m 是轻量 Kubernetes AI dashboard，把集群浏览、操作权限、异常检测和 AI/MCP 能力放进一个小型控制台。详见 <a class="wikilink" href="../sources/src-k8m-architecture.html">src-k8m-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>k8m 是 dashboard-first，不是 CLI assistant，也不是通用 Agent framework。它更适合把 AI 辅助嵌到集群管理 UI 里，而不是让 agent 直接接管复杂 workflow。</p>
 <h2 id="关键设计">关键设计</h2>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">openkruise</span><span class="tag">workload</span><span class="tag">operator</span></div>
   </header>
 
-  <p>OpenKruise Kruise 是 OpenKruise 主仓，定位是 Kubernetes workload enhancement。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它是 OpenKruise 生态 P0 项目，用 CloneSet、Advanced StatefulSet、Advanced DaemonSet、SidecarSet、UnitedDeployment、WorkloadSpread、ImagePullJob 等控制器补足原生 Deployment/StatefulSet 在大规模应用管理上的细粒度自动化能力。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候看它">什么时候看它</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>OpenKruise Kruise 是 OpenKruise 主仓，定位是 Kubernetes workload enhancement。根据 <a class="wikilink" href="../sources/src-openkruise-projects-current-state.html">src-openkruise-projects-current-state</a>，它是 OpenKruise 生态 P0 项目，用 CloneSet、Advanced StatefulSet、Advanced DaemonSet、SidecarSet、UnitedDeployment、WorkloadSpread、ImagePullJob 等控制器补足原生 Deployment/StatefulSet 在大规模应用管理上的细粒度自动化能力。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不是新的调度器，也不是 GitOps 工具。它位于 Kubernetes workload controller 层，用 CRD/controller 扩展 workload 生命周期、分批发布、sidecar 注入、镜像预热和跨域分布。</p>
 <h2 id="什么时候看它">什么时候看它</h2>

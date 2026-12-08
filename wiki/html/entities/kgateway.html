@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">api-gateway</span><span class="tag">ai-gateway</span><span class="tag">kubernetes</span><span class="tag">envoy</span></div>
   </header>
 
-  <p>kgateway 是通用 cloud-native API Gateway，并带 AI Gateway 能力。仓库核心是 Gateway API 资源、controller/deployer、Envoy xDS、plugins、policies、SDS、安全和 conformance/e2e。详见 <a class="wikilink" href="../sources/src-kgateway-architecture.html">src-kgateway-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>kgateway 是通用 cloud-native API Gateway，并带 AI Gateway 能力。仓库核心是 Gateway API 资源、controller/deployer、Envoy xDS、plugins、policies、SDS、安全和 conformance/e2e。详见 <a class="wikilink" href="../sources/src-kgateway-architecture.html">src-kgateway-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>kgateway 的主线是 Kubernetes / <a class="wikilink" href="../entities/gateway-api.html">Gateway API</a> 原生通用网关，AI Gateway 是其 policy/plugin 能力分支。它不是只面向模型 API 的窄代理。</p>
 <h2 id="关键设计">关键设计</h2>

@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">llm-serving</span><span class="tag">kv-cache</span><span class="tag">inference-routing</span><span class="tag">llm-d</span></div>
   </header>
 
-  <p>llm-d KV Cache 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 的 KV cache locality index / scoring library。它从 vLLM/SGLang KV events 获取 block create/evict 信号，把 prompt/token block 映射到 pod 或 tier 的命中情况，再给 <a class="wikilink" href="../entities/llm-d-router.html">llm-d-router</a> 的 scorer 返回 cache-hit 分数。详见 <a class="wikilink" href="../sources/src-llm-d-kv-cache-architecture.html">src-llm-d-kv-cache-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#核心抽象">核心抽象</a></li><li class=""><a href="#什么时候看它">什么时候看它</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>llm-d KV Cache 是 <a class="wikilink" href="../entities/llm-d.html">llm-d</a> 的 KV cache locality index / scoring library。它从 vLLM/SGLang KV events 获取 block create/evict 信号，把 prompt/token block 映射到 pod 或 tier 的命中情况，再给 <a class="wikilink" href="../entities/llm-d-router.html">llm-d-router</a> 的 scorer 返回 cache-hit 分数。详见 <a class="wikilink" href="../sources/src-llm-d-kv-cache-architecture.html">src-llm-d-kv-cache-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>它不负责模型执行，也不等同于 <a class="wikilink" href="../concepts/kv-cache-offload.html">kv-cache-offload</a>。它更像一个 router 可查询的 KV locality control plane：把 cache event、tokenization、block key、backend index 和 scoring 串起来。</p>
 <h2 id="核心抽象">核心抽象</h2>

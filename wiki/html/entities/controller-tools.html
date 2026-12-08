@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">crd</span><span class="tag">codegen</span></div>
   </header>
 
-  <p>controller-tools 提供 controller-gen，用 Go marker 生成 CRD、RBAC、webhook、deepcopy 等 Kubernetes API 工程资产。 详见 <a class="wikilink" href="../sources/src-controller-tools-architecture.html">src-controller-tools-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#在-m5-a-controller-地图中的位置">在 M5-A Controller 地图中的位置</a></li><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>controller-tools 提供 controller-gen，用 Go marker 生成 CRD、RBAC、webhook、deepcopy 等 Kubernetes API 工程资产。 详见 <a class="wikilink" href="../sources/src-controller-tools-architecture.html">src-controller-tools-architecture</a>。</p>
 <p>证据说明：本次官方默认分支快照为 <a href="https://github.com/kubernetes-sigs/controller-tools/commit/030a93937cbbd72cc02cc2fe943f1df6e4b1f115"><code>030a93937cbb</code></a>，该 commit 不代表 release。<a class="wikilink" href="../sources/src-controller-tools-architecture.html">src-controller-tools-architecture</a> 保留 2026-06-14 的 raw-backed Source 快照；当前跨项目证据与职责图见 <a class="wikilink" href="../analysis/k8s-core-controller-map.html">k8s-core-controller-map</a>。</p>
 <h2 id="在-m5-a-controller-地图中的位置">在 M5-A Controller 地图中的位置</h2>
 <p>controller-tools 的 controller-gen 解析 Go markers/types，生成 CRD、RBAC、webhook manifests、deepcopy（object generator）与 applyconfiguration 等资产。<a class="wikilink" href="../entities/kubebuilder.html">kubebuilder</a> 把它接入作者工作流；<a class="wikilink" href="../entities/controller-runtime.html">controller-runtime</a> 负责运行时控制器框架，controller-tools 不运行 controller。完整生成链与运行时边界见 <a class="wikilink" href="../analysis/k8s-core-controller-map.html">k8s-core-controller-map</a>。</p>

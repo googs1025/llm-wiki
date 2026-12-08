@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">architecture</span><span class="tag">agent-memory</span><span class="tag">agentscope</span><span class="tag">context-management</span><span class="tag">retrieval</span></div>
   </header>
 
-  <p><code>agentscope-ai/ReMe</code> 是 AgentScope 生态的 memory management toolkit。它同时保留“memory as files”的 ReMeLight 和更完整的 vector/service pipeline：personal memory、task memory、tool memory、working memory 都有独立 summary/retrieve op，目标是解决长对话 context window 和跨 session stateless 两个问题。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#核心架构图">核心架构图</a></li><li class=""><a href="#模块分层">模块分层</a></li><li class=""><a href="#关键数据流">关键数据流</a></li><li class=""><a href="#设计决策">设计决策</a></li><li class=""><a href="#对比定位">对比定位</a></li><li class=""><a href="#相关链接">相关链接</a></li></ul></details>
+<p><code>agentscope-ai/ReMe</code> 是 AgentScope 生态的 memory management toolkit。它同时保留“memory as files”的 ReMeLight 和更完整的 vector/service pipeline：personal memory、task memory、tool memory、working memory 都有独立 summary/retrieve op，目标是解决长对话 context window 和跨 session stateless 两个问题。</p>
 <h2 id="核心架构图">核心架构图</h2>
 <pre><code class="language-text">┌──────────────────────────── agent conversation / trajectory ─────────────────┐
 │ messages · tool results · task traces · user preferences                      │

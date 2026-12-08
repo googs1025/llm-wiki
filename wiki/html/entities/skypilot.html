@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">ai-infra</span><span class="tag">gpu</span><span class="tag">kubernetes</span><span class="tag">serving</span></div>
   </header>
 
-  <p>SkyPilot 是面向 AI/ML 工作负载的多云算力控制平面。用户通过 YAML / Python API 声明 <code>Task</code>、<code>Dag</code>、<code>Resources</code>，SkyPilot 负责选择可用且便宜的 GPU/CPU/TPU 资源，完成 provisioning、文件同步、setup、run、日志流和自动回收。详见 <a class="wikilink" href="../sources/src-skypilot-architecture.html">src-skypilot-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#关键设计">关键设计</a></li><li class=""><a href="#选型判断">选型判断</a></li></ul></details>
+<p>SkyPilot 是面向 AI/ML 工作负载的多云算力控制平面。用户通过 YAML / Python API 声明 <code>Task</code>、<code>Dag</code>、<code>Resources</code>，SkyPilot 负责选择可用且便宜的 GPU/CPU/TPU 资源，完成 provisioning、文件同步、setup、run、日志流和自动回收。详见 <a class="wikilink" href="../sources/src-skypilot-architecture.html">src-skypilot-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>SkyPilot 不优化 LLM 推理内核，也不直接管理 KV cache。它位于 <a class="wikilink" href="../concepts/llm-inference.html">llm-inference</a> 更上层：决定 workload 应该跑在哪个云、哪个区域、哪种实例、哪个集群，以及失败时如何 failover。</p>
 <h2 id="关键设计">关键设计</h2>

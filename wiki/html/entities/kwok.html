@@ -27,7 +27,8 @@
     <div class="tags"><span class="tag">entity</span><span class="tag">kubernetes</span><span class="tag">simulator</span><span class="tag">testing</span></div>
   </header>
 
-  <p>KWOK 是 Kubernetes WithOut Kubelet，用 fake nodes/pods 模拟大规模集群，适合调度、控制器和 scalability 测试。 详见 <a class="wikilink" href="../sources/src-kwok-architecture.html">src-kwok-architecture</a>。</p>
+  <details class="mobile-toc"><summary>本页目录</summary><ul><li class=""><a href="#架构边界">架构边界</a></li><li class=""><a href="#什么时候用">什么时候用</a></li><li class=""><a href="#核心组件">核心组件</a></li><li class=""><a href="#选型提示">选型提示</a></li></ul></details>
+<p>KWOK 是 Kubernetes WithOut Kubelet，用 fake nodes/pods 模拟大规模集群，适合调度、控制器和 scalability 测试。 详见 <a class="wikilink" href="../sources/src-kwok-architecture.html">src-kwok-architecture</a>。</p>
 <h2 id="架构边界">架构边界</h2>
 <p>kind 提供真实小集群；KWOK 提供便宜的大规模对象模拟。</p>
 <h2 id="什么时候用">什么时候用</h2>
